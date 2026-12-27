@@ -1,0 +1,8 @@
+build/
+.gradle/
+*.apk
+*.p12
+*.jks
+local.properties
+.kotlin/
+out/
