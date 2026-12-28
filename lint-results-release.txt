@@ -1,0 +1,324 @@
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Views.kt:45: Error: Overriding method should call super.verifyDrawable [MissingSuperCall]
+        override fun verifyDrawable(who: Drawable) = true; override fun invalidateDrawable(d: Drawable) = invalidate()
+                     ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "MissingSuperCall":
+   Some methods, such as View#onDetachedFromWindow, require that you also call
+   the super implementation as part of your method.
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Host.kt:64: Error: onBackPressed is no longer called for back gestures; migrate to AndroidX's backward compatible OnBackPressedDispatcher [GestureBackNavigation]
+    @Deprecated("") override fun onBackPressed() = leave()
+                                 ~~~~~~~~~~~~~
+
+   Explanation for issues of type "GestureBackNavigation":
+   For apps targeting and running on Android 16+ (API 36+), predictive back
+   animations are enabled by default. A back gesture does not trigger
+   {Activity,Dialog}.onBackPressed, and does not dispatch
+   KeyEvent.KEYCODE_BACK.
+
+   Apps should migrate to AndroidX's backward compatible
+   OnBackPressedDispatcher.
+
+   This lint check does not consider per-activity opt-in/opt-out, so you may
+   need to suppress or baseline reported incidents if migrating per-activity.
+
+   https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Acts.kt:147: Warning: Avoid using android.media.ExifInterface; use androidx.exifinterface.media.ExifInterface instead [ExifInterface]
+        Type.IMAGE -> later({ val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }; android.graphics.BitmapFactory.decodeFile(n.path, o); val e = try { android.media.ExifInterface(n.path) } catch (x: Exception) { null }; Triple(o.outWidth, o.outHeight, listOfNotNull(e?.getAttribute("Make"), e?.getAttribute("Model")).joinToString(" ")) }) { (w, h, m) -> if (w > 0) add(t("المقاس", "Pixels"), "\u2066$w × $h\u2069"); if (m.isNotBlank()) add(t("الكاميرا", "Camera"), m) }
+                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Art.kt:125: Warning: Avoid using android.media.ExifInterface; use androidx.exifinterface.media.ExifInterface instead [ExifInterface]
+        val turn = try { open().use { when (android.media.ExifInterface(it).getAttributeInt("Orientation", 1)) { 3 -> 180f; 6 -> 90f; 8 -> 270f; else -> 0f } } } catch (e: Exception) { 0f }
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Views.kt:59: Warning: Avoid using android.media.ExifInterface; use androidx.exifinterface.media.ExifInterface instead [ExifInterface]
+            fine = later({ if (try { android.media.ExifInterface(x.path).getAttributeInt("Orientation", 1) } catch (e: Exception) { 1 } > 1) return@later null; @Suppress("DEPRECATION") val d = BitmapRegionDecoder.newInstance(x.path, false) ?: return@later null; try { val g = Rect((r.left * d.width).toInt(), (r.top * d.height).toInt(), (r.right * d.width).toInt(), (r.bottom * d.height).toInt()); if (d.width <= o.width || g.isEmpty) null else d.decodeRegion(g, BitmapFactory.Options().apply { inSampleSize = Integer.highestOneBit(max(1, g.width() / max(1, width))) }) } finally { d.recycle() } }) { b -> if (b != null && x === l.getOrNull(i)) { detail = b to r; invalidate() } } }
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ExifInterface":
+   The android.media.ExifInterface implementation has some known security bugs
+   in older versions of Android. There is a new implementation available of
+   this library in the support library, which is preferable.
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Ui.kt:216: Error: Call requires API level 28 (current min is 26): android.view.DisplayCutout#getSafeInsetLeft [NewApi]
+fun insets(i: WindowInsets): Rect = if (Build.VERSION.SDK_INT >= 30) { val a = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()); Rect(a.left, a.top, a.right, a.bottom) } else @Suppress("DEPRECATION") { val c = if (Build.VERSION.SDK_INT >= 28) i.displayCutout else null; Rect(maxOf(i.systemWindowInsetLeft, c?.safeInsetLeft ?: 0), maxOf(i.systemWindowInsetTop, c?.safeInsetTop ?: 0), maxOf(i.systemWindowInsetRight, c?.safeInsetRight ?: 0), i.systemWindowInsetBottom) }
+                                                                                                                                                                                                                                                                                                                                                                                ~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Ui.kt:216: Error: Call requires API level 28 (current min is 26): android.view.DisplayCutout#getSafeInsetRight [NewApi]
+fun insets(i: WindowInsets): Rect = if (Build.VERSION.SDK_INT >= 30) { val a = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()); Rect(a.left, a.top, a.right, a.bottom) } else @Suppress("DEPRECATION") { val c = if (Build.VERSION.SDK_INT >= 28) i.displayCutout else null; Rect(maxOf(i.systemWindowInsetLeft, c?.safeInsetLeft ?: 0), maxOf(i.systemWindowInsetTop, c?.safeInsetTop ?: 0), maxOf(i.systemWindowInsetRight, c?.safeInsetRight ?: 0), i.systemWindowInsetBottom) }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Ui.kt:216: Error: Call requires API level 28 (current min is 26): android.view.DisplayCutout#getSafeInsetTop [NewApi]
+fun insets(i: WindowInsets): Rect = if (Build.VERSION.SDK_INT >= 30) { val a = i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime()); Rect(a.left, a.top, a.right, a.bottom) } else @Suppress("DEPRECATION") { val c = if (Build.VERSION.SDK_INT >= 28) i.displayCutout else null; Rect(maxOf(i.systemWindowInsetLeft, c?.safeInsetLeft ?: 0), maxOf(i.systemWindowInsetTop, c?.safeInsetTop ?: 0), maxOf(i.systemWindowInsetRight, c?.safeInsetRight ?: 0), i.systemWindowInsetBottom) }
+                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~
+
+   Explanation for issues of type "NewApi":
+   This check scans through all the Android API calls in the application and
+   warns about any calls that are not available on all versions targeted by
+   this application (according to its minimum SDK attribute in the manifest).
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+   If you are deliberately setting android: attributes in style definitions,
+   make sure you place this in a values-vNN folder in order to avoid running
+   into runtime conflicts on certain devices where manufacturers have added
+   custom attributes whose ids conflict with the new ones on later platforms.
+
+   Similarly, you can use tools:targetApi="11" in an XML file to indicate that
+   the element will only be inflated in an adequate context.
+
+/home/runner/work/owlfile/owlfile/app/src/main/AndroidManifest.xml:27: Warning: Attribute enableOnBackInvokedCallback is only used in API level 33 and higher (current min is 26) [UnusedAttribute]
+        android:enableOnBackInvokedCallback="true"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/FilesView.kt:189: Error: Must be one of: LineBreaker.BREAK_STRATEGY_SIMPLE, LineBreaker.BREAK_STRATEGY_HIGH_QUALITY, LineBreaker.BREAK_STRATEGY_BALANCED [WrongConstant]
+        StaticLayout.Builder.obtain(x, 0, x.length, pt, max(1, w)).setMaxLines(lines).setEllipsize(TextUtils.TruncateAt.END).setIncludePad(false).setAlignment(if (lines > 1 || grid) Layout.Alignment.ALIGN_CENTER else if (rtl == rtlText(x)) Layout.Alignment.ALIGN_NORMAL else Layout.Alignment.ALIGN_OPPOSITE).setTextDirection(android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR).setBreakStrategy(Layout.BREAK_STRATEGY_SIMPLE).build().also { names.put(k, it) } } }
+                                                                                                                                                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Guard.kt:43: Error: Must be one or more of: KeyProperties.PURPOSE_ENCRYPT, KeyProperties.PURPOSE_DECRYPT, KeyProperties.PURPOSE_SIGN, KeyProperties.PURPOSE_VERIFY, KeyProperties.PURPOSE_WRAP_KEY, KeyProperties.PURPOSE_AGREE_KEY, KeyProperties.PURPOSE_ATTEST_KEY [WrongConstant]
+    private fun key(make: Boolean): SecretKey { val ks = java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }; if (!make) return ks.getKey(KEY, null) as SecretKey; return KeyGenerator.getInstance("AES", "AndroidKeyStore").apply { init(KeyGenParameterSpec.Builder(KEY, 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setKeySize(256).setUserAuthenticationRequired(true).setInvalidatedByBiometricEnrollment(true).build()) }.generateKey() }
+                                                                                                                                                                                                                                                                                                  ~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Main.kt:48: Error: Must be one of: PackageManager.PERMISSION_GRANTED, PackageManager.PERMISSION_DENIED [WrongConstant]
+    override fun jobs() { super.jobs(); if (!asking && Build.VERSION.SDK_INT >= 33 && Jobs.active.isNotEmpty() && !App.prefs.getBoolean("noteAsked", false) && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != 0 && Jobs.active.any { it.job is Transfer }) { asking = true; App.prefs.edit().putBoolean("noteAsked", true).apply(); askFor(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS)) {} } }
+                                                                                                                                                                                                                                      ~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Places.kt:139: Error: Must be one or more of: KeyProperties.PURPOSE_ENCRYPT, KeyProperties.PURPOSE_DECRYPT, KeyProperties.PURPOSE_SIGN, KeyProperties.PURPOSE_VERIFY, KeyProperties.PURPOSE_WRAP_KEY, KeyProperties.PURPOSE_AGREE_KEY, KeyProperties.PURPOSE_ATTEST_KEY [WrongConstant]
+        return javax.crypto.KeyGenerator.getInstance("AES", "AndroidKeyStore").apply { init(android.security.keystore.KeyGenParameterSpec.Builder(A, 3).setBlockModes("GCM").setEncryptionPaddings("NoPadding").setKeySize(256).build()) }.generateKey() }
+                                                                                                                                                     ~
+
+   Explanation for issues of type "WrongConstant":
+   Ensures that when parameter in a method only allows a specific set of
+   constants, calls obey those rules.
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Views.kt:44: Error: Method decodeDrawable must be called from the worker thread, currently inferred thread is UI thread [WrongThread]
+        private fun big(x: Node, t: Task): Any { val px = min(resources.displayMetrics.widthPixels, resources.displayMetrics.heightPixels) * 13 / 10; val f = Near.get(x, t); if (Build.VERSION.SDK_INT >= 28 && (x.ext == "gif" || x.ext == "webp")) { val d = ImageDecoder.decodeDrawable(ImageDecoder.createSource(f)); if (d is AnimatedImageDrawable) return d }; return Pics.decode(f, px) ?: throw Fail(Why.DAMAGED, x.path) }
+                                                                                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "WrongThread":
+   Ensures that a method which expects to be called on a specific thread, is
+   actually called from that thread. For example, calls on methods in widgets
+   should always be made on the UI thread.
+
+   https://developer.android.com/guide/components/processes-and-threads.html#Threads
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Art.kt:122: Warning: Use @RequiresApi(28) instead of @TargetApi` to propagate the requirement to callers of small [UseRequiresApi]
+    @android.annotation.TargetApi(28) private fun small(d: ImageDecoder, s: Size, px: Int) { d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE; val k = minOf(s.width, s.height) / px; if (k > 1) d.setTargetSampleSize(k); d.setOnPartialImageListener { true } }
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Guard.kt:49: Warning: Use @RequiresApi(28) instead of @TargetApi` to propagate the requirement to callers of ask [UseRequiresApi]
+    @android.annotation.TargetApi(28) private fun ask(a: Host, c: Cipher, title: String, no: () -> Unit = {}, yes: (Cipher) -> Unit) { BiometricPrompt.Builder(a).setTitle(title).setNegativeButton(t("كلمة السر", "Password"), a.mainExecutor) { _, _ -> no() }.build().authenticate(BiometricPrompt.CryptoObject(c), CancellationSignal(), a.mainExecutor, object : BiometricPrompt.AuthenticationCallback() { override fun onAuthenticationSucceeded(r: BiometricPrompt.AuthenticationResult) = yes(r.cryptoObject!!.cipher!!); override fun onAuthenticationError(e: Int, s: CharSequence?) { if (e != 13) no() } }) }
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseRequiresApi":
+   The @TargetApi annotation only suppresses API warnings locally.
+   @RequiresApi on the other hand will propagate the requirement out to any
+   callers of this API, making sure that they either perform API level checks
+   (using for example SDK_INT), or defining @RequiresApi annotations
+   themselves.
+
+   (The @TargetApi annotation predates @RequiresApi, and was introduced as an
+   early way to suppress lint API warnings for a particular API level.
+   Accidentally using @TargetApi can lead to crashes since there is no check
+   that other calls to this method actually check that the call is safe.)
+
+/home/runner/.gradle/caches/modules-2/files-2.1/commons-net/commons-net/3.12.0/2c27058f26ffa1c2c627a08320b38b8faffb513b/commons-net-3.12.0.jar: Warning: checkClientTrusted is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers [TrustAllX509TrustManager]
+/home/runner/.gradle/caches/modules-2/files-2.1/commons-net/commons-net/3.12.0/2c27058f26ffa1c2c627a08320b38b8faffb513b/commons-net-3.12.0.jar: Warning: checkClientTrusted is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers [TrustAllX509TrustManager]
+
+   Explanation for issues of type "TrustAllX509TrustManager":
+   This check looks for X509TrustManager implementations whose
+   checkServerTrusted or checkClientTrusted methods do nothing (thus trusting
+   any certificate chain) which could result in insecure network traffic
+   caused by trusting arbitrary TLS/SSL certificates presented by peers.
+
+   https://goo.gle/TrustAllX509TrustManager
+
+/home/runner/work/owlfile/owlfile/app/src/main/res/xml/net.xml:3: Warning: The Network Security Configuration allows the use of user certificates in the release version of your app [AcceptsUserCertificates]
+    <base-config cleartextTrafficPermitted="true"><trust-anchors><certificates src="system"/><certificates src="user"/></trust-anchors></base-config>
+                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AcceptsUserCertificates":
+   Allowing user certificates could allow eavesdroppers to intercept data sent
+   by your app, which could impact the privacy of your users. Consider nesting
+   your app's trust-anchors inside a <debug-overrides> element to make sure
+   they are only available when android:debuggable is set to true.
+
+   https://goo.gle/AcceptsUserCertificates
+   https://developer.android.com/training/articles/security-config#TrustingDebugCa
+
+/home/runner/work/owlfile/owlfile/app/src/main/res/xml/net.xml:3: Warning: Insecure Base Configuration [InsecureBaseConfiguration]
+    <base-config cleartextTrafficPermitted="true"><trust-anchors><certificates src="system"/><certificates src="user"/></trust-anchors></base-config>
+                                            ~~~~
+
+   Explanation for issues of type "InsecureBaseConfiguration":
+   Permitting cleartext traffic could allow eavesdroppers to intercept data
+   sent by your app, which impacts the privacy of your users. Consider only
+   allowing encrypted traffic by setting the cleartextTrafficPermitted tag to
+   false.
+
+   https://goo.gle/InsecureBaseConfiguration
+   https://developer.android.com/preview/features/security-config.html
+
+/home/runner/work/owlfile/owlfile/app/src/main/AndroidManifest.xml:26: Warning: The attribute android:dataExtractionRules only applies for Android 12 and higher; since minSdkVersion is API 26 you should also set android:fullBackupContent [DataExtractionRules]
+        android:dataExtractionRules="@xml/no_backup"
+                                     ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Views.kt:53: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                else if (o == false) { val q = a.dp(110).toFloat(); Art(a).node(c, l[k], width / 2 - q / 2, height / 2 - q / 2, q) }
+                                                                    ~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Views.kt:55: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+                    detail?.takeIf { k == i }?.let { (b, r) -> val g = RectF(r.left * w, r.top * h, r.right * w, r.bottom * h); c.save(); c.concat(m); c.drawBitmap(b, null, g, p); c.restore() } }
+                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Views.kt:124: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        override fun onDraw(c: Canvas) { if (ys.isEmpty()) return; c.save(); c.translate(-x, -y); c.scale(z, z); val r0 = RectF(); for (i in ys.indices) { val h = width * hs[i] / ws[i]; if (ys[i] + h < y / z || ys[i] > (y + height) / z) continue; r0.set(0f, ys[i], width.toFloat(), ys[i] + h); p.color = -1; c.drawRect(r0, p); need(i)?.let { c.drawBitmap(it, null, r0, p) } }; c.restore()
+                                                                                                                          ~~~~~~~
+
+   Explanation for issues of type "DrawAllocation":
+   You should avoid allocating objects during a drawing or layout operation.
+   These are called frequently, so a smooth UI can be interrupted by garbage
+   collection pauses caused by the object allocations.
+
+   The way this is generally handled is to allocate the needed objects up
+   front and to reuse them for each drawing operation.
+
+   Some methods allocate memory on your behalf (such as Bitmap.create), and
+   these should be handled in the same way.
+
+/home/runner/work/owlfile/owlfile/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/App.kt:41: Warning: Do not place Android context classes in static fields; this is a memory leak [StaticFieldLeak]
+        lateinit var me: Context; private set
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+/home/runner/work/owlfile/owlfile/app/src/main/res/drawable/ic_link.xml:1: Warning: The resource R.drawable.ic_link appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:pathData="M10,14a4,4 0 0,0 5.700,0l3,-3A4,4 0 0,0 13,5.300l-1,1M14,10a4,4 0 0,0 -5.700,0l-3,3A4,4 0 0,0 11,18.700l1,-1" android:strokeColor="#FFF" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/></vector>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/res/drawable/ic_mail.xml:1: Warning: The resource R.drawable.ic_mail appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:pathData="M5.5,5.5h13a2,2 0 0,1 2,2v9a2,2 0 0,1 -2,2h-13a2,2 0 0,1 -2,-2v-9a2,2 0 0,1 2,-2zM4,7l8,6 8,-6" android:strokeColor="#FFF" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/></vector>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/res/drawable/ic_moon.xml:1: Warning: The resource R.drawable.ic_moon appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:pathData="M19.500,14.500A8,8 0 0,1 9.500,4.500a8,8 0 1,0 10,10z" android:strokeColor="#FFF" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/></vector>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/res/drawable/ic_speaker.xml:1: Warning: The resource R.drawable.ic_speaker appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:pathData="M4,9.500v5h3.500L12,18.500v-13L7.500,9.500zM15.500,9a4.500,4.500 0 0,1 0,6M18,6.500a8,8 0 0,1 0,11" android:strokeColor="#FFF" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/></vector>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/res/drawable/ic_sun.xml:1: Warning: The resource R.drawable.ic_sun appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:pathData="M8,12a4,4 0 1,0 8,0a4,4 0 1,0 -8,0M12,3v2M12,19v2M3,12h2M19,12h2M5.600,5.600l1.400,1.400M17,17l1.400,1.400M18.400,5.600L17,7M7,17l-1.400,1.400" android:strokeColor="#FFF" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round"/></vector>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/owlfile/owlfile/app/src/main/res/values/values.xml:9: Warning: The resource R.color.splash appears to be unused [UnusedResources]
+    <color name="splash">#0E0F10</color>
+           ~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+   Available options:
+
+   **skip-libraries** (default is true):
+   Whether the unused resource check should skip reporting unused resources in libraries.
+
+   Many libraries will declare resources that are part of the library surface; other modules depending on the library will also reference the resources. To avoid reporting all these resources as unused (in the context of a library), the unused resource check normally skips reporting unused resources in libraries. Instead, run the unused resource check on the consuming app module (along with `checkDependencies=true`).
+
+   However, there are cases where you want to check that all the resources declared in a library are used; in that case, you can disable the skip option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UnusedResources">
+           <option name="skip-libraries" value="true" />
+       </issue>
+   </lint>
+   ```
+
+/home/runner/work/owlfile/owlfile/app/src/main/kotlin/com/owlfile/app/Files.kt:65: Warning: Consider also using StorageManager#getAllocatableBytes and allocateBytes which will consider clearable cached data [UsableSpace]
+        f.parentFile!!.mkdirs(); if (Places.room.usableSpace < n.size + (50L shl 20)) throw Fail(Why.FULL, n.path); val t = File(f.parentFile, ".part"); n.fs.read(n.path).use { i -> t.outputStream().use { o -> val b = ByteArray(1 shl 16); var g = 0L; while (true) { k.check(); val r = i.read(b); if (r < 0) break; o.write(b, 0, r); g += r; at(g / maxOf(1f, n.size.toFloat())) } } }; t.renameTo(f); return f
+                                                 ~~~~~~~~~~~
+
+   Explanation for issues of type "UsableSpace":
+   When you need to allocate disk space for large files, consider using the
+   new allocateBytes(FileDescriptor, long) API, which will automatically clear
+   cached files belonging to other apps (as needed) to meet your request.
+
+   When deciding if the device has enough disk space to hold your new data,
+   call getAllocatableBytes(UUID) instead of using getUsableSpace(), since the
+   former will consider any cached data that the system is willing to clear on
+   your behalf.
+
+   Note that these methods require API level 26. If your app is running on
+   older devices, you will probably need to use both APIs, conditionally
+   switching on Build.VERSION.SDK_INT. Lint only looks in the same compilation
+   unit to see if you are already using both APIs, so if it warns even though
+   you are already using the new API, consider moving the calls to the same
+   file or suppressing the warning.
+
+10 errors, 23 warnings
