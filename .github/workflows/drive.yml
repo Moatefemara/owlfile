@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON(inputs.only || '[{"api": 35, "plan": "tour"}, {"api": 35, "plan": "safe"}, {"api": 35, "plan": "card"}, {"api": 35, "plan": "doors"}, {"api": 26, "plan": "safe"}, {"api": 28, "plan": "card"}, {"api": 30, "plan": "safe"}, {"api": 36, "plan": "safe"}, {"api": 36, "plan": "doors"}, {"api": "37.2", "plan": "safe"}, {"api": "37.2", "plan": "doors"}, {"api": "37.2", "plan": "card"}]') }}
+          ${{ fromJSON(inputs.only || '[{"api": 35, "plan": "tour"}, {"api": 35, "plan": "safe"}, {"api": 35, "plan": "card"}, {"api": 35, "plan": "doors"}, {"api": 26, "plan": "safe"}, {"api": 28, "plan": "card"}, {"api": 30, "plan": "safe"}, {"api": 36, "plan": "safe"}, {"api": 36, "plan": "doors"}, {"api": "37.2", "plan": "safe", "img": "google_atd"}, {"api": "37.2", "plan": "doors", "img": "google_atd"}, {"api": "37.2", "plan": "card", "img": "google_atd"}]') }}
     env: { ANDROID_AVD_HOME: /home/runner/avd }
     steps:
       - uses: actions/checkout@v5
