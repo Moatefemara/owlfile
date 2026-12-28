@@ -100,7 +100,7 @@ object Places {
     var ways: List<String> get() = read("ways"); set(v) = save("ways", v.take(12))
     fun went(l: Loc) { if (l.fs.id == "vault" || l.fs.id.startsWith("arc:") || volumes.any { it.top == l }) return; ways = listOf(l.key) + (ways - l.key) }
 
-    fun title(l: Loc): String = volumes.firstOrNull { it.top == l }?.title ?: if (l.path == "/") when { l.fs.id == "vault" -> t("الخزنة", "Vault"); l.fs is ArcFs -> (l.fs as ArcFs).outer.name; l.fs.id.startsWith("net:") -> Lan.all().firstOrNull { "net:" + it.id == l.fs.id }?.title ?: ""; else -> t("الملفات", "Files") } else known(l) ?: l.name
+    fun title(l: Loc): String = volumes.firstOrNull { it.top == l }?.title ?: if (l.path == "/") when { l.fs.id == "vault" -> t("الخزنة", "Vault"); l.fs is ArcFs -> (l.fs as ArcFs).outer.name; l.fs.id.startsWith("net:") -> Lan.all().firstOrNull { "net:" + it.id == l.fs.id }?.title ?: ""; else -> t("الملفات", "Files") } else known(l) ?: if (l.fs === phone && up(l.path) == "/storage") t("كارت الذاكرة", "Memory card") else l.name
     /** The usual folders by the names people call them, with the real name kept on the file itself. */
     fun known(l: Loc): String? = if (l.fs !== phone || !App.arabic || up(l.path) != main) null else when (l.name) { "Download" -> "التنزيلات"; "DCIM" -> "الكاميرا"; "Pictures" -> "الصور"; "Documents" -> "المستندات"; "Movies" -> "الأفلام"; "Music" -> "الموسيقى"; else -> null }
     /** From the top of the disk to this folder. */

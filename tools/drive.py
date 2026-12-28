@@ -101,6 +101,10 @@ def fill():
     sh(f"cd {SD}/DCIM/Camera; for f in IMG_*; do n=${{f#IMG_}}; touch -t $(echo $n | cut -c1-8)$(echo $n | cut -c10-13) $f; done; cd {SD}; find Documents Pictures Movies Music -type f -exec touch -t 202612201130 {{}} +; rmdir Alarms Audiobooks Notifications Podcasts Ringtones Recordings")
     sh("content call --uri content://media --method scan_volume --arg external_primary" if API >= 29 else f"for f in $(find {SD}/DCIM {SD}/Pictures -type f | tr ' ' '?'); do am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d \"file://$f\" > /dev/null; done", 180); time.sleep(4)
 
+def look():
+    """Only to see whether this phone can be used at all."""
+    allow(); start(); shot("home"); check("home shows", find("الرئيسية") is not None, words())
+
 def tour():
     fill(); start(False); time.sleep(.9); shot("00-splash"); saw("asks for the permission with a reason", "ادّي الإذن", 25); shot("01-welcome"); tap("ادّي الإذن", roll=False)
     if API >= 30:
@@ -206,9 +210,10 @@ def lent(ip, port, code):
         except ftplib.error_perm: wrong = True
         check("computer: a wrong password is refused", wrong); f = Ftp(); f.connect("127.0.0.1", way(port), 20); f.encoding = "utf-8"; f.login("owl", code); f.cwd("Documents"); l = f.nlst(); check("computer: lists the files", "عقد التوريد.pdf" in " ".join(l), l)
         b = io.BytesIO(); f.retrbinary("RETR عقد التوريد.pdf", b.write); import hashlib; check("computer: a file arrives whole", sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").startswith(hashlib.sha256(b.getvalue()).hexdigest()), len(b.getvalue()))
-        try: f.storbinary("STOR x.txt", io.BytesIO(b"x")); ok = False
-        except ftplib.all_errors: ok = True
-        check("computer: can't write unless allowed", ok and "x.txt" not in ls(f"{SD}/Documents")); f.close()
+        f.storbinary("STOR من الكمبيوتر.txt", io.BytesIO(b"hello")); check("computer: puts a file on the phone", sh(f"cat '{SD}/Documents/من الكمبيوتر.txt'") == "hello"); f.delete("من الكمبيوتر.txt"); check("computer: what it deletes goes to the bin", "من الكمبيوتر.txt" not in ls(f"{SD}/Documents") and "من الكمبيوتر.txt" in sh(f"find {SD}/.OwlBin")); tap("الكمبيوتر يقدر يعدّل ويمسح"); time.sleep(1)
+        try: f.storbinary("STOR x.txt", io.BytesIO(b"x")); no = False
+        except ftplib.all_errors: no = True
+        check("computer: can't write once that is switched off", no and "x.txt" not in ls(f"{SD}/Documents")); f.close()
     except Exception as e: check("computer: talks", False, repr(e))
 def doors():
     allow(); fill(); start(); time.sleep(2); into("التنزيلات"); tap("صور الموقع.zip"); saw("opens inside an archive", "صور الموقع"); shot("zip-inside"); tap("ملاحظات الموقع.txt"); saw("reads a file in the archive", "ملاحظات الموقع"); time.sleep(1); shot("zip-text"); back(); hold("صور الموقع"); tap("فك لـ", exact=True); time.sleep(1); shot("zip-to"); tap("فك هنا", exact=True); idle_work(); time.sleep(1); check("unpacked", len(ls(f"{SD}/Download/صور الموقع")) == 4, ls(f"{SD}/Download")); back(); 
