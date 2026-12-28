@@ -20,11 +20,13 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with: { ref: results-apk, path: built }
+      - uses: actions/checkout@v5
+        with: { ref: samples, path: made }
       - name: start the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-          mkdir -p $ANDROID_AVD_HOME out; (sudo apt-get install -yq ffmpeg python3-pil > apt.log 2>&1; python3 tools/samples.py samples) &
+          mkdir -p $ANDROID_AVD_HOME out; mv made/samples samples
           SM=$ANDROID_HOME/cmdline-tools/latest/bin
           IMG="system-images;android-${{ matrix.api }};${{ matrix.img || 'google_apis' }};x86_64"
           yes | $SM/sdkmanager --install emulator platform-tools "$IMG" > /dev/null
@@ -32,7 +34,6 @@ jobs:
           printf 'hw.keyboard=yes\nhw.ramSize=3072\ndisk.dataPartition.size=6G\n' >> $ANDROID_AVD_HOME/t.avd/config.ini
           nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > out/emu.log 2>&1 &
           timeout 600 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-          for i in $(seq 60); do [ -d "samples/DCIM" ] && ! pgrep -f samples.py > /dev/null && break; sleep 2; done; ls samples
       - name: use the app
         run: PATH=$PATH:$ANDROID_HOME/platform-tools python3 -u tools/drive.py ${{ matrix.plan }} built/test.apk 2>&1 | tee out/report.txt; exit ${PIPESTATUS[0]}
       - if: always()
