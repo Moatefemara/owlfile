@@ -93,7 +93,7 @@ def fill():
 def tour():
     fill(); start(False); time.sleep(.9); shot("00-splash"); saw("asks for the permission with a reason", "ادّي الإذن", 25); shot("01-welcome"); tap("ادّي الإذن", roll=False)
     if API >= 30:
-        time.sleep(2); l = dump(); sw = [n for n in l if "Switch" in (n.cls or "") or n.cls == "android.widget.CheckBox"]; check("the phone's page opens", bool(sw), words(l))
+        time.sleep(2); l = dump(); sw = [n for n in l if "السماح بالوصول" in n.text or "السماح للوصول" in n.text or "Switch" in (n.cls or "")]; check("the phone's page opens", bool(sw), words(l))
         if sw: point(*sw[0].mid(), 1.5)
         back(1.5)
     saw("home after the permission", "الرئيسية", 20); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS"); time.sleep(2.5); shot("02-home"); check("latest files are on the home page", find("آخر حاجة وصلت") is not None, words())
