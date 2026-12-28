@@ -105,6 +105,17 @@ def look():
     """Only to see whether this phone can be used at all."""
     allow(); start(); shot("home"); check("home shows", find("الرئيسية") is not None, words())
 
+def probe():
+    """How lists move on this phone, step by step."""
+    allow(); sh(f"cd {SD}; for i in $(seq 10 40); do mkdir -p نن$i; done"); start(); into()
+    def at(): return [n.text or n.desc for n in dump() if re.match("نن|[A-Z]", n.text or n.desc)]
+    print("     size", W, H, sh("wm density"), flush=True); print("     first", at(), flush=True)
+    for i in range(6): scroll(True); print("     up", i, at(), flush=True)
+    time.sleep(2); print("     later", at(), flush=True)
+    for i in range(3): scroll(False); print("     down", i, at(), flush=True)
+    print("     " + sh("settings get global animator_duration_scale; settings get secure long_press_timeout; dumpsys input | grep -iE 'touchable|slop' | head -5").replace("\n", " | "), flush=True)
+    into("نن12"); print("     in an empty folder", words().replace("\n", " | "), flush=True)
+
 def tour():
     fill(); start(False); time.sleep(.9); shot("00-splash"); saw("asks for the permission with a reason", "ادّي الإذن", 25); shot("01-welcome"); tap("ادّي الإذن", roll=False)
     if API >= 30:
