@@ -47,8 +47,14 @@ def tap(s, sec=10, exact=False, roll=True):
         if n: break
     if not n: check(f"tap {s}", False, words()); return False
     point(*n.mid()); return True
+def more():
+    """More, on the bar of the selected files and not the one of the page."""
+    n = [x for x in dump() if "المزيد" in (x.text, x.desc)]; point(*n[-1].mid(), .8) if n else check("tap المزيد", False, words())
 def hold(s, ms=900):
-    n = wait(s, 8, True) or wait(s, 3)
+    n = wait(s, 5, True) or wait(s, 2)
+    for d in [True] * 6 if not n else []:
+        scroll(d); n = find(s, exact=True)
+        if n: break
     if not n: check(f"hold {s}", False, words()); return False
     x, y = n.mid(); sh(f"input swipe {x} {y} {x} {y} {ms}"); time.sleep(.6); return True
 def saw(name, s, sec=15): n = wait(s, sec); check(name, n is not None, words()); return n
@@ -108,9 +114,11 @@ def tour():
 
 def pick_all(): tap("المزيد", exact=True); tap("حدّد الكل")
 def into(*p):
-    tap("ملفاتي", exact=True); n = find("ذاكرة الموبايل", exact=True)
-    l = [n for n in dump() if n.text == "ذاكرة الموبايل" or n.desc == "ذاكرة الموبايل"]; c = [n for n in l if n.box[1] > 200 * H // 2400 and n.box[3] < 420 * H // 2400] or l
-    if c: point(*c[-1].mid(), 1)
+    """To a folder of the phone, from its top."""
+    for _ in range(4):
+        if find("الرئيسية", exact=True): break
+        back()
+    tap("الرئيسية", exact=True); scroll(False); tap("ذاكرة الموبايل", exact=True); time.sleep(.7)
     for x in p: tap(x, exact=True); time.sleep(.5)
 def idle_work(sec=240):
     end = time.time() + sec; time.sleep(1)
@@ -133,22 +141,24 @@ def safe():
         start(False); saw(f"{name}: offers to go on", "ما كملش", 25); shot(f"{name}-2"); tap("كمّل", exact=True); check(f"{name}: goes on to the end", idle_work(), words()); time.sleep(1); shot(f"{name}-3")
         check(f"{name}: all arrived whole", sums(f"{SD}/{dest}/كبير") == orig, len(sums(f"{SD}/{dest}/كبير"))); check(f"{name}: no scraps left", not leftovers(dest), leftovers(dest)); check(f"{name}: source " + ("kept" if name == "copy" else "gone"), (sums(f"{SD}/كبير") == orig) if name == "copy" else not sh(f"ls -d '{SD}/كبير'").strip(), sh(f"ls -R '{SD}/كبير' | head"))
     # the same names again
-    sh(f"mkdir -p '{SD}/قديم' '{SD}/جديد'; echo old > '{SD}/قديم/تقرير.txt'; echo new > '{SD}/جديد/تقرير.txt'"); into("جديد"); hold("تقرير.txt"); tap("نسخ", exact=True); into("قديم"); tap("انسخ هنا", exact=True); saw("clash: asks", "في ملف بنفس الاسم"); shot("clash"); tap("سيب الاتنين"); time.sleep(1.5); check("clash: keeps both", sh(f"cat '{SD}/قديم/تقرير.txt' '{SD}/قديم/تقرير (2).txt'").split() == ["old", "new"], ls(f"{SD}/قديم"))
-    into("جديد"); hold("تقرير.txt"); tap("نسخ", exact=True); into("قديم"); tap("انسخ هنا", exact=True); wait("في ملف بنفس الاسم"); tap("بدّل القديم"); time.sleep(1.5); check("clash: replaces", sh(f"cat '{SD}/قديم/تقرير.txt'") == "new"); tap("تراجع", roll=False); time.sleep(2); check("clash: undo brings the old one back", sh(f"cat '{SD}/قديم/تقرير.txt'") == "old", sh(f"cat '{SD}/قديم/'*"))
+    sh(f"mkdir -p '{SD}/قديم' '{SD}/وارد'; echo old > '{SD}/قديم/تقرير.txt'; echo new > '{SD}/وارد/تقرير.txt'"); into("وارد"); hold("تقرير.txt"); tap("نسخ", exact=True); into("قديم"); tap("انسخ هنا", exact=True); saw("clash: asks", "في ملف بنفس الاسم"); shot("clash"); tap("سيب الاتنين"); time.sleep(1.5); check("clash: keeps both", sh(f"cat '{SD}/قديم/تقرير.txt' '{SD}/قديم/تقرير (2).txt'").split() == ["old", "new"], ls(f"{SD}/قديم"))
+    into("وارد"); hold("تقرير.txt"); tap("نسخ", exact=True); into("قديم"); tap("انسخ هنا", exact=True); wait("في ملف بنفس الاسم"); tap("بدّل القديم"); time.sleep(1.5); check("clash: replaces", sh(f"cat '{SD}/قديم/تقرير.txt'") == "new"); tap("تراجع", roll=False); time.sleep(2); check("clash: undo brings the old one back", sh(f"cat '{SD}/قديم/تقرير.txt'") == "old", sh(f"cat '{SD}/قديم/'*"))
     # bin
     into("قديم"); n = wait("تقرير (2).txt"); x, y = n.mid(); sh(f"input swipe {W//5} {y} {W*4//5} {y} 260"); time.sleep(1.6); check("push to the bin", "تقرير (2).txt" not in ls(f"{SD}/قديم"), ls(f"{SD}/قديم")); shot("binned"); tap("الأدوات", exact=True); tap("السلة", exact=True); tap("تقرير (2).txt"); tap("رجّعه مكانه"); time.sleep(1.5); check("comes back from the bin", sh(f"cat '{SD}/قديم/تقرير (2).txt'") == "new", ls(f"{SD}/قديم")); back()
     into(); hold("تاني"); tap("للسلة", exact=True); time.sleep(1.5); check("a big folder goes to the bin at once", "تاني" not in ls(SD)); tap("تراجع", roll=False); time.sleep(2); check("and undo brings all of it back", sums(f"{SD}/تاني/كبير") == orig)
     # full storage, seen before starting and met in the middle
-    free = int(sh("df /data | tail -1").split()[3]) // 1024; sh(f"fallocate -l {free - 330}M /data/local/tmp/fill"); before = sums(f"{SD}/تاني"); into(); hold("تاني"); tap("نسخ", exact=True); into("جديد"); tap("انسخ هنا", exact=True); saw("full: says so before starting", "المساحة مش كفاية"); shot("full-1"); tap("وقّف"); time.sleep(1); check("full: nothing half made", "تاني" not in ls(f"{SD}/جديد") or not leftovers("جديد"), ls(f"{SD}/جديد")); back() if find("ما كملش") else 0; time.sleep(.5)
-    sh("rm /data/local/tmp/fill"); free = int(sh("df /data | tail -1").split()[3]) // 1024; into("جديد"); tap("انسخ هنا", exact=True) if find("انسخ هنا") else 0; sh(f"fallocate -l {max(1, free - 420)}M /data/local/tmp/fill"); n = wait("المساحة خلصت", 40); shot("full-2"); check("full: told in the middle", n is not None, words())
-    if n: sh("rm /data/local/tmp/fill"); tap("جرّب تاني"); check("full: goes on after room is made", idle_work(), words()); time.sleep(1); check("full: all whole in the end", sums(f"{SD}/جديد/تاني") == before, len(sums(f"{SD}/جديد/تاني")))
+    free = int(sh("df /data | tail -1").split()[3]) // 1024; sh(f"fallocate -l {free - 330}M /data/local/tmp/fill"); before = sums(f"{SD}/تاني"); into(); hold("تاني"); tap("نسخ", exact=True); into("وارد"); tap("انسخ هنا", exact=True); saw("full: says so before starting", "المساحة مش كفاية"); shot("full-1"); tap("وقّف"); time.sleep(1); check("full: nothing half made", "تاني" not in ls(f"{SD}/وارد") or not leftovers("وارد"), ls(f"{SD}/وارد")); back() if find("ما كملش") else 0; time.sleep(.5)
+    sh("rm /data/local/tmp/fill"); free = int(sh("df /data | tail -1").split()[3]) // 1024; into("وارد"); tap("انسخ هنا", exact=True) if find("انسخ هنا") else 0; sh(f"fallocate -l {max(1, free - 420)}M /data/local/tmp/fill"); n = wait("المساحة خلصت", 40); shot("full-2"); check("full: told in the middle", n is not None, words())
+    if n: sh("rm /data/local/tmp/fill"); tap("جرّب تاني"); check("full: goes on after room is made", idle_work(), words()); time.sleep(1); check("full: all whole in the end", sums(f"{SD}/وارد/تاني") == before, len(sums(f"{SD}/وارد/تاني")))
     sh("rm -f /data/local/tmp/fill"); check("full: source untouched", sums(f"{SD}/تاني") == before)
     # a folder with very many files
     sh(f"mkdir -p '{SD}/كتير'; cd '{SD}/كتير'; i=0; while [ $i -lt 6000 ]; do echo $i > f$i.txt; i=$((i+1)); done", 400); into("كتير"); n = saw("6000 files open", "6000 ملف", 25); [scroll() for _ in range(3)]; shot("many"); sh(f"dumpsys gfxinfo {PKG} reset"); [sh(f"input swipe 540 1700 540 500 120") for _ in range(6)]; g = sh(f"dumpsys gfxinfo {PKG} | grep -E 'Janky|percentile' | head -6"); print("     " + g.replace("\n", " | "), flush=True)
     into(); hold("كتير"); tap("نقل", exact=True); into("هدف"); tap("انقل هنا", exact=True); idle_work(); check("6000 files moved", sh(f"ls '{SD}/هدف/كتير' | wc -l") == "6000")
 
 def card():
-    allow(); fill(); sh("sm set-virtual-disk true"); time.sleep(4); d = sh("sm list-disks").split("\n")[0].strip(); print("     disk", d, flush=True); sh(f"sm partition {d} public"); time.sleep(6); v = sh("sm list-volumes public"); print("     " + v, flush=True); check("the card is in", "mounted" in v, v); uuid = v.split()[-1] if v else ""; CARD = f"/storage/{uuid}"; pub = v.split()[0] if v else ""
+    allow(); fill(); v = sh("sm list-volumes public")
+    if "mounted" not in v: sh("sm set-virtual-disk true"); time.sleep(4); d = sh("sm list-disks").split("\n")[0].strip(); print("     disk", d, flush=True); sh(f"sm partition {d} public"); time.sleep(6); v = sh("sm list-volumes public")
+    v = v.split("\n")[0]; print("     " + v, flush=True); check("the card is in", "mounted" in v, v); uuid = v.split()[-1] if v else ""; CARD = f"/storage/{uuid}"; pub = v.split()[0] if v else ""
     start(); time.sleep(2); shot("card-home"); saw("home shows the card", "كارت الذاكرة"); sh(f"dd if=/dev/urandom of='{SD}/فيلم.bin' bs=1048576 count=300 2>/dev/null", 120); one = sh(f"sha256sum '{SD}/فيلم.bin'").split()[0]; into(); hold("فيلم.bin"); tap("نسخ", exact=True); tap("الرئيسية", exact=True); tap("كارت الذاكرة"); time.sleep(1); tap("انسخ هنا", exact=True); time.sleep(1)
     if API < 30:
         saw("asks for the card's permission", "ادّي الإذن"); shot("card-door-0"); tap("ادّي الإذن"); tap("افتح الصفحة"); time.sleep(3); shot("card-door"); print("     " + words().replace("\n", " | ")[:400], flush=True)
@@ -170,12 +180,12 @@ def card():
 def doors():
     allow(); fill(); start(); time.sleep(2); into("التنزيلات"); tap("صور الموقع.zip"); saw("opens inside an archive", "صور الموقع"); shot("zip-inside"); tap("ملاحظات الموقع.txt"); saw("reads a file in the archive", "ملاحظات الموقع"); time.sleep(1); shot("zip-text"); back(); hold("صور الموقع"); tap("فك لـ", exact=True); time.sleep(1); shot("zip-to"); tap("فك هنا", exact=True); idle_work(); time.sleep(1); check("unpacked", len(ls(f"{SD}/Download/صور الموقع")) == 4, ls(f"{SD}/Download")); back(); 
     into("المستندات"); tap("ملاحظات الموقع.txt"); time.sleep(1.5); shot("text"); point(W // 2, H // 2); typed("ZZ9"); shot("text-2"); tap("احفظ", exact=True, roll=False); time.sleep(1.5); check("saves what was typed", "ZZ9" in sh(f"cat '{SD}/Documents/ملاحظات الموقع.txt'"), sh(f"cat '{SD}/Documents/ملاحظات الموقع.txt'")); back(.5); back() if not find("الرئيسية", exact=True) else 0
-    hold("قديم.txt"); tap("المزيد", exact=True); time.sleep(.6); shot("more"); tap("غيّر الاسم"); time.sleep(.8); sh("input keyevent 29"); time.sleep(.3); tap("احفظ", exact=True, roll=False); time.sleep(1.5); print("     " + str(ls(f"{SD}/Documents")), flush=True); check("renames, and keeps the ending", "a.txt" in ls(f"{SD}/Documents"), ls(f"{SD}/Documents"))
+    hold("قديم.txt"); more(); time.sleep(.6); shot("more"); tap("غيّر الاسم"); time.sleep(.8); sh("input keyevent 29"); time.sleep(.3); tap("احفظ", exact=True, roll=False); time.sleep(1.5); print("     " + str(ls(f"{SD}/Documents")), flush=True); check("renames, and keeps the ending", "a.txt" in ls(f"{SD}/Documents"), ls(f"{SD}/Documents"))
     # vault
-    pw = "abc12345"; one = sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").split()[0]; hold("عقد التوريد.pdf"); tap("المزيد", exact=True); tap("انقل للخزنة"); saw("vault: asks to be made", "اعمل خزنة"); e = [n for n in dump() if n.cls == "android.widget.EditText"]; point(*e[0].mid(), .5); typed(pw); point(*e[1].mid(), .5); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed(pw); back(.6); shot("vault-make"); n = [x for x in dump() if x.desc == "اعمل الخزنة" or x.text == "اعمل الخزنة"]; point(*n[-1].mid(), 3) if n else 0; idle_work(); time.sleep(1); check("vault: the file left the folder", "عقد التوريد.pdf" not in ls(f"{SD}/Documents")); r = sh(f"grep -rl PDF {SD}/.OwlVault | head"); check("vault: nothing readable inside", not r, r)
-    stop(); start(); tap("الأدوات", exact=True); tap("الخزنة", exact=True); time.sleep(1); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed("wrongpw"); sh("input keyevent 66"); saw("vault: a wrong password is refused", "كلمة السر غلط"); [sh("input keyevent 67") for _ in range(9)]; typed(pw); sh("input keyevent 66"); time.sleep(2); saw("vault: opens", "عقد التوريد.pdf"); hold("عقد التوريد.pdf"); tap("المزيد", exact=True); tap("طلّع من الخزنة"); time.sleep(1); tap("المستندات"); time.sleep(.6); tap("طلّعه هنا", exact=True); idle_work(); time.sleep(1); check("vault: gives the file back whole", sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").startswith(one), ls(f"{SD}/Documents"))
+    pw = "abc12345"; one = sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").split()[0]; hold("عقد التوريد.pdf"); more(); tap("انقل للخزنة"); saw("vault: asks to be made", "اعمل خزنة"); e = [n for n in dump() if n.cls == "android.widget.EditText"]; point(*e[0].mid(), .5); typed(pw); point(*e[1].mid(), .5); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed(pw); back(.6); shot("vault-make"); n = [x for x in dump() if x.desc == "اعمل الخزنة" or x.text == "اعمل الخزنة"]; point(*n[-1].mid(), 3) if n else 0; idle_work(); time.sleep(1); check("vault: the file left the folder", "عقد التوريد.pdf" not in ls(f"{SD}/Documents")); r = sh(f"grep -rl PDF {SD}/.OwlVault | head"); check("vault: nothing readable inside", not r, r)
+    stop(); start(); tap("الأدوات", exact=True); tap("الخزنة", exact=True); time.sleep(1); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed("wrongpw"); sh("input keyevent 66"); saw("vault: a wrong password is refused", "كلمة السر غلط"); [sh("input keyevent 67") for _ in range(9)]; typed(pw); sh("input keyevent 66"); time.sleep(2); saw("vault: opens", "عقد التوريد.pdf"); hold("عقد التوريد.pdf"); more(); tap("طلّع من الخزنة"); time.sleep(1); tap("المستندات"); time.sleep(.6); tap("طلّعه هنا", exact=True); idle_work(); time.sleep(1); check("vault: gives the file back whole", sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").startswith(one), ls(f"{SD}/Documents"))
     # pack
-    into(); hold("مشروع العمارة"); tap("المزيد", exact=True); tap("اعمل ملف مضغوط"); time.sleep(.8); shot("pack"); tap("اضغط", exact=True); idle_work(); time.sleep(1); sh(f"cd /data/local/tmp && rm -rf z && mkdir z && cd z && unzip -q '{SD}/مشروع العمارة.zip'"); a = sums(f"{SD}/مشروع العمارة"); b = sums("/data/local/tmp/z/مشروع العمارة"); check("packs a folder whole", a == b and len(a) > 5, f"{len(a)} {len(b)} {ls(SD)}")
+    into(); hold("مشروع العمارة"); more(); tap("اعمل ملف مضغوط"); time.sleep(.8); shot("pack"); tap("اضغط", exact=True); idle_work(); time.sleep(1); sh(f"cd /data/local/tmp && rm -rf z && mkdir z && cd z && unzip -q '{SD}/مشروع العمارة.zip'"); a = sums(f"{SD}/مشروع العمارة"); b = sums("/data/local/tmp/z/مشروع العمارة"); check("packs a folder whole", a == b and len(a) > 5, f"{len(a)} {len(b)} {ls(SD)}")
     # lent to a computer
     tap("الأدوات", exact=True); tap("افتح ملفاتك من الكمبيوتر"); tap("ابدأ", exact=True); time.sleep(1.5); l = dump(); w = words(l); port = re.search(r"ftp://[\d.]+:(\d+)", w); code = [n.text for n in l if re.fullmatch(r"\d{6}", n.text)]
     if check("computer: address and password show", bool(port and code), w): r = sh(f"curl -s --max-time 20 'ftp://owl:{code[0]}@{re.search(r'ftp://([^\s|]+)', w)[1]}/Documents/' | head -5"); check("computer: lists the files", "txt" in r or "pdf" in r, r)

@@ -50,7 +50,7 @@ object Places {
             if (v.state != Environment.MEDIA_MOUNTED && v.state != Environment.MEDIA_MOUNTED_READ_ONLY) continue
             val dir = if (Build.VERSION.SDK_INT >= 30) v.directory else try { File(StorageVolume::class.java.getMethod("getPath").invoke(v) as String) } catch (e: Exception) { if (v.isPrimary) Environment.getExternalStorageDirectory() else null }
             val id = v.uuid ?: if (v.isPrimary) "primary" else continue; val said = v.getDescription(App.me).orEmpty(); val usb = !v.isPrimary && Regex("usb|otg|يو ?إس ?بي", RegexOption.IGNORE_CASE).containsMatchIn(said)
-            val title = if (v.isPrimary) t("ذاكرة الموبايل", "Phone storage") else if (usb) t("فلاشة USB", "USB drive") else t("كارت الذاكرة", "Memory card")
+            val title = if (v.isPrimary) t("ذاكرة الموبايل", "Phone storage") else (if (usb) t("فلاشة USB", "USB drive") else t("كارت الذاكرة", "Memory card")).let { k -> val n = out.count { o -> !o.main && o.usb == usb }; if (n == 0) k else "$k ${n + 1}" }
             if (dir != null && (v.isPrimary || dir.canRead())) { out.add(Volume(id, Loc(phone, dir.path), title, v.isPrimary, usb, true, v)); if (!v.isPrimary && Build.VERSION.SDK_INT < 30) trees[id]?.let { c[dir.path] = SafFs(id, it.uri) } }
             else { val g = trees[id]; val f = g?.let { SafFs(id, it.uri) }; out.add(Volume(id, if (f != null) Loc(f, "/") else Loc(phone, dir?.path ?: "/storage/$id"), title, false, usb, f != null, v)); if (f != null) synchronized(inside) { inside[f.id] = f } }
         }

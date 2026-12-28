@@ -401,7 +401,7 @@ class Bin(val fs: Fs, val root: String) {
     fun put(l: Loc): Binned {
         val n = l.stat() ?: throw Fail(Why.GONE, l.path)
         if (inside(dir, l.path) || inside(l.path, dir)) throw Fail(Why.NO_BIN, l.path)
-        if (fs.stat(dir) == null) try { fs.mkdir(dir) } catch (e: IOException) { throw Fail(Why.NO_BIN, l.path, e) }
+        if (fs.stat(dir) == null) try { fs.mkdir(dir) } catch (e: IOException) { throw if (e is Fail && e.why == Why.DENIED && e.note.isNotEmpty()) e else Fail(Why.NO_BIN, l.path, e) }
         val quiet = join(dir, ".nomedia"); if (fs.stat(quiet) == null) try { fs.write(quiet).close() } catch (e: IOException) { }
         val b = Binned(this, Job.newId() + "-" + Integer.toHexString(System.identityHashCode(n) and 0xffff), l.name, l.path, System.currentTimeMillis(), n.dir, n.size)
         val home = join(dir, b.id)

@@ -36,7 +36,10 @@ jobs:
           nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > out/emu.log 2>&1 &
           timeout 600 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
       - name: use the app
-        run: PATH=$PATH:$ANDROID_HOME/platform-tools python3 -u tools/drive.py ${{ matrix.plan }} built/test.apk 2>&1 | tee out/report.txt; exit ${PIPESTATUS[0]}
+        run: |
+          (while sleep 100; do bash tools/keep.sh results-${{ matrix.plan }}-${{ matrix.api }} out/* > /dev/null 2>&1; done) &
+          PATH=$PATH:$ANDROID_HOME/platform-tools python3 -u tools/drive.py ${{ matrix.plan }} built/test.apk 2>&1 | tee out/report.txt; exit ${PIPESTATUS[0]}
+        env: { GH_TOKEN: "${{ github.token }}" }
       - if: always()
         run: bash tools/keep.sh results-${{ matrix.plan }}-${{ matrix.api }} out/*
         env: { GH_TOKEN: "${{ github.token }}" }
