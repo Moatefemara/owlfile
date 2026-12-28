@@ -47,9 +47,9 @@ def tap(s, sec=10, exact=False, roll=True):
     n = wait(s, sec if not roll else min(sec, 6), exact)
     way = []
     for d in ([True] * 6 + [False] * 8) if roll and not n else []:
-        scroll(d); time.sleep(.3); l = dump(); n = find(s, l, exact=exact); way.append([x.text or x.desc for x in l if x.text or x.desc][-7:-3])
+        scroll(d); time.sleep(.3); l = dump(); n = find(s, l, exact=exact); way.append([x.text or x.desc for x in l if x.text or x.desc][8:])
         if n: break
-    if not n: check(f"tap {s}", False, words() + "\n" + str(way[:6])); return False
+    if not n: check(f"tap {s}", False, words() + "\n" + str(way[1:7:2])); return False
     point(*n.mid()); return True
 def more():
     """More, on the bar of the selected files and not the one of the page."""
