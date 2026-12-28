@@ -1,0 +1,5 @@
+ok   installs
+ok   home shows
+ok   look: no crash
+ok   look: never stuck
+4 ok, 0 failed, 24 s, Android API 37
