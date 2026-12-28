@@ -199,7 +199,7 @@ abstract class Host : Activity(), Jobs.Watcher {
     override fun onStart() { super.onStart(); here = true; Jobs.visible = true; Jobs.watchers.add(this); Worker.seen(); if (Places.refresh()) ui.post { stack.forEach { it.changed(emptySet()) } }; drawPill(); drawTray(); Jobs.question?.let { asked(it) }; if (stack.isNotEmpty()) now.shown() }
     override fun onStop() { here = false; Jobs.watchers.remove(this); Jobs.visible = Jobs.watchers.isNotEmpty(); if (stack.isNotEmpty()) now.hidden(); super.onStop() }
     override fun onDestroy() { Shelf.watchers.remove(shelfChanged); stack.forEach { it.closed() }; super.onDestroy() }
-    override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); val was = K.dark; K.set(this); if (was != K.dark) recreate() else { stack.forEach { it.resized() }; drawTray() } }
+    override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); val was = K.dark; K.set(this); if (was != K.dark) recreate() else { drawn = null; drawBar(); stack.forEach { it.resized() }; drawTray() } }
     private val waiting = HashMap<Int, (Boolean, Intent?) -> Unit>(); private var code = 100
     /** Starts another app's page and hears what came of it. */
     fun startFor(i: Intent, f: (Boolean, Intent?) -> Unit): Boolean { val c = ++code; waiting[c] = f; return try { startActivityForResult(i, c); true } catch (e: Exception) { waiting.remove(c); false } }

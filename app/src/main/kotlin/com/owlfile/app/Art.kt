@@ -72,10 +72,19 @@ class Art(private val c: Context) {
     }
 }
 
+/** Who waits for an answer that is being worked out. Several views may want the same one. */
+class Waiting {
+    private val m = HashMap<String, ArrayList<() -> Unit>>()
+    /** True for the first to ask, who has to do the work. */
+    @Synchronized fun add(k: String, f: () -> Unit): Boolean { val l = m[k]; if (l == null) { m[k] = arrayListOf(f); return true }; if (l.size < 8) l.add(f); return false }
+    @Synchronized fun take(k: String): List<() -> Unit> = m.remove(k) ?: emptyList()
+    fun done(k: String) { val l = take(k); ui.post { l.forEach { it() } } }
+}
+
 /** Small pictures of what is inside files, made once and kept. */
 object Thumbs {
     private val mem = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 1024 / 7).toInt()) { override fun sizeOf(k: String, v: Bitmap) = v.allocationByteCount / 1024 }
-    private val none = java.util.Collections.synchronizedSet(HashSet<String>()); private val busy = java.util.Collections.synchronizedSet(HashSet<String>())
+    private val none = java.util.Collections.synchronizedSet(HashSet<String>()); private val busy = Waiting()
     private val queue = object : LinkedBlockingDeque<Runnable>() { override fun offer(e: Runnable) = super.offerFirst(e) }
     private val pool = ThreadPoolExecutor(3, 3, 5, TimeUnit.SECONDS, queue) { r -> Thread(r, "owl-thumb").apply { priority = 3; isDaemon = true } }.apply { allowCoreThreadTimeOut(true) }
     private val home by lazy { File(App.me.cacheDir, "thumbs").apply { mkdirs() } }
@@ -84,16 +93,16 @@ object Thumbs {
     /** The picture if it is at hand. If not it is made, and [ready] is called when it is. */
     fun get(n: Node, px: Int, ready: () -> Unit): Bitmap? {
         if (!able(n)) return null; val b = if (px <= 160) 160 else if (px <= 360) 360 else 640; val k = "${n.key}|${n.size}|${n.time}|$b"
-        mem[k]?.let { return it }; if (k in none || !busy.add(k)) return null
-        while (queue.size > 90) (queue.pollLast() as? Job)?.let { busy.remove(it.k) }
-        pool.execute(Job(k, n, b, ready)); return null
+        mem[k]?.let { return it }; if (k in none || !busy.add(k, ready)) return null
+        while (queue.size > 90) (queue.pollLast() as? Job)?.let { busy.take(it.k) }
+        pool.execute(Job(k, n, b)); return null
     }
-    private class Job(val k: String, val n: Node, val px: Int, val ready: () -> Unit) : Runnable {
+    private class Job(val k: String, val n: Node, val px: Int) : Runnable {
         override fun run() { try {
             val f = File(home, sha(k).take(32)); val keep = n.fs.id != "vault"
             val b = (if (keep && f.exists()) BitmapFactory.decodeFile(f.path)?.also { f.setLastModified(System.currentTimeMillis()) } else null) ?: make(n, px)?.also { if (keep) try { f.outputStream().use { o -> @Suppress("DEPRECATION") it.compress(if (it.hasAlpha()) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 86, o) } } catch (e: Exception) { f.delete() } }
             if (b != null) mem.put(k, b) else none.add(k)
-        } catch (e: Throwable) { none.add(k) } finally { busy.remove(k); ui.post(ready) } }
+        } catch (e: Throwable) { none.add(k) } finally { busy.done(k) } }
     }
     private fun fit(b: Bitmap?, px: Int): Bitmap? { if (b == null || b.width == 0 || b.height == 0) return null; val k = px.toFloat() / minOf(b.width, b.height); return if (k >= 1f) b else Bitmap.createScaledBitmap(b, maxOf(1, (b.width * k).toInt()), maxOf(1, (b.height * k).toInt()), true) }
     private fun make(n: Node, px: Int): Bitmap? {
@@ -129,6 +138,6 @@ object Pics {
 
 /** How many things a folder holds, asked once off the screen's thread. */
 object Counts {
-    private val m = LruCache<String, Int>(4000); private val busy = java.util.Collections.synchronizedSet(HashSet<String>()); private val pool = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "owl-count").apply { priority = 3; isDaemon = true } }
-    fun get(n: Node, ready: () -> Unit): Int? { if (n.fs !== Places.phone && n.fs.id != "vault" && !n.fs.id.startsWith("arc:")) return null; val k = "${n.key}|${n.time}|${Opt.hidden}"; m[k]?.let { return it.takeIf { v -> v >= 0 } }; if (busy.add(k)) pool.execute { val v = try { if (n.fs === Places.phone) (File(n.path).list() ?: throw java.io.IOException()).count { Opt.hidden || !it.startsWith(".") } else n.fs.list(n.path).size } catch (e: Exception) { -1 }; m.put(k, v); busy.remove(k); ui.post(ready) }; return null }
+    private val m = LruCache<String, Int>(4000); private val busy = Waiting(); private val pool = java.util.concurrent.Executors.newSingleThreadExecutor { r -> Thread(r, "owl-count").apply { priority = 3; isDaemon = true } }
+    fun get(n: Node, ready: () -> Unit): Int? { if (n.fs !== Places.phone && n.fs.id != "vault" && !n.fs.id.startsWith("arc:")) return null; val k = "${n.key}|${n.time}|${Opt.hidden}"; m[k]?.let { return it.takeIf { v -> v >= 0 } }; if (busy.add(k, ready)) pool.execute { val v = try { if (n.fs === Places.phone) (File(n.path).list() ?: throw java.io.IOException()).count { Opt.hidden || !it.startsWith(".") } else n.fs.list(n.path).size } catch (e: Exception) { -1 }; m.put(k, v); busy.done(k) }; return null }
 }
