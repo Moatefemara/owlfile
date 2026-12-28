@@ -1,0 +1,5 @@
+FAIL installs  b"Performing Streamed Install\nadb: failed to install built/test.apk: cmd: Can't find service: package\n\n"
+FAIL home shows  
+ok   look: no crash
+ok   look: never stuck
+2 ok, 2 failed, 66 s, Android API 37
