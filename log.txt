@@ -1,0 +1,258 @@
+12-28 12:10:37.324  3796  3814 D LauncherApps: onPackageAdded 0,com.owlfile.app
+12-28 12:10:37.405  3405  4166 D NativePermissionController: updatePackagesForUid, UidPackageState{uid: 10234, packageStates: [PackageState{packageName: com.owlfile.app, targetSdk: 36, isPlaybackCaptureAllowed: true, pccId: -1}]}
+12-28 12:10:37.426  1638  1638 I adbd    : adbd service requested 'shell,v2,raw:appops set com.owlfile.app MANAGE_EXTERNAL_STORAGE allow'
+12-28 12:10:37.471  1638  1638 I adbd    : adbd service requested 'shell,v2,raw:pm grant com.owlfile.app android.permission.POST_NOTIFICATIONS'
+12-28 12:10:37.496  3499  3681 D AppWinLayoutSetService: Found aspect ratio: 0 for package: com.owlfile.app
+12-28 12:10:37.497  3499  3681 D AppWinLayoutSetService: Notified package added: com.owlfile.app
+12-28 12:10:37.497  3499  3681 D AppWinLayoutSetService: Found aspect ratio: 0 for package: com.owlfile.app
+12-28 12:10:37.611  1638  1638 I adbd    : adbd service requested 'shell,v2,raw:am start -W -n com.owlfile.app/.MainActivity'
+12-28 12:10:37.637  3499  3630 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=com.owlfile.app/.MainActivity} with LAUNCH_MULTIPLE from uid 0 (com.android.shell) result code=-92
+12-28 12:10:37.749  4236  4236 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:37.754  4236  4236 I AndroidRuntime: Using default boot image
+12-28 12:10:37.754  4236  4236 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:37.789  4144  4144 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.owlfile.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-28 12:10:37.864  4236  4236 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:38.045  3905  3905 D CarrierSvcBindHelper: onPackageAdded: com.owlfile.app
+12-28 12:10:38.066  3905  3905 D CarrierSvcBindHelper: onPackageModified: com.owlfile.app
+12-28 12:10:38.906  4236  4236 D AndroidRuntime: Shutting down VM
+12-28 12:10:40.543  4396  4396 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:40.545  4396  4396 I AndroidRuntime: Using default boot image
+12-28 12:10:40.545  4396  4396 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:40.620  4396  4396 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:41.698  4396  4396 D AndroidRuntime: Shutting down VM
+12-28 12:10:43.942  4571  4571 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:44.001  4571  4571 I AndroidRuntime: Using default boot image
+12-28 12:10:44.001  4571  4571 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:44.303  4571  4571 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:46.036  4571  4571 D AndroidRuntime: Shutting down VM
+12-28 12:10:48.417  4997  4997 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:48.425  4997  4997 I AndroidRuntime: Using default boot image
+12-28 12:10:48.425  4997  4997 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:48.767  4997  4997 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:50.758  4997  4997 D AndroidRuntime: Shutting down VM
+12-28 12:10:52.520  5185  5185 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:52.524  5185  5185 I AndroidRuntime: Using default boot image
+12-28 12:10:52.533  5185  5185 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:53.223  5185  5185 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:54.321  5185  5185 D AndroidRuntime: Shutting down VM
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: PID: 5185
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: java.lang.IllegalStateException: Error while unregistering UiTestAutomationService
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.UiAutomationConnection.unregisterUiTestAutomationServiceLocked(UiAutomationConnection.java:706)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.UiAutomationConnection.disconnect(UiAutomationConnection.java:132)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:458)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.disconnect(UiAutomationShellWrapper.java:70)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:118)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: Caused by: android.os.DeadObjectException
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.view.accessibility.IAccessibilityManager$Stub$Proxy.unregisterUiTestAutomationService(IAccessibilityManager.java:1214)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.UiAutomationConnection.unregisterUiTestAutomationServiceLocked(UiAutomationConnection.java:703)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	... 7 more
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: Couldn't report crash. Here's the crash:
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: java.lang.IllegalStateException: Error while unregistering UiTestAutomationService
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.UiAutomationConnection.unregisterUiTestAutomationServiceLocked(UiAutomationConnection.java:706)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.UiAutomationConnection.disconnect(UiAutomationConnection.java:132)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.UiAutomation.disconnect(UiAutomation.java:458)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.disconnect(UiAutomationShellWrapper.java:70)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:118)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: Caused by: android.os.DeadObjectException
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.view.accessibility.IAccessibilityManager$Stub$Proxy.unregisterUiTestAutomationService(IAccessibilityManager.java:1214)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.UiAutomationConnection.unregisterUiTestAutomationServiceLocked(UiAutomationConnection.java:703)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	... 7 more
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: Error reporting crash. Here's the error:
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.handleApplicationCrash(IActivityManager.java:6202)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+12-28 12:10:54.322  5185  5185 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3387)
+12-28 12:10:54.888  5264  5264 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-28 12:10:54.891  5264  5264 I AndroidRuntime: Using default boot image
+12-28 12:10:54.891  5264  5264 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:55.218  5334  5334 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:55.221  5334  5334 I AndroidRuntime: Using default boot image
+12-28 12:10:55.221  5334  5334 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:55.361  5334  5334 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:55.375  5334  5334 D AndroidRuntime: Shutting down VM
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: PID: 5334
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-28 12:10:55.375  5334  5334 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: Couldn't report crash. Here's the crash:
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: Error reporting crash. Here's the error:
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService2(IServiceManager.java:589)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.os.ServiceManagerProxy.checkService2(ServiceManagerNative.java:81)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService2(ServiceManagerNative.java:70)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:394)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:156)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6118)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6115)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.util.Singleton.maybeCreate(Singleton.java:55)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:46)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:6106)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+12-28 12:10:55.376  5334  5334 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3387)
+12-28 12:10:56.266  5452  5452 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:56.269  5452  5452 I AndroidRuntime: Using default boot image
+12-28 12:10:56.269  5452  5452 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:56.377  5452  5452 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:56.388  5452  5452 D AndroidRuntime: Shutting down VM
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: PID: 5452
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: Couldn't report crash. Here's the crash:
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-28 12:10:56.388  5452  5452 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: Error reporting crash. Here's the error:
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService2(IServiceManager.java:589)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.os.ServiceManagerProxy.checkService2(ServiceManagerNative.java:81)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService2(ServiceManagerNative.java:70)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:394)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:156)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6118)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.app.ActivityManager$4.create(ActivityManager.java:6115)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.util.Singleton.maybeCreate(Singleton.java:55)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:46)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:6106)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+12-28 12:10:56.389  5452  5452 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3387)
+12-28 12:10:56.583  5367  5367 W PackageSettings: Missing permission state for package com.owlfile.app on user 0
+12-28 12:10:57.278  5516  5516 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:57.281  5516  5516 I AndroidRuntime: Using default boot image
+12-28 12:10:57.281  5516  5516 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:57.395  5516  5516 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:57.406  5516  5516 D AndroidRuntime: Shutting down VM
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: PID: 5516
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: Couldn't report crash. Here's the crash:
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.view.accessibility.IAccessibilityManager.registerUiTestAutomationService(android.os.IBinder, android.accessibilityservice.IAccessibilityServiceClient, android.accessibilityservice.AccessibilityServiceInfo, int, int)' on a null object reference
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.UiAutomationConnection.registerUiTestAutomationServiceLocked(UiAutomationConnection.java:689)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.UiAutomationConnection.connect(UiAutomationConnection.java:117)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.UiAutomation.connectWithTimeout(UiAutomation.java:390)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.UiAutomation.connect(UiAutomation.java:335)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.uiautomator.core.UiAutomationShellWrapper.connect(UiAutomationShellWrapper.java:36)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:78)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:367)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: Error reporting crash. Here's the error:
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:626)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at android.app.IActivityManager$Stub$Proxy.handleApplicationCrash(IActivityManager.java:6202)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:166)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1098)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1093)
+12-28 12:10:57.406  5516  5516 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:3387)
+12-28 12:10:58.216  5660  5660 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:10:58.219  5660  5660 I AndroidRuntime: Using default boot image
+12-28 12:10:58.219  5660  5660 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:10:58.305  5660  5660 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:10:59.222  5751  5751 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 12:10:59.532  5367  5367 V StorageManagerService: Package com.owlfile.app does not have legacy storage
+12-28 12:11:04.424  5660  5660 D AndroidRuntime: Shutting down VM
+12-28 12:11:06.723  6379  6379 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:11:06.728  6379  6379 I AndroidRuntime: Using default boot image
+12-28 12:11:06.728  6379  6379 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:11:07.054  6379  6379 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:11:08.920  6379  6379 D AndroidRuntime: Shutting down VM
+12-28 12:11:10.275  6693  6693 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:11:10.280  6693  6693 I AndroidRuntime: Using default boot image
+12-28 12:11:10.280  6693  6693 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:11:10.568  6693  6693 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:11:12.126  6693  6693 D AndroidRuntime: Shutting down VM
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: FATAL EXCEPTION: UiThreadHelper
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: Process: com.google.android.apps.nexuslauncher, PID: 5874
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: java.lang.IllegalStateException: DEAD_OBJECT
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3400)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3376)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3359)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3301)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.hardware.input.IInputManager$Stub$Proxy.monitorGestureInput(IInputManager.java:2877)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.hardware.input.InputManagerGlobal.monitorGestureInput(InputManagerGlobal.java:1823)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at com.android.systemui.shared.system.InputMonitorCompat.<init>(go/retraceme dc5b05c43537c6aa1d671c685c710819682fcc95b6af33c0ce7f88e1808452b7:29)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at f7.e.run(go/retraceme dc5b05c43537c6aa1d671c685c710819682fcc95b6af33c0ce7f88e1808452b7:5)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:1095)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:296)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:397)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:139)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: Caused by: android.os.RemoteException: Remote stack trace:
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.view.SurfaceControl.nativeCreate(Native Method)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.view.SurfaceControl.<init>(SurfaceControl.java:1687)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.view.SurfaceControl.<init>(SurfaceControl.java:0)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at android.view.SurfaceControl$Builder.build(SurfaceControl.java:1352)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 	at com.android.server.wm.InputManagerCallback.createSurfaceForGestureMonitor(InputManagerCallback.java:351)
+12-28 12:11:14.508  5874  5932 E AndroidRuntime: 
+12-28 12:11:14.677  1638  1638 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -s ActivityManager:E | grep -i 'ANR in com.owlfile' | head -3'
+12-28 12:11:14.918  1638  1638 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep -iE 'owlfile|AndroidRuntime' | tail -400'
+12-28 12:11:15.540  6975  6975 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-28 12:11:15.550  6975  6975 I AndroidRuntime: Using default boot image
+12-28 12:11:15.550  6975  6975 I AndroidRuntime: Leaving lock profiling enabled
