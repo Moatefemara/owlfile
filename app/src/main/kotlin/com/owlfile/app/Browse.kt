@@ -35,11 +35,16 @@ class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a)
     }
     fun leave(fs: Fs) { past.removeAll { it.first.fs === fs }; if (loc.fs === fs) go((fs as? ArcFs)?.outer?.up ?: Places.volumes[0].top, back = true) }
 
-    fun load(fresh: Boolean, at: Int = 0, from: RectF? = null, back: Boolean = false) {
-        task?.stop(); if (fresh) { crumbs(); onMove(); none.removeAllViews() }; val here = loc; val slow = Runnable { if (all.isEmpty() || fresh) { wait.visibility = View.VISIBLE; if (fresh) list.show(emptyList(), true) } }; if (fresh) postDelayed(slow, 260)
+    private class Wish(val at: Int, val from: RectF?, val back: Boolean)
+    /** The folder just walked into and not shown yet. A second look that overtakes the first one still opens it as new. */
+    private var wish: Wish? = null
+    private val slow = Runnable { if (wish != null) { wait.visibility = View.VISIBLE; list.show(emptyList(), true) } }
+    fun load(new: Boolean, place: Int = 0, spot: RectF? = null, returning: Boolean = false) {
+        task?.stop(); if (new) { wish = Wish(place, spot, returning); crumbs(); onMove(); none.removeAllViews(); ui.removeCallbacks(slow); ui.postDelayed(slow, 260) }
+        val here = loc; val w = wish; val fresh = w != null; val at = w?.at ?: 0; val from = w?.from; val back = w?.back ?: false
         val hidden = Opt.hidden; val o = Order(By.entries[Opt.by], Opt.down, Opt.foldersFirst)
-        task = later({ val l = here.fs.list(here.path).filter { n -> (hidden || !n.hidden) && !n.name.startsWith(Transfer.PART) && n.name != Bin.NAME && n.name != VaultFs.NAME && (n.dir || kind != Kind.FOLDER) }; o.sort(if (kind == Kind.FILE || kind == Kind.FILES) l.filter { it.dir || suits(it) } else l) }, { f -> removeCallbacks(slow); wait.visibility = View.GONE; if (here == loc) broken(f) }) { l ->
-            removeCallbacks(slow); wait.visibility = View.GONE; if (here != loc) return@later; all = l; list.show(l, fresh, at); if (fresh) { enter(from, back); if (kind == Kind.FULL && l.isNotEmpty() && !App.prefs.getBoolean("leaned", false)) postDelayed({ if (onScreen && isShown) { App.prefs.edit().putBoolean("leaned", true).apply(); list.lean() } }, 900) }; val d = l.count { it.dir }; val f = l.size - d; info.text = listOf(if (d > 0) folders(d.toLong()) else "", if (f > 0) files(f.toLong()) else "").filter { it.isNotEmpty() }.joinToString("، ").let { if (App.arabic) it else it.replace("،", ",") }
+        task = later({ val l = here.fs.list(here.path).filter { n -> (hidden || !n.hidden) && !n.name.startsWith(Transfer.PART) && n.name != Bin.NAME && n.name != VaultFs.NAME && (n.dir || kind != Kind.FOLDER) }; o.sort(if (kind == Kind.FILE || kind == Kind.FILES) l.filter { it.dir || suits(it) } else l) }, { f -> if (here == loc) { ui.removeCallbacks(slow); wish = null; wait.visibility = View.GONE; broken(f) } }) { l ->
+            if (here != loc) return@later; ui.removeCallbacks(slow); wish = null; wait.visibility = View.GONE; all = l; list.show(l, fresh, at); if (fresh) { enter(from, back); if (kind == Kind.FULL && l.isNotEmpty() && !App.prefs.getBoolean("leaned", false)) postDelayed({ if (onScreen && isShown) { App.prefs.edit().putBoolean("leaned", true).apply(); list.lean() } }, 900) }; val d = l.count { it.dir }; val f = l.size - d; info.text = listOf(if (d > 0) folders(d.toLong()) else "", if (f > 0) files(f.toLong()) else "").filter { it.isNotEmpty() }.joinToString("، ").let { if (App.arabic) it else it.replace("،", ",") }
             none.removeAllViews(); if (l.isEmpty()) empty(); flash?.let { k -> flash = null; list.reveal(k) }; if (fresh) watch()
         }
         if (fresh) sortLook()
