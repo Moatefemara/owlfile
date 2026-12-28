@@ -160,14 +160,14 @@ class Transfer(
     override fun work() {
         log = if (saved != null) journal?.again(id) else journal?.begin(id, from, to, move)
         touched.add(to)
-        val dest = fs.stat(to.path) ?: throw Fail(Why.GONE, to.path); if (!dest.dir) throw Fail(Why.UNSUPPORTED, to.path)
+        val dest = fs.stat(to.path) ?: throw missing(to.path); if (!dest.dir) throw Fail(Why.UNSUPPORTED, to.path)
         class Top(val i: Int, val node: Node, val count: Count, val quick: Boolean)
         val tops = ArrayList<Top>(); var need = 0L
         for ((i, l) in from.withIndex()) {
             check(); name = l.name
             attempt(l.path) {
                 val n = l.stat()
-                if (n == null) { if (saved != null && l.key in done) return@attempt; throw Fail(Why.GONE, l.path) }
+                if (n == null) { if (saved != null && l.key in done) return@attempt; throw missing(l.path) }
                 if (n.dir && l.fs.id == fs.id && inside(to.path, l.path)) throw Fail(Why.INSIDE_ITSELF, l.path)
                 val quick = move && l.fs.id == fs.id && fs.volume(l.path) == fs.volume(to.path)
                 val c = Count(); if (!quick) count(n, c) else c.files = 1
@@ -302,7 +302,7 @@ class Transfer(
             fs.time(part.path, n.time)
             if (fs.renames) { val o = if (replace) aside(target) else null; try { fs.rename(part.path, target.path) } catch (e: IOException) { o?.back(); throw e }; o?.gone() } else aside?.gone()
         } catch (e: IOException) {
-            bytesDone = begun; val x = explain(e, n.path)
+            bytesDone = begun; val x = explain(e, n.path).let { if (it.why != Why.UNMOUNTED && it.why != Why.CANCELLED && it.why != Why.FULL && (Disks.pulled(target.path) || Disks.pulled(n.path))) Fail(Why.UNMOUNTED, target.path, it) else it }
             // What a lost connection or a pulled card leaves behind is kept to go on from. Anything else is cleared away.
             if (x.why != Why.OFFLINE && x.why != Why.UNMOUNTED && x.why != Why.IO || !fs.renames) try { fs.remove(part.path) } catch (y: IOException) { } else cut.add(n.key)
             throw x

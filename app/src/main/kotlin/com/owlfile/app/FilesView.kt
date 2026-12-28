@@ -156,7 +156,7 @@ class FilesView(ctx: Context) : View(ctx) {
                     Doing.SCROLL -> { val s = scroll - (y - ly); if (s < 0 || s > most()) stretch += -(y - ly) * .0f; scroll = s.toInt().coerceIn(0, most()); ly = y; invalidate() }
                     Doing.PULL -> { pull = max(0f, (y - y0 - slop) * .48f); if (pull <= 0f && dy < 0) { doing = Doing.SCROLL; ly = y }; val on = pull > 66 * d; if (on != armed) { armed = on; buzz() }; invalidate() }
                     Doing.SWIPE -> { push = dx; val on = abs(dx) > width * .34f; if (on != armed) { armed = on; buzz(on) }; invalidate() }
-                    Doing.RANGE -> { lx = x; ly = y; val i = hit(x, y); if (i >= 0 && (abs(dx) > slop || abs(dy) > slop)) range(i); removeCallbacks(drift); postOnAnimation(drift) }
+                    Doing.RANGE -> { lx = x; ly = y; val i = hit(x, y); if (abs(dx) > slop || abs(dy) > slop) { if (i >= 0) range(i); removeCallbacks(drift); postOnAnimation(drift) } }
                     Doing.CARRY -> { lx = x; ly = y; carry?.move(e.rawX, e.rawY) }
                     Doing.BAR -> slide(y)
                     else -> {}

@@ -98,7 +98,7 @@ open class LocalFs(id: String = "file", private val roots: () -> List<String> = 
     override fun list(path: String): List<Node> {
         val f = File(path)
         val names = f.list() ?: run {
-            if (!f.exists()) throw Fail(Why.GONE, path)
+            if (!f.exists()) throw missing(path)
             throw Fail(if (f.isDirectory) Why.DENIED else Why.UNSUPPORTED, path)
         }
         val out = arrayOfNulls<Node>(names.size)
@@ -184,6 +184,10 @@ open class LocalFs(id: String = "file", private val roots: () -> List<String> = 
 
 inline fun <T> wrap(path: String, f: () -> T): T = try { f() } catch (e: IOException) { throw explain(e, path) } catch (e: InvalidPathException) { throw Fail(Why.BAD_NAME, path, e) } catch (e: SecurityException) { throw Fail(Why.DENIED, path, e) }
 
+/** Knows whether the card or drive under a path has been taken out. The phone's side fills it in. */
+object Disks { @Volatile var pulled: (String) -> Boolean = { false } }
+fun missing(path: String) = Fail(if (Disks.pulled(path)) Why.UNMOUNTED else Why.GONE, path)
+
 /** Turns what the system says into one of our reasons. */
 fun explain(e: Throwable, path: String): Fail {
     if (e is Fail) return e
@@ -204,6 +208,6 @@ fun explain(e: Throwable, path: String): Fail {
         has("EACCES", "EPERM", "Permission denied", "Operation not permitted") -> Why.DENIED
         e is java.net.UnknownHostException || e is java.net.ConnectException || e is java.net.NoRouteToHostException || e is java.net.SocketException || e is java.net.SocketTimeoutException -> Why.OFFLINE
         else -> Why.IO
-    }
+    }.let { if ((it == Why.GONE || it == Why.DENIED || it == Why.IO || it == Why.READ_ONLY) && Disks.pulled(path)) Why.UNMOUNTED else it }
     return Fail(why, path, e, e.message ?: "")
 }

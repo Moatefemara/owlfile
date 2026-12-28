@@ -41,7 +41,17 @@ object Places {
         override fun rename(from: String, to: String) = door(from, { super.rename(from, to) }) { f, p -> f.rename(p, card(to)?.second ?: throw Fail(Why.UNSUPPORTED, to)) }
     }
 
-    fun load() { refresh() }
+    fun load() {
+        refresh(); Disks.pulled = { p -> p.startsWith("/storage/") && !inside(p, main) && volumes().none { inside(p, it) } }
+        // A card going in or out is seen at once, on whatever page is open.
+        val f = android.content.IntentFilter().apply { for (x in listOf(Intent.ACTION_MEDIA_MOUNTED, Intent.ACTION_MEDIA_UNMOUNTED, Intent.ACTION_MEDIA_EJECT, Intent.ACTION_MEDIA_REMOVED, Intent.ACTION_MEDIA_BAD_REMOVAL)) addAction(x); addDataScheme("file") }
+        val b = object : android.content.BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { ui.removeCallbacks(look); ui.postDelayed(look, 400) } }
+        if (Build.VERSION.SDK_INT >= 33) App.me.registerReceiver(b, f, Context.RECEIVER_EXPORTED) else App.me.registerReceiver(b, f)
+    }
+    private val look = Runnable { refresh(); Jobs.watchers.forEach { it.changed(emptySet()) } }
+    private fun mounted() = try { App.me.getSystemService(StorageManager::class.java).storageVolumes.filter { it.state == Environment.MEDIA_MOUNTED || it.state == Environment.MEDIA_MOUNTED_READ_ONLY } } catch (e: Exception) { emptyList() }
+    private fun volumes(): List<String> = mounted().mapNotNull { v -> v.uuid?.let { "/storage/$it" } }
+    fun here(uuid: String) = mounted().any { it.uuid == uuid }
     /** Which disks are in. Quick enough for any thread. */
     fun refresh(): Boolean {
         val sm = App.me.getSystemService(StorageManager::class.java); val trees = App.me.contentResolver.persistedUriPermissions.filter { it.isWritePermission && DocumentsContract.isTreeUri(it.uri) }.associateBy { DocumentsContract.getTreeDocumentId(it.uri).substringBefore(':') }
@@ -105,7 +115,10 @@ class SafFs(private val uuid: String, private val tree: Uri) : Fs("saf:$uuid") {
     private fun id(p: String) = uuid + ":" + listOf(top, p.trim('/')).filter { it.isNotEmpty() }.joinToString("/")
     private fun uri(p: String): Uri = DocumentsContract.buildDocumentUriUsingTree(tree, id(p))
     private val cols = arrayOf(Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE, Document.COLUMN_SIZE, Document.COLUMN_LAST_MODIFIED)
-    private fun <T> go(p: String, f: () -> T): T = try { f() } catch (e: Fail) { throw e } catch (e: FileNotFoundException) { throw Fail(if ("EACCES" in (e.message ?: "")) Why.DENIED else Why.GONE, p, e) } catch (e: IOException) { throw explain(e, p) } catch (e: SecurityException) { throw Fail(Why.DENIED, p, e, "card") } catch (e: IllegalArgumentException) { throw Fail(if (e.cause is FileNotFoundException || "Missing file" in (e.message ?: "")) Why.GONE else Why.IO, p, e) } catch (e: IllegalStateException) { throw Fail(Why.IO, p, e) }
+    private fun <T> go(p: String, f: () -> T): T = try { open(p, f) } catch (e: Fail) { throw if (e.why != Why.CANCELLED && !Places.here(uuid)) Fail(Why.UNMOUNTED, p, e) else e }
+    /** Some makers' providers do the work and then complain. What is on the disk afterwards is what counts. */
+    private fun really(p: String, f: () -> Unit, did: () -> Boolean) { try { f() } catch (e: Exception) { if (!Places.here(uuid) || !did()) throw e } }
+    private fun <T> open(p: String, f: () -> T): T = try { f() } catch (e: Fail) { throw e } catch (e: FileNotFoundException) { throw Fail(if ("EACCES" in (e.message ?: "")) Why.DENIED else Why.GONE, p, e) } catch (e: IOException) { throw explain(e, p) } catch (e: SecurityException) { throw Fail(Why.DENIED, p, e, "card") } catch (e: IllegalArgumentException) { throw Fail(if (e.cause is FileNotFoundException || "Missing file" in (e.message ?: "")) Why.GONE else Why.IO, p, e) } catch (e: IllegalStateException) { throw Fail(Why.IO, p, e) }
     override fun list(path: String): List<Node> = go(path) { cr.query(DocumentsContract.buildChildDocumentsUriUsingTree(tree, id(path)), cols, null, null, null)?.use { c -> val l = ArrayList<Node>(c.count); while (c.moveToNext()) l.add(Node(this, join(path, c.getString(0)), c.getString(1) == Document.MIME_TYPE_DIR, c.getLong(2), c.getLong(3))); l } ?: throw Fail(Why.UNMOUNTED, path) }
     override fun stat(path: String): Node? = try { go(path) { cr.query(uri(path), cols, null, null, null)?.use { c -> if (c.moveToFirst()) Node(this, path, c.getString(1) == Document.MIME_TYPE_DIR, c.getLong(2), c.getLong(3)) else null } } } catch (e: Fail) { if (e.why == Why.GONE) null else throw e }
     private fun fd(p: String, mode: String): ParcelFileDescriptor = cr.openFileDescriptor(uri(p), mode) ?: throw Fail(Why.IO, p)
@@ -117,8 +130,9 @@ class SafFs(private val uuid: String, private val tree: Uri) : Fs("saf:$uuid") {
         object : Out() { override fun write(b: ByteArray, off: Int, len: Int) = go(path) { o.write(b, off, len) }; override fun sync() { try { d.fileDescriptor.sync() } catch (e: IOException) { val x = explain(e, path); if (x.why == Why.FULL || x.why == Why.UNMOUNTED) throw x } }; override fun close() = go(path) { o.close() } }
     }
     override fun mkdir(path: String) { go(path) { make(path, Document.MIME_TYPE_DIR) } }
-    override fun rename(from: String, to: String) { go(to) {
-        if (from == to) return@go; if (stat(to) != null && !from.equals(to, true)) throw Fail(Why.EXISTS, to); var u = uri(from); var at = from
+    override fun rename(from: String, to: String) { go(to) { really(to, { shift(from, to) }) { from != to && stat(to) != null && stat(from) == null } } }
+    private fun shift(from: String, to: String) { run {
+        if (from == to) return; if (stat(to) != null && !from.equals(to, true)) throw Fail(Why.EXISTS, to); var u = uri(from); var at = from
         if (up(from) != up(to)) { val n = from.substringAfterLast('/'); val mid = join(up(to), n)
             // The move keeps the old name for a moment, so it must be free there too.
             if (stat(mid) != null) { val tmp = join(up(from), ".owl-" + java.lang.Long.toHexString(System.nanoTime())); u = DocumentsContract.renameDocument(cr, u, tmp.substringAfterLast('/')) ?: uri(tmp); at = tmp }
@@ -126,7 +140,7 @@ class SafFs(private val uuid: String, private val tree: Uri) : Fs("saf:$uuid") {
         if (at.substringAfterLast('/') != to.substringAfterLast('/')) DocumentsContract.renameDocument(cr, u, to.substringAfterLast('/'))
         if (stat(to) == null) throw Fail(Why.IO, to)
     } }
-    override fun remove(path: String) { go(path) { val n = stat(path) ?: throw Fail(Why.GONE, path); if (n.dir && list(path).isNotEmpty()) throw Fail(Why.NOT_EMPTY, path); if (!DocumentsContract.deleteDocument(cr, uri(path))) throw Fail(Why.IO, path) } }
+    override fun remove(path: String) { go(path) { val n = stat(path) ?: throw Fail(Why.GONE, path); if (n.dir && list(path).isNotEmpty()) throw Fail(Why.NOT_EMPTY, path); really(path, { if (!DocumentsContract.deleteDocument(cr, uri(path))) throw Fail(Why.IO, path) }) { stat(path) == null } } }
     override fun volume(path: String) = id
     override fun binRoot(path: String) = "/"
     override val keepsTime get() = false
@@ -151,7 +165,7 @@ object Lan {
     fun open(s: Server, password: String = password(s)): Fs = Servers.open(s, password) { print -> if (s.print.isEmpty()) { s.print = print; if (all().any { it.id == s.id }) put(all().map { if (it.id == s.id) s else it }); true } else s.print == print }
 }
 
-fun size(b: Long): String { if (b < 0) return t("مش معروف", "unknown"); var v = b.toDouble(); var i = 0; while (v >= 1000 && i < 5) { v /= 1024; i++ }; val u = if (App.arabic) arrayOf("بايت", "كيلو", "ميجا", "جيجا", "تيرا", "بيتا")[i] else arrayOf("B", "KB", "MB", "GB", "TB", "PB")[i]; return (if (i == 0) b.toString() else java.lang.String.format(java.util.Locale.ENGLISH, if (v < 10) "%.2f" else if (v < 100) "%.1f" else "%.0f", v).let { if ('.' in it) it.trimEnd('0').trimEnd('.') else it }) + "\u00a0" + u }
+fun size(b: Long): String { if (b < 0) return t("مش معروف", "unknown"); var v = b.toDouble(); var i = 0; while (v >= 1000 && i < 5) { v /= 1024; i++ }; val u = if (App.arabic) arrayOf("بايت", "كيلو", "ميجا", "جيجا", "تيرا", "بيتا")[i] else arrayOf("B", "KB", "MB", "GB", "TB", "PB")[i]; return (if (i == 0) b.toString() else java.lang.String.format(java.util.Locale.ENGLISH, if (v < 10) "%.2f" else if (v < 100) "%.1f" else "%.0f", v).let { if ('.' in it) it.trimEnd('0').trimEnd('.') else it }) + " " + u }
 private val months = arrayOf("يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر")
 private val monthsEn = arrayOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 fun month(m: Int) = if (App.arabic) months[m] else monthsEn[m]

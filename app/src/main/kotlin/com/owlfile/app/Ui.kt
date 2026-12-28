@@ -1,5 +1,6 @@
 package com.owlfile.app
 
+import android.annotation.SuppressLint
 import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Dialog
@@ -225,3 +226,11 @@ class Wrap(ctx: Context, private val gap: Int = ctx.dp(8)) : ViewGroup(ctx) {
     override fun onLayout(ch: Boolean, l: Int, t: Int, r: Int, b: Int) { val w = r - l; val rtl = layoutDirection == LAYOUT_DIRECTION_RTL; var x = 0; var y = 0; var line = 0; for (i in 0 until childCount) { val c = getChildAt(i); if (c.visibility == GONE) continue; if (x > 0 && x + c.measuredWidth > w) { x = 0; y += line + gap; line = 0 }; val at = if (rtl) w - x - c.measuredWidth else x; c.layout(at, y, at + c.measuredWidth, y + c.measuredHeight); x += c.measuredWidth + gap; line = maxOf(line, c.measuredHeight) } }
 }
 fun Context.toast(s: String) { onUi { Toast.makeText(App.me, s, Toast.LENGTH_LONG).show() } }
+
+/** A row that slides sideways and stays at its beginning, on the right in Arabic, until a finger moves it. */
+@SuppressLint("ViewConstructor", "ClickableViewAccessibility")
+class Slide(a: Context) : HorizontalScrollView(a) {
+    private var moved = false
+    override fun onInterceptTouchEvent(e: MotionEvent): Boolean = super.onInterceptTouchEvent(e).also { if (it) moved = true }
+    override fun onLayout(c: Boolean, l: Int, t: Int, r: Int, b: Int) { super.onLayout(c, l, t, r, b); val k = getChildAt(0) ?: return; if (!moved && layoutDirection == LAYOUT_DIRECTION_RTL) scrollTo(maxOf(0, k.width + paddingLeft + paddingRight - width), 0) }
+}

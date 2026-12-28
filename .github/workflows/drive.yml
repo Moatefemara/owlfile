@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include: >-
-          ${{ fromJSON(inputs.only || '[{"api": 35, "plan": "tour"}, {"api": 35, "plan": "safe"}, {"api": 35, "plan": "card"}, {"api": 35, "plan": "doors"}, {"api": 26, "plan": "safe"}, {"api": 28, "plan": "card"}, {"api": 30, "plan": "safe"}, {"api": 36, "plan": "safe"}, {"api": 36, "plan": "doors"}]') }}
+          ${{ fromJSON(inputs.only || '[{"api": 35, "plan": "tour"}, {"api": 35, "plan": "safe"}, {"api": 35, "plan": "card"}, {"api": 35, "plan": "doors"}, {"api": 26, "plan": "safe"}, {"api": 28, "plan": "card"}, {"api": 30, "plan": "safe"}, {"api": 36, "plan": "safe"}, {"api": 36, "plan": "doors"}, {"api": "37.2", "plan": "safe"}, {"api": "37.2", "plan": "doors"}, {"api": "37.2", "plan": "card"}]') }}
     env: { ANDROID_AVD_HOME: /home/runner/avd }
     steps:
       - uses: actions/checkout@v5
@@ -29,7 +29,6 @@ jobs:
           mkdir -p $ANDROID_AVD_HOME out; mv made/samples samples
           SM=$ANDROID_HOME/cmdline-tools/latest/bin
           IMG="system-images;android-${{ matrix.api }};${{ matrix.img || 'google_apis' }};x86_64"
-          $SM/sdkmanager --list 2>/dev/null | grep -oE "system-images;android-3[7-9][^ ]*" | sort -u > out/images.txt || true
           yes | $SM/sdkmanager --install emulator platform-tools "$IMG" > /dev/null
           echo no | $SM/avdmanager create avd -n t -k "$IMG" -d pixel_6 --force
           printf 'hw.keyboard=yes\nhw.ramSize=3072\ndisk.dataPartition.size=6G\n' >> $ANDROID_AVD_HOME/t.avd/config.ini
