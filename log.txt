@@ -1,0 +1,232 @@
+12-28 12:34:35.550  2888  3587 D MediaGrants: Removed 0 media_grants for 0 user for [com.owlfile.app]. Reason: Mode changed: android:read_external_storage
+12-28 12:34:36.540  1968  3287 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=com.owlfile.app/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-28 12:34:36.541  2229  2260 V WindowManagerShell: Transition requested (#9): android.os.BinderProxy@6fea27e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=6 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.owlfile.app/.MainActivity } baseActivity=ComponentInfo{com.owlfile.app/com.owlfile.app.MainActivity} topActivity=ComponentInfo{com.owlfile.app/com.owlfile.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.owlfile.app/com.owlfile.app.MainActivity} numActivities=1 lastActiveTime=89168 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b61c3df} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{fc8882c com.owlfile.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 9 }
+12-28 12:34:36.566  1968  1998 I ActivityManager: Start proc 3993:com.owlfile.app/u0a216 for next-top-activity {com.owlfile.app/com.owlfile.app.MainActivity}
+12-28 12:34:36.574  3993  3993 I com.owlfile.app: Using CollectorTypeCMC GC.
+12-28 12:34:36.583  3993  3993 W com.owlfile.app: Unexpected CPU variant for x86: x86_64.
+12-28 12:34:36.583  3993  3993 W com.owlfile.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-28 12:34:36.587  3993  3993 E com.owlfile.app: Not starting debugger since process cannot load the jdwp agent.
+12-28 12:34:36.659  3993  3993 D nativeloader: Configuring clns-9 for other apk /data/app/~~aduI-B5k5aRXu2J2uWskFA==/com.owlfile.app-N0QmZcL7rsjQuL-KcON-zg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~aduI-B5k5aRXu2J2uWskFA==/com.owlfile.app-N0QmZcL7rsjQuL-KcON-zg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.owlfile.app
+12-28 12:34:36.661  3993  3993 I com.owlfile.app: AssetManager2(0x7c194dd21138) locale list changing from [] to [ar-EG]
+12-28 12:34:36.709  3993  3993 V GraphicsEnvironment: com.owlfile.app is not listed in per-application setting
+12-28 12:34:36.709  3993  3993 V GraphicsEnvironment: com.owlfile.app is not listed in ANGLE allowlist or settings, returning default
+12-28 12:34:37.037  1968  3081 I AppsFilter: interaction: PackageSetting{87263a9 com.android.microdroid.empty_payload/10200} -> PackageSetting{c81d2e com.owlfile.app/10216} BLOCKED
+12-28 12:34:37.037  1968  3288 W UriGrantsManagerService: No permission grants found for com.owlfile.app
+12-28 12:34:37.334  1968  1996 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.owlfile.app
+12-28 12:34:37.334  1968  1996 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.owlfile.app
+12-28 12:34:37.334  1968  1996 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.owlfile.app
+12-28 12:34:37.334  1968  1996 D LauncherAppsService: onPackageAdded: triggering onPackageAdded for user=UserHandle{0}, packageName=com.owlfile.app
+12-28 12:34:37.345  1968  1988 V WindowManager: Sent Transition (#9) createdAt=١٢-٢٨ ١٢:٣٤:٣٦.٤٨٣ via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=6 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.owlfile.app/.MainActivity } baseActivity=ComponentInfo{com.owlfile.app/com.owlfile.app.MainActivity} topActivity=ComponentInfo{com.owlfile.app/com.owlfile.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.owlfile.app/com.owlfile.app.MainActivity} numActivities=1 lastActiveTime=89168 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d988952 Task{85f331e #6 type=standard A=10216:com.owlfile.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{b35a423 com.owlfile.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(276, 692 - 804, 1772) capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=-9 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null cameraCompatTaskInfo=CameraCompatTaskInfo { freeformCameraCompatMode=inactive}} topActivityMainWindowFrame=null}, pipChange = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 9 }
+12-28 12:34:37.345  1968  1988 V WindowManager:         {WCT{RemoteToken{d988952 Task{85f331e #6 type=standard A=10216:com.owlfile.app}}} m=OPEN f=NONE leash=Surface(name=Task=6)/@0xb4c054a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1},
+12-28 12:34:37.382  1968  3289 W UriGrantsManagerService: No permission grants found for com.owlfile.app
+12-28 12:34:37.384  1968  1990 E AppHibernationService: Package com.owlfile.app is not installed for user 0
+12-28 12:34:37.385  1968  1990 E AppHibernationService: Package com.owlfile.app is not installed for any user
+12-28 12:34:37.385  1968  1990 E AppHibernationService: Package com.owlfile.app is not installed for user 0
+12-28 12:34:37.385  1968  1990 E AppHibernationService: Package com.owlfile.app is not installed for any user
+12-28 12:34:37.815  3993  3993 I com.owlfile.app: AssetManager2(0x7c194dd16238) locale list changing from [] to [ar-EG]
+12-28 12:34:38.589  1968  3022 W UriGrantsManagerService: No permission grants found for com.owlfile.app
+12-28 12:34:38.651  1968  1968 D ArtService: commitPreRebootStagedFiles secondary for com.owlfile.app
+12-28 12:34:38.884  1968  2300 D CoreBackPreview: Window{da9756f u0 com.owlfile.app/com.owlfile.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f14a367, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-28 12:34:38.885  1968  2300 D CoreBackPreview: Window{da9756f u0 com.owlfile.app/com.owlfile.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e3d2514, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+12-28 12:34:39.631  1968  1988 I ActivityTaskManager: Displayed com.owlfile.app/.MainActivity for user 0: +3s485ms
+12-28 12:34:40.084  2900  2900 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.owlfile.app], userId:[0], reason:[package is added.].
+12-28 12:34:40.229  4062  4062 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:34:40.282  1968  2075 I ImeTracker: com.owlfile.app:2e65ae46: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-28 12:34:40.347  3993  3993 I ImeTracker: com.owlfile.app:2e65ae46: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-28 12:34:40.411  4062  4062 I AndroidRuntime: Using default boot image
+12-28 12:34:40.412  4062  4062 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:34:40.428  2803  2803 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1293 onStartInput(EditorInfo{EditorInfo{packageName=com.owlfile.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-28 12:34:40.429  1968  3038 W PackageConfigPersister: App-specific configuration not found for packageName: com.owlfile.app and userId: 0
+12-28 12:34:41.738  4062  4062 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:34:42.536  1968  2165 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10216, mPackageName='com.owlfile.app, mAppProcessToken='null'}
+12-28 12:34:42.540  1968  2142 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10216 package com.owlfile.app isStopped false
+12-28 12:34:42.684  1906  2037 D NativePermissionController: updatePackagesForUid, UidPackageState{uid: 10216, packageNames: [com.owlfile.app]}
+12-28 12:34:42.787  1968  1968 I AppsFilter: interaction: PackageSetting{87263a9 com.android.microdroid.empty_payload/10200} -> PackageSetting{c81d2e com.owlfile.app/10216} BLOCKED
+12-28 12:34:43.303  2402  2402 D CarrierSvcBindHelper: onPackageAdded: com.owlfile.app
+12-28 12:34:43.345  1968  2157 D ShortcutService: adding package: com.owlfile.app userId=0
+12-28 12:34:43.362  2402  2633 I SatelliteAppTracker: onPackageAdded : com.owlfile.app
+12-28 12:34:43.362  2402  2633 I SatelliteAppTracker: onPackageModified : com.owlfile.app
+12-28 12:34:43.368  1968  2157 D ShortcutService: changing package: com.owlfile.app userId=0
+12-28 12:34:43.426  2900  3654 I AiAiEcho: AppIndexer Package:[com.owlfile.app] UserProfile:[0] Enabled:[true].
+12-28 12:34:43.426  2900  3654 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.owlfile.app], userId:[0], reason:[package is updated.].
+12-28 12:34:43.556  4062  4062 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9d8e; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 286 - 1038, 286); boundsInWindow: Rect(42, 286 - 1038, 286); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:43.576  4062  4062 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12c34; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:43.576  4062  4062 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12873; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:43.614  2402  2631 D ImsResolver: maybeAddedImsService, packageName: com.owlfile.app
+12-28 12:34:43.614  2402  2631 V ImsResolver: searchForImsServices: package=com.owlfile.app, users=[UserHandle{0}]
+12-28 12:34:43.614  2402  2631 V ImsResolver: searchForImsServices: package=com.owlfile.app, users=[UserHandle{0}]
+12-28 12:34:43.628  2402  2402 W VvmPkgInstalledRcvr: carrierVvmPkgAdded: carrier vvm packages doesn't contain com.owlfile.app
+12-28 12:34:43.752  4062  4062 D AndroidRuntime: Shutting down VM
+12-28 12:34:43.780  2402  2402 D CarrierSvcBindHelper: onPackageModified: com.owlfile.app
+12-28 12:34:43.793  2402  2631 D ImsResolver: maybeAddedImsService, packageName: com.owlfile.app
+12-28 12:34:43.793  2402  2631 V ImsResolver: searchForImsServices: package=com.owlfile.app, users=[UserHandle{0}]
+12-28 12:34:43.798  2402  2402 D SatelliteController: packageStateChanged: package:com.owlfile.app DefaultSmsPackageName:com.google.android.apps.messaging
+12-28 12:34:43.799  2402  2631 V ImsResolver: searchForImsServices: package=com.owlfile.app, users=[UserHandle{0}]
+12-28 12:34:45.259  4282  4282 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:34:45.267  4282  4282 I AndroidRuntime: Using default boot image
+12-28 12:34:45.267  4282  4282 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:34:45.899  4282  4282 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:34:47.082  4282  4282 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9d98; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 286 - 1038, 286); boundsInWindow: Rect(42, 286 - 1038, 286); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:47.131  4282  4282 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12c3e; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:47.131  4282  4282 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1287d; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:47.196  4282  4282 D AndroidRuntime: Shutting down VM
+12-28 12:34:47.777  2534  2534 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.owlfile.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-28 12:34:48.168  4432  4432 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:34:48.170  4432  4432 I AndroidRuntime: Using default boot image
+12-28 12:34:48.171  4432  4432 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:34:48.260  4432  4432 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:34:49.585  4432  4432 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9da5; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 286 - 1038, 286); boundsInWindow: Rect(42, 286 - 1038, 286); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:49.608  4432  4432 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12c4b; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:49.608  4432  4432 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1288a; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:49.719  4432  4432 D AndroidRuntime: Shutting down VM
+12-28 12:34:52.880  4573  4573 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:34:52.937  4573  4573 I AndroidRuntime: Using default boot image
+12-28 12:34:52.937  4573  4573 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:34:53.222  4573  4573 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:34:54.558  4573  4573 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9db2; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 286 - 1038, 286); boundsInWindow: Rect(42, 286 - 1038, 286); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:54.561  4573  4573 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12c58; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:54.561  4573  4573 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12897; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:34:54.624  4573  4573 D AndroidRuntime: Shutting down VM
+12-28 12:34:57.159  4709  4709 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:34:57.175  4709  4709 I AndroidRuntime: Using default boot image
+12-28 12:34:57.175  4709  4709 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:34:57.585  4709  4709 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:34:59.834  3993  3997 I com.owlfile.app: Background concurrent mark compact GC freed 2792KB AllocSpace bytes, 2(104KB) LOS objects, 49% free, 3235KB/6470KB, paused 76us,634us total 451.597ms
+12-28 12:35:00.014  4709  4709 D AndroidRuntime: Shutting down VM
+12-28 12:35:02.003  4807  4807 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:02.007  4807  4807 I AndroidRuntime: Using default boot image
+12-28 12:35:02.007  4807  4807 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:02.225  2411  2431 D LauncherAppsCallbackImpl: onPackageAdded triggered for packageName=com.owlfile.app, user=UserHandle{0}
+12-28 12:35:02.227  2411  2431 D PackageUpdatedTask: Package updated: mOp=ADD packages=[com.owlfile.app], user=UserHandle{0}
+12-28 12:35:02.271  4807  4807 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:02.549  2411  2431 D AlphabeticIndexCompat: computeSectionName: cs: OWLFILE sectionName: O
+12-28 12:35:02.608  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:02.618  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:03.472  4807  4807 D AndroidRuntime: Shutting down VM
+12-28 12:35:05.762  4956  4956 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:05.773  4956  4956 I AndroidRuntime: Using default boot image
+12-28 12:35:05.773  4956  4956 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:06.119  4956  4956 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:07.646  4956  4956 D AndroidRuntime: Shutting down VM
+12-28 12:35:09.532  2411  2431 D SessionCommitReceiver: Removing unneeded PromiseIcon for package: com.owlfile.app, install reason: 0, alreadyAddedPromiseIcon: false
+12-28 12:35:09.756  5114  5114 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:09.763  5114  5114 I AndroidRuntime: Using default boot image
+12-28 12:35:09.763  5114  5114 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:09.959  5114  5114 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:10.812  2876  4827 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package com.owlfile.app [CONTEXT service_id=258 ]
+12-28 12:35:10.946  2455  3877 I FontLog : Package com.owlfile.app has no metadata [CONTEXT service_id=132 ]
+12-28 12:35:11.172  5114  5114 D AndroidRuntime: Shutting down VM
+12-28 12:35:13.263  5246  5246 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:13.268  5246  5246 I AndroidRuntime: Using default boot image
+12-28 12:35:13.269  5246  5246 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:13.371  2411  2431 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.owlfile.app], user=UserHandle{0}
+12-28 12:35:13.424  5246  5246 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:13.691  2411  2431 D AlphabeticIndexCompat: computeSectionName: cs: OWLFILE sectionName: O
+12-28 12:35:13.695  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:13.696  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:14.254  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:14.254  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:14.356  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:14.379  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:14.398  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:14.398  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:14.634  5246  5246 D AndroidRuntime: Shutting down VM
+12-28 12:35:16.729  5337  5337 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:16.735  5337  5337 I AndroidRuntime: Using default boot image
+12-28 12:35:16.736  5337  5337 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:16.902  5337  5337 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:17.950  5337  5337 D AndroidRuntime: Shutting down VM
+12-28 12:35:19.945  5451  5451 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:19.949  5451  5451 I AndroidRuntime: Using default boot image
+12-28 12:35:19.949  5451  5451 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:20.065  5451  5451 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:20.078  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:20.078  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:21.120  5451  5451 D AndroidRuntime: Shutting down VM
+12-28 12:35:24.093  5562  5562 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:24.096  5562  5562 I AndroidRuntime: Using default boot image
+12-28 12:35:24.096  5562  5562 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:24.179  5562  5562 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:24.863  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:24.863  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:24.906  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:24.906  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:24.963  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:24.964  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.000  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.000  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.059  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.060  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.127  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.127  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.186  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.187  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.250  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.251  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.254  5562  5562 D AndroidRuntime: Shutting down VM
+12-28 12:35:25.526  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:25.527  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:27.460  5636  5636 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:27.469  5636  5636 I AndroidRuntime: Using default boot image
+12-28 12:35:27.471  5636  5636 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:27.508  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:27.508  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:27.549  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:27.549  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:27.720  5636  5636 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:28.664  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:28.665  2411  2411 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: O with appInfoTitle: OWLFILE
+12-28 12:35:29.189  5636  5636 D AndroidRuntime: Shutting down VM
+12-28 12:35:31.385  5795  5795 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:31.397  5795  5795 I AndroidRuntime: Using default boot image
+12-28 12:35:31.399  5795  5795 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:31.741  5795  5795 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:32.869  5795  5795 D AndroidRuntime: Shutting down VM
+12-28 12:35:35.156  5914  5914 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:35.160  5914  5914 I AndroidRuntime: Using default boot image
+12-28 12:35:35.160  5914  5914 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:35.350  5914  5914 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:36.517  5914  5914 D AndroidRuntime: Shutting down VM
+12-28 12:35:37.683  6004  6004 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:37.690  6004  6004 I AndroidRuntime: Using default boot image
+12-28 12:35:37.691  6004  6004 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:37.890  6004  6004 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:38.948  6004  6004 D AndroidRuntime: Shutting down VM
+12-28 12:35:40.043  6052  6052 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:40.052  6052  6052 I AndroidRuntime: Using default boot image
+12-28 12:35:40.056  6052  6052 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:40.242  6052  6052 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:41.314  6052  6052 D AndroidRuntime: Shutting down VM
+12-28 12:35:44.357  6105  6105 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:44.370  6105  6105 I AndroidRuntime: Using default boot image
+12-28 12:35:44.372  6105  6105 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:44.619  6105  6105 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:45.639  6105  6105 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9e35; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 286 - 1038, 286); boundsInWindow: Rect(42, 286 - 1038, 286); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:35:45.646  6105  6105 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@12cdb; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:35:45.646  6105  6105 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1291a; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1416 - 1038, 1416); boundsInWindow: Rect(42, 1416 - 1038, 1416); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 12:35:45.650  6105  6105 D AndroidRuntime: Shutting down VM
+12-28 12:35:47.881  6143  6143 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:47.885  6143  6143 I AndroidRuntime: Using default boot image
+12-28 12:35:47.885  6143  6143 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:47.962  6143  6143 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:48.989  6143  6143 D AndroidRuntime: Shutting down VM
+12-28 12:35:50.304  6164  6164 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:50.307  6164  6164 I AndroidRuntime: Using default boot image
+12-28 12:35:50.307  6164  6164 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:50.377  6164  6164 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:51.399  6164  6164 D AndroidRuntime: Shutting down VM
+12-28 12:35:52.723  6186  6186 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:52.725  6186  6186 I AndroidRuntime: Using default boot image
+12-28 12:35:52.725  6186  6186 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:52.798  6186  6186 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:53.823  6186  6186 D AndroidRuntime: Shutting down VM
+12-28 12:35:55.757  6210  6210 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:55.760  6210  6210 I AndroidRuntime: Using default boot image
+12-28 12:35:55.760  6210  6210 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:55.840  6210  6210 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:35:56.881  6210  6210 D AndroidRuntime: Shutting down VM
+12-28 12:35:58.904  6235  6235 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 12:35:58.906  6235  6235 I AndroidRuntime: Using default boot image
+12-28 12:35:58.906  6235  6235 I AndroidRuntime: Leaving lock profiling enabled
+12-28 12:35:58.984  6235  6235 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 12:36:00.010  6235  6235 D AndroidRuntime: Shutting down VM
