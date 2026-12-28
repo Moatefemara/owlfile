@@ -1,0 +1,39 @@
+ok   installs
+ok   made the test files
+ok   copy: can be put here
+     cut with 187 of 253 arrived, 253 still at the source
+ok   copy: cut short before the end
+ok   copy: nothing lost when cut
+ok   copy: every finished file is whole
+ok   copy: offers to go on
+ok   copy: goes on to the end
+ok   copy: all arrived whole
+ok   copy: no scraps left
+ok   copy: source kept
+ok   move: can be put here
+     cut with 253 of 253 arrived, 0 still at the source
+ok   move: on one disk it is done at once, nothing to cut
+FAIL tap وارد  ذاكرة الموبايل | تبويب جديد | بحث | المزيد | الاسم ↑ | 17 فولدر | شكل القايمة | Alarms | Android | Audiobooks | الكاميرا | المستندات | التنزيلات | الأفلام | الموسيقى | Notifications | الصور | Podcasts | جديد | الرئيسية | ملفاتي | الأدوات | [['17 فولدر', 'شكل القايمة', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات'], ['17 فولدر', 'شكل القايمة', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات'], ['17 فولدر', 'شكل القايمة', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات']]
+FAIL hold تقرير.txt  ذاكرة الموبايل | تبويب جديد | بحث | المزيد | الاسم ↑ | 17 فولدر | شكل القايمة | Notifications | الصور | Podcasts | Recordings | Ringtones | تاني | قديم | هدف | وارد | جديد | الرئيسية | ملفاتي | الأدوات
+FAIL tap نسخ  ذاكرة الموبايل | تبويب جديد | بحث | المزيد | الاسم ↑ | 17 فولدر | شكل القايمة | Alarms | Android | Audiobooks | الكاميرا | المستندات | التنزيلات | الأفلام | الموسيقى | Notifications | الصور | Podcasts | جديد | الرئيسية | ملفاتي | الأدوات | [['17 فولدر', 'شكل القايمة', 'Notifications', 'الصور', 'Podcasts', 'Recordings', 'Ringtones', 'تاني', 'قديم', 'هدف', 'وارد', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات'], ['17 فولدر', 'شكل القايمة', 'Notifications', 'الصور', 'Podcasts', 'Recordings', 'Ringtones', 'تاني', 'قديم', 'هدف', 'وارد', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات'], ['17 فولدر', 'شكل القايمة', 'Notifications', 'الصور', 'Podcasts', 'Recordings', 'Ringtones', 'تاني', 'قديم', 'هدف', 'وارد', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات']]
+FAIL tap انسخ هنا  قديم | تبويب جديد | بحث | المزيد | ذاكرة الموبايل | الاسم ↑ | ملف واحد | شكل القايمة | تقرير.txt | جديد | الرئيسية | ملفاتي | الأدوات | [['قديم', 'الاسم ↑', 'ملف واحد', 'شكل القايمة', 'تقرير.txt', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات'], ['قديم', 'الاسم ↑', 'ملف واحد', 'شكل القايمة', 'تقرير.txt', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات'], ['قديم', 'الاسم ↑', 'ملف واحد', 'شكل القايمة', 'تقرير.txt', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات']]
+FAIL clash: asks  قديم | تبويب جديد | بحث | المزيد | ذاكرة الموبايل | الاسم ↑ | ملف واحد | شكل القايمة | تقرير.txt | جديد | الرئيسية | ملفاتي | الأدوات
+FAIL tap سيب الاتنين  قديم | تبويب جديد | بحث | المزيد | ذاكرة الموبايل | الاسم ↑ | ملف واحد | شكل القايمة | تقرير.txt | جديد | الرئيسية | ملفاتي | الأدوات | [['قديم', 'الاسم ↑', 'ملف واحد', 'شكل القايمة', 'تقرير.txt', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات'], ['قديم', 'الاسم ↑', 'ملف واحد', 'شكل القايمة', 'تقرير.txt', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات'], ['قديم', 'الاسم ↑', 'ملف واحد', 'شكل القايمة', 'تقرير.txt', 'جديد', 'الرئيسية', 'الرئيسية', 'ملفاتي', 'ملفاتي', 'الأدوات', 'الأدوات']]
+FAIL the plan ran to its end  RuntimeError('lost: six in a row failed') قديم | تبويب جديد | بحث | المزيد | ذاكرة الموبايل | الاسم ↑ | ملف واحد | شكل القايمة | تقرير.txt | جديد | الرئيسية | ملفاتي | الأدوات
+Traceback (most recent call last):
+  File "/home/runner/work/owlfile/owlfile/tools/drive.py", line 249, in <module>
+    try: globals()[PLAN]()
+         ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/owlfile/owlfile/tools/drive.py", line 170, in safe
+    sh(f"mkdir -p '{SD}/قديم' '{SD}/وارد'; echo old > '{SD}/قديم/تقرير.txt'; echo new > '{SD}/وارد/تقرير.txt'"); into("وارد"); hold("تقرير.txt"); tap("نسخ", exact=True); into("قديم"); tap("انسخ هنا", exact=True); saw("clash: asks", "في ملف بنفس الاسم"); shot("clash"); tap("سيب الاتنين"); time.sleep(1.5); check("clash: keeps both", sh(f"cat '{SD}/قديم/تقرير.txt' '{SD}/قديم/تقرير (2).txt'").split() == ["old", "new"], ls(f"{SD}/قديم"))
+                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/owlfile/owlfile/tools/drive.py", line 52, in tap
+    if not n: check(f"tap {s}", False, words() + "\n" + str(way[1:7:2])); return False
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/owlfile/owlfile/tools/drive.py", line 14, in check
+    if row >= 6: row = 0; raise RuntimeError("lost: six in a row failed")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: lost: six in a row failed
+ok   safe: no crash
+ok   safe: never stuck
+15 ok, 7 failed, 494 s, Android API 37

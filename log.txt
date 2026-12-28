@@ -1,0 +1,400 @@
+12-28 14:53:39.820  6799  6799 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:53:39.896  6799  6799 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:53:40.921  6799  6799 D AndroidRuntime: Shutting down VM
+12-28 14:53:43.302  6839  6839 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:53:43.305  6839  6839 I AndroidRuntime: Using default boot image
+12-28 14:53:43.305  6839  6839 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:53:43.378  6839  6839 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:53:44.400  6839  6839 D AndroidRuntime: Shutting down VM
+12-28 14:53:46.772  6890  6890 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:53:46.775  6890  6890 I AndroidRuntime: Using default boot image
+12-28 14:53:46.775  6890  6890 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:53:46.845  6890  6890 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:53:47.868  6890  6890 D AndroidRuntime: Shutting down VM
+12-28 14:53:50.236  6935  6935 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:53:50.239  6935  6935 I AndroidRuntime: Using default boot image
+12-28 14:53:50.239  6935  6935 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:53:50.311  6935  6935 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:53:51.340  6935  6935 D AndroidRuntime: Shutting down VM
+12-28 14:53:53.719  6975  6975 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:53:53.722  6975  6975 I AndroidRuntime: Using default boot image
+12-28 14:53:53.722  6975  6975 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:53:53.795  6975  6975 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:53:54.819  6975  6975 D AndroidRuntime: Shutting down VM
+12-28 14:53:57.194  7017  7017 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:53:57.197  7017  7017 I AndroidRuntime: Using default boot image
+12-28 14:53:57.197  7017  7017 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:53:57.277  7017  7017 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:53:58.303  7017  7017 D AndroidRuntime: Shutting down VM
+12-28 14:53:59.209  7051  7051 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:53:59.212  7051  7051 I AndroidRuntime: Using default boot image
+12-28 14:53:59.212  7051  7051 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:53:59.292  7051  7051 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:00.322  7051  7051 D AndroidRuntime: Shutting down VM
+12-28 14:54:01.438  7082  7082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:01.442  7082  7082 I AndroidRuntime: Using default boot image
+12-28 14:54:01.442  7082  7082 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:01.524  7082  7082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:02.553  7082  7082 D AndroidRuntime: Shutting down VM
+12-28 14:54:03.862  7116  7116 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:03.865  7116  7116 I AndroidRuntime: Using default boot image
+12-28 14:54:03.865  7116  7116 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:03.946  7116  7116 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:04.971  7116  7116 D AndroidRuntime: Shutting down VM
+12-28 14:54:06.274  7151  7151 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:06.277  7151  7151 I AndroidRuntime: Using default boot image
+12-28 14:54:06.277  7151  7151 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:06.348  7151  7151 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:07.369  7151  7151 D AndroidRuntime: Shutting down VM
+12-28 14:54:09.537  7199  7199 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:09.539  7199  7199 I AndroidRuntime: Using default boot image
+12-28 14:54:09.539  7199  7199 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:09.611  7199  7199 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:10.636  7199  7199 D AndroidRuntime: Shutting down VM
+12-28 14:54:12.818  7242  7242 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:12.821  7242  7242 I AndroidRuntime: Using default boot image
+12-28 14:54:12.821  7242  7242 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:12.890  7242  7242 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:13.915  7242  7242 D AndroidRuntime: Shutting down VM
+12-28 14:54:16.085  7284  7284 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:16.088  7284  7284 I AndroidRuntime: Using default boot image
+12-28 14:54:16.088  7284  7284 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:16.158  7284  7284 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:17.181  7284  7284 D AndroidRuntime: Shutting down VM
+12-28 14:54:19.357  7324  7324 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:19.359  7324  7324 I AndroidRuntime: Using default boot image
+12-28 14:54:19.359  7324  7324 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:19.435  7324  7324 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:20.461  7324  7324 D AndroidRuntime: Shutting down VM
+12-28 14:54:22.633  7367  7367 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:22.636  7367  7367 I AndroidRuntime: Using default boot image
+12-28 14:54:22.636  7367  7367 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:22.705  7367  7367 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:23.727  7367  7367 D AndroidRuntime: Shutting down VM
+12-28 14:54:25.902  7408  7408 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:25.905  7408  7408 I AndroidRuntime: Using default boot image
+12-28 14:54:25.905  7408  7408 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:25.976  7408  7408 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:26.995  7408  7408 D AndroidRuntime: Shutting down VM
+12-28 14:54:29.179  7448  7448 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:29.182  7448  7448 I AndroidRuntime: Using default boot image
+12-28 14:54:29.182  7448  7448 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:29.261  7448  7448 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:30.288  7448  7448 D AndroidRuntime: Shutting down VM
+12-28 14:54:32.477  7488  7488 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:32.480  7488  7488 I AndroidRuntime: Using default boot image
+12-28 14:54:32.480  7488  7488 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:32.559  7488  7488 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:33.587  7488  7488 D AndroidRuntime: Shutting down VM
+12-28 14:54:35.768  7546  7546 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:35.771  7546  7546 I AndroidRuntime: Using default boot image
+12-28 14:54:35.771  7546  7546 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:35.842  7546  7546 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:36.864  7546  7546 D AndroidRuntime: Shutting down VM
+12-28 14:54:39.035  7587  7587 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:39.038  7587  7587 I AndroidRuntime: Using default boot image
+12-28 14:54:39.038  7587  7587 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:39.108  7587  7587 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:40.131  7587  7587 D AndroidRuntime: Shutting down VM
+12-28 14:54:42.301  7629  7629 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:42.304  7629  7629 I AndroidRuntime: Using default boot image
+12-28 14:54:42.304  7629  7629 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:42.376  7629  7629 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:43.401  7629  7629 D AndroidRuntime: Shutting down VM
+12-28 14:54:45.572  7670  7670 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:45.575  7670  7670 I AndroidRuntime: Using default boot image
+12-28 14:54:45.575  7670  7670 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:45.647  7670  7670 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:46.673  7670  7670 D AndroidRuntime: Shutting down VM
+12-28 14:54:48.852  7711  7711 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:48.855  7711  7711 I AndroidRuntime: Using default boot image
+12-28 14:54:48.855  7711  7711 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:48.928  7711  7711 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:49.950  7711  7711 D AndroidRuntime: Shutting down VM
+12-28 14:54:52.116  7753  7753 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:52.119  7753  7753 I AndroidRuntime: Using default boot image
+12-28 14:54:52.119  7753  7753 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:52.188  7753  7753 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:53.213  7753  7753 D AndroidRuntime: Shutting down VM
+12-28 14:54:54.112  7781  7781 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:54.114  7781  7781 I AndroidRuntime: Using default boot image
+12-28 14:54:54.114  7781  7781 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:54.184  7781  7781 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:55.208  7781  7781 D AndroidRuntime: Shutting down VM
+12-28 14:54:56.296  7818  7818 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:56.299  7818  7818 I AndroidRuntime: Using default boot image
+12-28 14:54:56.299  7818  7818 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:56.368  7818  7818 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:57.394  7818  7818 D AndroidRuntime: Shutting down VM
+12-28 14:54:58.285  7853  7853 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:54:58.287  7853  7853 I AndroidRuntime: Using default boot image
+12-28 14:54:58.287  7853  7853 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:54:58.357  7853  7853 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:54:59.383  7853  7853 D AndroidRuntime: Shutting down VM
+12-28 14:55:01.885  7901  7901 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:01.888  7901  7901 I AndroidRuntime: Using default boot image
+12-28 14:55:01.888  7901  7901 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:01.961  7901  7901 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:02.978  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@9ec1; sourceNodeId: 0xffffffff0000000b; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0xb; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000007; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: []; childAccessibilityIds: []; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 158 - 1038, 158); boundsInWindow: Rect(42, 158 - 1038, 158); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.979  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@129a6; sourceNodeId: 0xffffffff00000030; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x30; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000007; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: []; childAccessibilityIds: []; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1288 - 1038, 1288); boundsInWindow: Rect(42, 1288 - 1038, 1288); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17c3c; sourceNodeId: 0xffffffff00000046; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x46; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff00000047, 0xffffffff00000048]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -142, 1714); boundsInWindow: Rect(42, 1425 - -142, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 244.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1877f; sourceNodeId: 0xffffffff00000049; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x49; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff0000004a, 0xffffffff0000004b]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -378, 1714); boundsInWindow: Rect(42, 1425 - -378, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 243.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@192c2; sourceNodeId: 0xffffffff0000004c; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x4c; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff0000004d, 0xffffffff0000004e]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -614, 1714); boundsInWindow: Rect(42, 1425 - -614, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 242.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19e05; sourceNodeId: 0xffffffff0000004f; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x4f; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff00000050, 0xffffffff00000051]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -850, 1714); boundsInWindow: Rect(42, 1425 - -850, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 241.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a948; sourceNodeId: 0xffffffff00000052; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x52; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff00000053, 0xffffffff00000054]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -1086, 1714); boundsInWindow: Rect(42, 1425 - -1086, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 240.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1b48b; sourceNodeId: 0xffffffff00000055; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x55; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff00000056, 0xffffffff00000057]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -1322, 1714); boundsInWindow: Rect(42, 1425 - -1322, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 239.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1bfce; sourceNodeId: 0xffffffff00000058; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x58; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff00000059, 0xffffffff0000005a]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -1558, 1714); boundsInWindow: Rect(42, 1425 - -1558, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 238.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1cb11; sourceNodeId: 0xffffffff0000005b; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x5b; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff0000005c, 0xffffffff0000005d]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -1794, 1714); boundsInWindow: Rect(42, 1425 - -1794, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 237.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1d654; sourceNodeId: 0xffffffff0000005e; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x5e; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff0000005f, 0xffffffff00000060]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -2030, 1714); boundsInWindow: Rect(42, 1425 - -2030, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 236.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1e197; sourceNodeId: 0xffffffff00000061; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x61; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff00000062, 0xffffffff00000063]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -2266, 1714); boundsInWindow: Rect(42, 1425 - -2266, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 235.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ecda; sourceNodeId: 0xffffffff00000064; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x64; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff00000065, 0xffffffff00000066]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -2502, 1714); boundsInWindow: Rect(42, 1425 - -2502, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 234.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1f81d; sourceNodeId: 0xffffffff00000067; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x67; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff00000068, 0xffffffff00000069]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -2738, 1714); boundsInWindow: Rect(42, 1425 - -2738, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 233.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.982  7901  7901 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20360; sourceNodeId: 0xffffffff0000006a; windowId: 0x136; embeddingHostWindowId: 0xffffffffffffffff; accessibilityViewId: 0x6a; virtualDescendantId: 0xffffffffffffffff; mParentNodeId: 0xffffffff00000036; traversalBefore: 0x7fffffff7fffffff; traversalAfter: 0x7fffffff7fffffff; minDurationBetweenContentChanges: 0; MovementGranularities: [MOVEMENT_GRANULARITY_CHARACTER, MOVEMENT_GRANULARITY_WORD, MOVEMENT_GRANULARITY_PARAGRAPH]; childAccessibilityIds: [0xffffffff0000006b, 0xffffffff0000006c]; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1425 - -2974, 1714); boundsInWindow: Rect(42, 1425 - -2974, 1714); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: ملف 232.dat; tooltipText: null; containerTitle: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; granularScrollingSupported: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-28 14:55:02.988  7901  7901 D AndroidRuntime: Shutting down VM
+12-28 14:55:05.210  7943  7943 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:05.213  7943  7943 I AndroidRuntime: Using default boot image
+12-28 14:55:05.213  7943  7943 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:05.286  7943  7943 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:06.309  7943  7943 D AndroidRuntime: Shutting down VM
+12-28 14:55:07.609  7979  7979 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:07.612  7979  7979 I AndroidRuntime: Using default boot image
+12-28 14:55:07.612  7979  7979 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:07.682  7979  7979 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:08.706  7979  7979 D AndroidRuntime: Shutting down VM
+12-28 14:55:10.003  8015  8015 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:10.007  8015  8015 I AndroidRuntime: Using default boot image
+12-28 14:55:10.007  8015  8015 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:10.077  8015  8015 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:11.097  8015  8015 D AndroidRuntime: Shutting down VM
+12-28 14:55:13.272  8055  8055 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:13.274  8055  8055 I AndroidRuntime: Using default boot image
+12-28 14:55:13.274  8055  8055 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:13.346  8055  8055 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:14.370  8055  8055 D AndroidRuntime: Shutting down VM
+12-28 14:55:16.389  8097  8097 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:16.392  8097  8097 I AndroidRuntime: Using default boot image
+12-28 14:55:16.392  8097  8097 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:16.468  8097  8097 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:17.492  8097  8097 D AndroidRuntime: Shutting down VM
+12-28 14:55:18.786  8133  8133 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:18.789  8133  8133 I AndroidRuntime: Using default boot image
+12-28 14:55:18.789  8133  8133 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:18.862  8133  8133 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:19.884  8133  8133 D AndroidRuntime: Shutting down VM
+12-28 14:55:21.181  8153  8153 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:21.183  8153  8153 I AndroidRuntime: Using default boot image
+12-28 14:55:21.183  8153  8153 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:21.254  8153  8153 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:22.277  8153  8153 D AndroidRuntime: Shutting down VM
+12-28 14:55:24.451  8193  8193 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:24.454  8193  8193 I AndroidRuntime: Using default boot image
+12-28 14:55:24.454  8193  8193 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:24.521  8193  8193 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:25.540  8193  8193 D AndroidRuntime: Shutting down VM
+12-28 14:55:27.731  8233  8233 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:27.733  8233  8233 I AndroidRuntime: Using default boot image
+12-28 14:55:27.733  8233  8233 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:27.803  8233  8233 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:28.823  8233  8233 D AndroidRuntime: Shutting down VM
+12-28 14:55:31.008  8288  8288 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:31.011  8288  8288 I AndroidRuntime: Using default boot image
+12-28 14:55:31.011  8288  8288 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:31.089  8288  8288 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:32.113  8288  8288 D AndroidRuntime: Shutting down VM
+12-28 14:55:34.308  8328  8328 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:34.311  8328  8328 I AndroidRuntime: Using default boot image
+12-28 14:55:34.311  8328  8328 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:34.388  8328  8328 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:35.410  8328  8328 D AndroidRuntime: Shutting down VM
+12-28 14:55:37.584  8368  8368 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:37.587  8368  8368 I AndroidRuntime: Using default boot image
+12-28 14:55:37.587  8368  8368 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:37.657  8368  8368 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:38.683  8368  8368 D AndroidRuntime: Shutting down VM
+12-28 14:55:40.851  8408  8408 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:40.853  8408  8408 I AndroidRuntime: Using default boot image
+12-28 14:55:40.853  8408  8408 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:40.924  8408  8408 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:41.947  8408  8408 D AndroidRuntime: Shutting down VM
+12-28 14:55:44.119  8450  8450 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:44.121  8450  8450 I AndroidRuntime: Using default boot image
+12-28 14:55:44.121  8450  8450 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:44.192  8450  8450 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:45.215  8450  8450 D AndroidRuntime: Shutting down VM
+12-28 14:55:47.384  8492  8492 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:47.387  8492  8492 I AndroidRuntime: Using default boot image
+12-28 14:55:47.387  8492  8492 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:47.458  8492  8492 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:48.477  8492  8492 D AndroidRuntime: Shutting down VM
+12-28 14:55:50.651  8533  8533 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:50.653  8533  8533 I AndroidRuntime: Using default boot image
+12-28 14:55:50.653  8533  8533 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:50.723  8533  8533 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:51.742  8533  8533 D AndroidRuntime: Shutting down VM
+12-28 14:55:53.919  8574  8574 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:53.921  8574  8574 I AndroidRuntime: Using default boot image
+12-28 14:55:53.921  8574  8574 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:53.993  8574  8574 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:55.014  8574  8574 D AndroidRuntime: Shutting down VM
+12-28 14:55:57.184  8616  8616 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:55:57.186  8616  8616 I AndroidRuntime: Using default boot image
+12-28 14:55:57.186  8616  8616 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:55:57.258  8616  8616 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:55:58.281  8616  8616 D AndroidRuntime: Shutting down VM
+12-28 14:56:00.452  8658  8658 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:00.455  8658  8658 I AndroidRuntime: Using default boot image
+12-28 14:56:00.455  8658  8658 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:00.527  8658  8658 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:01.548  8658  8658 D AndroidRuntime: Shutting down VM
+12-28 14:56:03.726  8699  8699 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:03.729  8699  8699 I AndroidRuntime: Using default boot image
+12-28 14:56:03.729  8699  8699 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:03.806  8699  8699 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:04.827  8699  8699 D AndroidRuntime: Shutting down VM
+12-28 14:56:07.001  8740  8740 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:07.004  8740  8740 I AndroidRuntime: Using default boot image
+12-28 14:56:07.004  8740  8740 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:07.073  8740  8740 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:08.093  8740  8740 D AndroidRuntime: Shutting down VM
+12-28 14:56:08.991  8774  8774 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:08.994  8774  8774 I AndroidRuntime: Using default boot image
+12-28 14:56:08.994  8774  8774 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:09.066  8774  8774 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:10.090  8774  8774 D AndroidRuntime: Shutting down VM
+12-28 14:56:11.169  8819  8819 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:11.173  8819  8819 I AndroidRuntime: Using default boot image
+12-28 14:56:11.173  8819  8819 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:11.246  8819  8819 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:12.271  8819  8819 D AndroidRuntime: Shutting down VM
+12-28 14:56:13.576  8839  8839 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:13.579  8839  8839 I AndroidRuntime: Using default boot image
+12-28 14:56:13.579  8839  8839 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:13.663  8839  8839 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:14.683  8839  8839 D AndroidRuntime: Shutting down VM
+12-28 14:56:15.980  8874  8874 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:15.983  8874  8874 I AndroidRuntime: Using default boot image
+12-28 14:56:15.983  8874  8874 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:16.051  8874  8874 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:17.072  8874  8874 D AndroidRuntime: Shutting down VM
+12-28 14:56:18.370  8908  8908 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:18.373  8908  8908 I AndroidRuntime: Using default boot image
+12-28 14:56:18.373  8908  8908 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:18.446  8908  8908 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:19.469  8908  8908 D AndroidRuntime: Shutting down VM
+12-28 14:56:20.767  8942  8942 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:20.769  8942  8942 I AndroidRuntime: Using default boot image
+12-28 14:56:20.769  8942  8942 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:20.847  8942  8942 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:21.866  8942  8942 D AndroidRuntime: Shutting down VM
+12-28 14:56:23.162  8977  8977 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:23.165  8977  8977 I AndroidRuntime: Using default boot image
+12-28 14:56:23.165  8977  8977 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:23.237  8977  8977 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:24.259  8977  8977 D AndroidRuntime: Shutting down VM
+12-28 14:56:25.556  8997  8997 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:25.559  8997  8997 I AndroidRuntime: Using default boot image
+12-28 14:56:25.559  8997  8997 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:25.630  8997  8997 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:26.653  8997  8997 D AndroidRuntime: Shutting down VM
+12-28 14:56:27.547  9031  9031 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:27.550  9031  9031 I AndroidRuntime: Using default boot image
+12-28 14:56:27.550  9031  9031 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:27.621  9031  9031 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:28.645  9031  9031 D AndroidRuntime: Shutting down VM
+12-28 14:56:29.908  9087  9087 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:29.911  9087  9087 I AndroidRuntime: Using default boot image
+12-28 14:56:29.911  9087  9087 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:29.985  9087  9087 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:31.006  9087  9087 D AndroidRuntime: Shutting down VM
+12-28 14:56:32.302  9122  9122 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:32.305  9122  9122 I AndroidRuntime: Using default boot image
+12-28 14:56:32.305  9122  9122 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:32.374  9122  9122 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:33.394  9122  9122 D AndroidRuntime: Shutting down VM
+12-28 14:56:34.692  9142  9142 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:34.695  9142  9142 I AndroidRuntime: Using default boot image
+12-28 14:56:34.695  9142  9142 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:34.765  9142  9142 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:35.787  9142  9142 D AndroidRuntime: Shutting down VM
+12-28 14:56:37.962  9182  9182 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:37.965  9182  9182 I AndroidRuntime: Using default boot image
+12-28 14:56:37.965  9182  9182 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:38.051  9182  9182 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:39.077  9182  9182 D AndroidRuntime: Shutting down VM
+12-28 14:56:41.259  9237  9237 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:41.262  9237  9237 I AndroidRuntime: Using default boot image
+12-28 14:56:41.262  9237  9237 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:41.337  9237  9237 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:42.358  9237  9237 D AndroidRuntime: Shutting down VM
+12-28 14:56:44.543  9277  9277 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:44.545  9277  9277 I AndroidRuntime: Using default boot image
+12-28 14:56:44.545  9277  9277 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:44.624  9277  9277 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:45.646  9277  9277 D AndroidRuntime: Shutting down VM
+12-28 14:56:47.816  9326  9326 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:47.819  9326  9326 I AndroidRuntime: Using default boot image
+12-28 14:56:47.819  9326  9326 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:47.889  9326  9326 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:48.909  9326  9326 D AndroidRuntime: Shutting down VM
+12-28 14:56:51.084  9366  9366 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:51.087  9366  9366 I AndroidRuntime: Using default boot image
+12-28 14:56:51.087  9366  9366 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:51.155  9366  9366 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:52.172  9366  9366 D AndroidRuntime: Shutting down VM
+12-28 14:56:54.352  9406  9406 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:54.355  9406  9406 I AndroidRuntime: Using default boot image
+12-28 14:56:54.355  9406  9406 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:54.430  9406  9406 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:55.460  9406  9406 D AndroidRuntime: Shutting down VM
+12-28 14:56:57.641  9448  9448 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:56:57.643  9448  9448 I AndroidRuntime: Using default boot image
+12-28 14:56:57.643  9448  9448 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:56:57.711  9448  9448 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:56:58.734  9448  9448 D AndroidRuntime: Shutting down VM
+12-28 14:57:00.917  9489  9489 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:00.919  9489  9489 I AndroidRuntime: Using default boot image
+12-28 14:57:00.920  9489  9489 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:00.989  9489  9489 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:02.010  9489  9489 D AndroidRuntime: Shutting down VM
+12-28 14:57:04.185  9530  9530 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:04.188  9530  9530 I AndroidRuntime: Using default boot image
+12-28 14:57:04.188  9530  9530 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:04.258  9530  9530 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:05.279  9530  9530 D AndroidRuntime: Shutting down VM
+12-28 14:57:07.450  9571  9571 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:07.453  9571  9571 I AndroidRuntime: Using default boot image
+12-28 14:57:07.453  9571  9571 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:07.521  9571  9571 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:08.541  9571  9571 D AndroidRuntime: Shutting down VM
+12-28 14:57:10.717  9612  9612 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:10.720  9612  9612 I AndroidRuntime: Using default boot image
+12-28 14:57:10.720  9612  9612 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:10.793  9612  9612 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:11.817  9612  9612 D AndroidRuntime: Shutting down VM
+12-28 14:57:14.008  9654  9654 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:14.011  9654  9654 I AndroidRuntime: Using default boot image
+12-28 14:57:14.011  9654  9654 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:14.091  9654  9654 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:15.113  9654  9654 D AndroidRuntime: Shutting down VM
+12-28 14:57:17.285  9695  9695 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:17.287  9695  9695 I AndroidRuntime: Using default boot image
+12-28 14:57:17.287  9695  9695 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:17.358  9695  9695 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:18.381  9695  9695 D AndroidRuntime: Shutting down VM
+12-28 14:57:20.552  9736  9736 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:20.554  9736  9736 I AndroidRuntime: Using default boot image
+12-28 14:57:20.554  9736  9736 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:20.623  9736  9736 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:21.644  9736  9736 D AndroidRuntime: Shutting down VM
+12-28 14:57:22.539  9772  9772 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:22.542  9772  9772 I AndroidRuntime: Using default boot image
+12-28 14:57:22.542  9772  9772 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:22.612  9772  9772 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:23.635  9772  9772 D AndroidRuntime: Shutting down VM
+12-28 14:57:24.721  9817  9817 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-28 14:57:24.724  9817  9817 I AndroidRuntime: Using default boot image
+12-28 14:57:24.724  9817  9817 I AndroidRuntime: Leaving lock profiling enabled
+12-28 14:57:24.805  9817  9817 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 14:57:25.826  9817  9817 D AndroidRuntime: Shutting down VM
+12-28 14:57:26.894  1363  1363 I adbd    : adbd service requested 'shell,v2,raw:logcat -d -s ActivityManager:E | grep -i 'ANR in com.owlfile' | head -3'
+12-28 14:57:26.996  1363  1363 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep -iE 'owlfile|AndroidRuntime' | tail -400'
