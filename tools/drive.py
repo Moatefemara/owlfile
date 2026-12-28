@@ -83,12 +83,19 @@ def ls(d): return sh(f"ls -A '{d}'").split("\n")
 def boot():
     global W, H
     adb("root"); time.sleep(2); adb("wait-for-device")
-    sh("setprop persist.sys.locale ar-EG; setprop persist.sys.timezone Africa/Cairo; stop; sleep 2; setprop sys.boot_completed 0; start"); time.sleep(6)
+    sh("setprop persist.sys.timezone Africa/Cairo")
+    # The newest system doesn't come up again after this, so there only the app itself is put in Arabic.
+    if API < 37: sh("setprop persist.sys.locale ar-EG; stop; sleep 2; setprop sys.boot_completed 0; start"); time.sleep(6)
     end = time.time() + 240
     while time.time() < end and sh("getprop sys.boot_completed") != "1": time.sleep(2)
     time.sleep(10); sh("input keyevent 82; wm dismiss-keyguard; settings put secure show_ime_with_hard_keyboard 0; settings put system screen_off_timeout 1800000; settings put global package_verifier_enable 0; settings put secure immersive_mode_confirmations confirmed; settings put global hidden_api_policy 1")
     sh("settings put global sysui_demo_allowed 1"); [sh("am broadcast -a com.android.systemui.demo -e command " + c) for c in ("enter", "clock -e hhmm 1010", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true", "network -e mobile hide", "notifications -e visible false")]
-    m = re.findall(r"(\d+)x(\d+)", sh("wm size")); W, H = map(int, m[-1]); r = adb("install", "-r", APK, timeout=180); check("installs", b"Success" in r.stdout, r.stdout + r.stderr); sh("logcat -c; logcat -b crash -c")
+    m = []
+    for _ in range(60):
+        m = re.findall(r"(\d+)x(\d+)", sh("wm size"))
+        if m and "package:" in sh("pm path android"): break
+        time.sleep(2)
+    W, H = map(int, m[-1]); r = adb("install", "-r", APK, timeout=180); check("installs", b"Success" in r.stdout, r.stdout + r.stderr); sh(f"cmd locale set-app-locales {PKG} --user 0 --locales ar-EG") if API >= 37 else 0; sh("logcat -c; logcat -b crash -c")
 def fill():
     for d in os.listdir("samples"): adb("push", f"samples/{d}", f"{SD}/", timeout=180)
     sh(f"cd {SD}/DCIM/Camera; for f in IMG_*; do n=${{f#IMG_}}; touch -t $(echo $n | cut -c1-8)$(echo $n | cut -c10-13) $f; done; cd {SD}; find Documents Pictures Movies Music -type f -exec touch -t 202612201130 {{}} +; rmdir Alarms Audiobooks Notifications Podcasts Ringtones Recordings")
@@ -113,7 +120,7 @@ def tour():
     tap("السلة", exact=True); time.sleep(1); shot("18-bin"); back(); tap("أجهزة الشبكة"); time.sleep(1); shot("19-network"); tap("ضيف جهاز", exact=True); time.sleep(1); shot("20-add"); back(); 
     if find("ضيف جهاز", exact=True): back()
     tap("افتح ملفاتك من الكمبيوتر"); tap("ابدأ", exact=True); time.sleep(1.5); shot("21-computer"); saw("shows the address", "ftp://"); tap("اقفل", exact=True); back(); tap("التطبيقات", exact=True); time.sleep(3); shot("22-apps"); back(); tap("الإعدادات", exact=True); time.sleep(1); shot("23-settings"); tap("فاتح", exact=True); time.sleep(2.5); saw("light theme", "الرئيسية"); shot("24-light-home"); tap("ملفاتي", exact=True); time.sleep(1); shot("25-light-files"); tap("الأدوات", exact=True); tap("الإعدادات", exact=True); tap("English", exact=True); time.sleep(2.5); saw("English", "Home"); shot("26-english"); tap("Tools", exact=True); tap("Settings", exact=True); tap("Dark", exact=True); time.sleep(2); tap("Tools", exact=True); tap("Settings", exact=True); tap("العربية", exact=True); time.sleep(2.5); saw("Arabic again", "الرئيسية")
-    tap("ملفاتي", exact=True); sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); shot("27-two-panes"); sh("settings put system user_rotation 0"); time.sleep(2); saw("upright again", "الرئيسية")
+    into("مشروع العمارة"); sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); shot("27-two-panes"); sh("settings put system user_rotation 0"); time.sleep(2); saw("upright again", "الرئيسية")
     tap("الرئيسية", exact=True); tap("الفيديو", exact=True); time.sleep(2); n = find("جولة"); point(*n.mid(), 2.2) if n else 0; shot("28-video"); back(); back(); tap("الصوت", exact=True); time.sleep(1.5); n = find("تسجيل"); point(*n.mid(), 2.5) if n else 0; shot("29-audio"); back(); back()
 
 def pick_all(): tap("المزيد", exact=True); tap("حدّد الكل")
@@ -154,16 +161,16 @@ def safe():
     # full storage, seen before starting and met in the middle
     free = int(sh("df /data | tail -1").split()[3]) // 1024; sh(f"fallocate -l {free - 330}M /data/local/tmp/fill"); before = sums(f"{SD}/تاني"); into(); hold("تاني"); tap("نسخ", exact=True); into("وارد"); tap("انسخ هنا", exact=True); saw("full: says so before starting", "المساحة مش كفاية"); shot("full-1"); tap("وقّف"); time.sleep(1); check("full: nothing half made", "تاني" not in ls(f"{SD}/وارد") or not leftovers("وارد"), ls(f"{SD}/وارد")); back() if find("ما كملش") else 0; time.sleep(.5)
     sh("rm /data/local/tmp/fill"); free = int(sh("df /data | tail -1").split()[3]) // 1024; into(); hold("تاني"); tap("نسخ", exact=True); into("وارد"); tap("انسخ هنا", exact=True); sh(f"fallocate -l {max(1, free - 420)}M /data/local/tmp/fill"); n = wait("المساحة خلصت", 40); shot("full-2"); check("full: told in the middle", n is not None, words())
-    if n: sh("rm /data/local/tmp/fill"); tap("جرّب تاني"); check("full: goes on after room is made", idle_work(), words()); time.sleep(1); check("full: all whole in the end", sums(f"{SD}/وارد/تاني") == before, len(sums(f"{SD}/وارد/تاني")))
+    if n: sh("rm /data/local/tmp/fill"); tap("جرّب تاني"); check("full: goes on after room is made", idle_work(), words()); time.sleep(1); now = sums(f"{SD}/وارد/تاني"); off = [k for k in before if now.get(k) != before[k]]; check("full: all whole in the end", now == before, f"{len(now)} there, different: " + str([(k, sh(f"stat -c %s '{SD}/تاني/{k}' '{SD}/وارد/تاني/{k}'").split()) for k in off[:6]]) + f" of {len(off)}")
     sh("rm -f /data/local/tmp/fill"); check("full: source untouched", sums(f"{SD}/تاني") == before)
     # a folder with very many files
     sh(f"mkdir -p '{SD}/كتير'; cd '{SD}/كتير'; i=0; while [ $i -lt 6000 ]; do echo $i > f$i.txt; i=$((i+1)); done", 400); into("كتير"); n = saw("6000 files open", "6000 ملف", 25); [scroll() for _ in range(3)]; shot("many"); sh(f"dumpsys gfxinfo {PKG} reset"); [sh(f"input swipe 540 1700 540 500 120") for _ in range(6)]; g = sh(f"dumpsys gfxinfo {PKG} | grep -E 'Janky|percentile' | head -6"); print("     " + g.replace("\n", " | "), flush=True)
-    fr = [list(map(int, l.split(",")[:-1])) for l in sh(f"dumpsys gfxinfo {PKG} framestats").split("\n") if re.match(r"\d+,\d+,", l)]; ms = sorted((f[10 if API < 31 else 11] - f[5 if API < 31 else 6]) / 1e6 for f in fr if len(f) > 13); print("     the app's own part of a frame, ms: " + (f"half under {ms[len(ms) // 2]:.1f}, nine in ten under {ms[len(ms) * 9 // 10]:.1f}" if ms else "none"), flush=True)
+    o = sh(f"dumpsys gfxinfo {PKG} framestats"); hd = re.search(r"Flags,.*", o); hd = hd[0].strip().strip(",").split(",") if hd else []; fr = [dict(zip(hd, map(int, l.strip().strip(",").split(",")))) for l in o.split("\n") if re.match(r"\d+,\d+,", l)]; ms = sorted((f["SyncQueued"] - f["HandleInputStart"]) / 1e6 for f in fr if f.get("SyncQueued")); print("     the app's own part of a frame, ms: " + (f"half under {ms[len(ms) // 2]:.1f}, nine in ten under {ms[len(ms) * 9 // 10]:.1f}" if ms else "none"), flush=True)
     into(); hold("كتير"); tap("نقل", exact=True); into("هدف"); tap("انقل هنا", exact=True); idle_work(); check("6000 files moved", sh(f"ls '{SD}/هدف/كتير' | wc -l") == "6000")
 
 def card():
     allow(); fill(); v = sh("sm list-volumes public")
-    if "mounted" not in v: sh("sm set-virtual-disk true"); time.sleep(4); d = sh("sm list-disks").split("\n")[0].strip(); print("     disk", d, flush=True); sh(f"sm partition {d} public"); time.sleep(6); v = sh("sm list-volumes public")
+    if "mounted" not in v: print("     " + sh("sm set-virtual-disk true 2>&1")); [time.sleep(2) for _ in range(12) if "disk:" not in sh("sm list-disks")]; d = sh("sm list-disks").split("\n")[0].strip(); print("     disk", d, flush=True); sh(f"sm partition {d} public"); [time.sleep(2) for _ in range(12) if "mounted" not in sh("sm list-volumes public")]; v = sh("sm list-volumes public")
     v = v.split("\n")[0]; print("     " + v, flush=True); check("the card is in", "mounted" in v, v); uuid = v.split()[-1] if v else ""; CARD = f"/storage/{uuid}"; pub = v.split()[0] if v else ""
     start(); time.sleep(2); shot("card-home"); saw("home shows the card", "كارت الذاكرة"); sh(f"dd if=/dev/urandom of='{SD}/فيلم.bin' bs=1048576 count=300 2>/dev/null", 120); one = sh(f"sha256sum '{SD}/فيلم.bin'").split()[0]; into(); hold("فيلم.bin"); tap("نسخ", exact=True); tap("الرئيسية", exact=True); tap("كارت الذاكرة"); time.sleep(1); tap("انسخ هنا", exact=True); time.sleep(1)
     if API < 30:
@@ -175,7 +182,7 @@ def card():
     check("copied to the card", idle_work(180), words()); time.sleep(1); check("whole on the card", sh(f"sha256sum '{CARD}/فيلم.bin'").startswith(one), ls(CARD)); shot("card-1")
     # pulled out in the middle
     sh(f"rm -f '{CARD}/فيلم.bin'"); time.sleep(1); into(); hold("فيلم.bin"); tap("نقل", exact=True); tap("الرئيسية", exact=True); tap("كارت الذاكرة"); time.sleep(1); n = wait("انقل هنا")
-    if n: x, y = n.mid(); sh(f"input tap {x} {y}; sleep 0.6; sm unmount {pub}"); time.sleep(4); shot("card-pulled"); w = words(); check("pulled: the source is still whole", sh(f"sha256sum '{SD}/فيلم.bin'").startswith(one), w); sh(f"sm mount {pub}"); time.sleep(5); up = sh(f"pidof {PKG}"); print("     the app " + ("stayed open" if up else "was closed by Android"), flush=True); start(False) if not find("OWLFILE") and not find("ملفاتي") and not find("جرّب تاني") else 0; time.sleep(3); shot("card-back"); print("     after: " + words().replace("\n", " | ")[:500], flush=True)
+    if n: x, y = n.mid(); sh(f"input tap {x} {y}; sleep 0.6; sm unmount {pub}"); time.sleep(4); shot("card-pulled"); w = words(); check("pulled: the source is still whole", sh(f"sha256sum '{SD}/فيلم.bin'").startswith(one), w); sh(f"sm mount {pub}"); time.sleep(5); up = sh(f"pidof {PKG}"); print("     the app " + ("stayed open" if up else "was closed by Android"), flush=True); start(False) if not up else 0; time.sleep(3); shot("card-back"); print("     after: " + words().replace("\n", " | ")[:500], flush=True)
     n = find("جرّب تاني") or find("كمّل", exact=True); 
     if n: point(*n.mid(), 1); idle_work(120); print("     again: " + words().replace("\n", " | ")[:300], flush=True)
     a = sh(f"sha256sum '{SD}/فيلم.bin'").startswith(one); b = sh(f"sha256sum '{CARD}/فيلم.bin'").startswith(one); check("in the end the file is whole in one place at least", a or b, f"{a} {b} {ls(CARD)}"); 
@@ -187,6 +194,22 @@ def card():
     # bin and rename on the card
     sh(f"echo hi > '{CARD}/ورقة.txt'"); tap("الرئيسية", exact=True); tap("كارت الذاكرة"); time.sleep(1); hold("ورقة.txt"); tap("للسلة", exact=True); time.sleep(2); check("bin on the card", "ورقة.txt" not in ls(CARD), ls(CARD)); tap("تراجع", roll=False); time.sleep(2); check("back on the card", "ورقة.txt" in ls(CARD), ls(CARD))
 
+def lent(ip, port, code):
+    """What a computer sees, through the emulator's own cable."""
+    import ftplib, io
+    def way(p): return int(adb("forward", "tcp:0", f"tcp:{p}").stdout.decode().strip())
+    class Ftp(ftplib.FTP):
+        def makepasv(s): h, p = (ftplib.parse227(s.sendcmd("PASV"))); return "127.0.0.1", way(p)
+    try:
+        wrong = False; f = Ftp(); f.connect("127.0.0.1", way(port), 20)
+        try: f.login("owl", "000000" if code != "000000" else "111111")
+        except ftplib.error_perm: wrong = True
+        check("computer: a wrong password is refused", wrong); f = Ftp(); f.connect("127.0.0.1", way(port), 20); f.encoding = "utf-8"; f.login("owl", code); f.cwd("Documents"); l = f.nlst(); check("computer: lists the files", "عقد التوريد.pdf" in " ".join(l), l)
+        b = io.BytesIO(); f.retrbinary("RETR عقد التوريد.pdf", b.write); import hashlib; check("computer: a file arrives whole", sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").startswith(hashlib.sha256(b.getvalue()).hexdigest()), len(b.getvalue()))
+        try: f.storbinary("STOR x.txt", io.BytesIO(b"x")); ok = False
+        except ftplib.all_errors: ok = True
+        check("computer: can't write unless allowed", ok and "x.txt" not in ls(f"{SD}/Documents")); f.close()
+    except Exception as e: check("computer: talks", False, repr(e))
 def doors():
     allow(); fill(); start(); time.sleep(2); into("التنزيلات"); tap("صور الموقع.zip"); saw("opens inside an archive", "صور الموقع"); shot("zip-inside"); tap("ملاحظات الموقع.txt"); saw("reads a file in the archive", "ملاحظات الموقع"); time.sleep(1); shot("zip-text"); back(); hold("صور الموقع"); tap("فك لـ", exact=True); time.sleep(1); shot("zip-to"); tap("فك هنا", exact=True); idle_work(); time.sleep(1); check("unpacked", len(ls(f"{SD}/Download/صور الموقع")) == 4, ls(f"{SD}/Download")); back(); 
     into("المستندات"); tap("ملاحظات الموقع.txt"); time.sleep(1.5); shot("text"); point(W // 2, H // 2); typed("ZZ9"); shot("text-2"); tap("احفظ", exact=True, roll=False); time.sleep(1.5); check("saves what was typed", "ZZ9" in sh(f"cat '{SD}/Documents/ملاحظات الموقع.txt'"), sh(f"cat '{SD}/Documents/ملاحظات الموقع.txt'")); back(.5); back() if not find("الرئيسية", exact=True) else 0
@@ -198,7 +221,7 @@ def doors():
     into(); hold("مشروع العمارة"); more(); tap("اعمل ملف مضغوط"); time.sleep(.8); shot("pack"); tap("اضغط", exact=True); idle_work(); time.sleep(1); sh(f"cd /data/local/tmp && rm -rf z && mkdir z && cd z && unzip -q '{SD}/مشروع العمارة.zip'"); a = sums(f"{SD}/مشروع العمارة"); b = sums("/data/local/tmp/z/مشروع العمارة"); check("packs a folder whole", a == b and len(a) > 5, f"{len(a)} {len(b)} {ls(SD)}")
     # lent to a computer
     tap("الأدوات", exact=True); tap("افتح ملفاتك من الكمبيوتر"); tap("ابدأ", exact=True); time.sleep(1.5); l = dump(); w = words(l); port = re.search(r"ftp://[\d.]+:(\d+)", w); code = [n.text for n in l if re.fullmatch(r"\d{6}", n.text)]
-    if check("computer: address and password show", bool(port and code), w): r = sh(f"curl -s --max-time 20 'ftp://owl:{code[0]}@{re.search(r'ftp://([^\s|]+)', w)[1]}/Documents/' | head -5"); check("computer: lists the files", "txt" in r or "pdf" in r, r)
+    if check("computer: address and password show", bool(port and code), w): lent(re.search(r"ftp://([\d.]+):", w)[1], int(port[1]), code[0])
     tap("اقفل", exact=True); back()
     # from other apps
     i = sh("content query --uri content://media/external/images/media --projection _id --sort '_id LIMIT 1'"); m = re.search(r"_id=(\d+)", i) or re.search(r"_id=(\d+)", sh("content query --uri content://media/external/images/media --projection _id")); stop()

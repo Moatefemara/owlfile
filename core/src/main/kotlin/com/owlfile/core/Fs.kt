@@ -140,7 +140,7 @@ open class LocalFs(id: String = "file", private val roots: () -> List<String> = 
         else { Files.createFile(Paths.get(path)); FileOutputStream(path, true) }
         object : Out() {
             override fun write(b: ByteArray, off: Int, len: Int) = try { o.write(b, off, len) } catch (e: IOException) { throw explain(e, path) }
-            override fun sync() { try { o.flush(); o.fd.sync() } catch (e: IOException) { val x = explain(e, path); if (x.why != Why.IO && x.why != Why.BAD_NAME) throw x } }
+            override fun sync() { try { o.flush(); Disks.sync(o.fd) } catch (e: IOException) { throw explain(e, path) } }
             override fun close() = try { o.close() } catch (e: IOException) { throw explain(e, path) }
         }
     }
@@ -185,7 +185,11 @@ open class LocalFs(id: String = "file", private val roots: () -> List<String> = 
 inline fun <T> wrap(path: String, f: () -> T): T = try { f() } catch (e: IOException) { throw explain(e, path) } catch (e: InvalidPathException) { throw Fail(Why.BAD_NAME, path, e) } catch (e: SecurityException) { throw Fail(Why.DENIED, path, e) }
 
 /** Knows whether the card or drive under a path has been taken out. The phone's side fills it in. */
-object Disks { @Volatile var pulled: (String) -> Boolean = { false } }
+object Disks {
+    @Volatile var pulled: (String) -> Boolean = { false }
+    /** Waits until what was written is really on the disk. A full disk may only say so here, so a failure is never let pass. */
+    @Volatile var sync: (java.io.FileDescriptor) -> Unit = { it.sync() }
+}
 fun missing(path: String) = Fail(if (Disks.pulled(path)) Why.UNMOUNTED else Why.GONE, path)
 
 /** Turns what the system says into one of our reasons. */

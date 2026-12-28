@@ -276,7 +276,7 @@ class Transfer(
         val max = fs.largest(target.path); if (max in 0 until n.size) throw Fail(Why.TOO_BIG, n.path, null, "$max")
         val begun = bytesDone
         val part = if (fs.renames) dir.child(PART + sha(n.key + "|" + n.size + "|" + n.time + "|" + target.key).take(20) + ".part") else target
-        var have = 0L
+        var have = 0L; var unsure = false
         try {
             val old = if (fs.renames) fs.stat(part.path) else null
             if (old != null) { if ((saved != null || n.key in cut) && fs.appends && old.size in 1..n.size) have = old.size else fs.remove(part.path) }
@@ -287,7 +287,7 @@ class Transfer(
                 n.fs.read(n.path, have).use { i -> fs.write(part.path, have > 0, n.size).use { o ->
                     val b = ByteArray(BLOCK)
                     while (true) { check(); val r = i.read(b); if (r < 0) break; if (r == 0) continue; o.write(b, 0, r); crc.update(b, 0, r); moved(r.toLong()) }
-                    o.sync()
+                    try { o.sync() } catch (e: IOException) { unsure = true; throw e }
                 } }
             } catch (e: IOException) { aside?.back(); throw e }
             val now = n.fs.stat(n.path)
@@ -302,7 +302,9 @@ class Transfer(
             fs.time(part.path, n.time)
             if (fs.renames) { val o = if (replace) aside(target) else null; try { fs.rename(part.path, target.path) } catch (e: IOException) { o?.back(); throw e }; o?.gone() } else aside?.gone()
         } catch (e: IOException) {
-            bytesDone = begun; val x = explain(e, n.path).let { if (it.why != Why.UNMOUNTED && it.why != Why.CANCELLED && it.why != Why.FULL && (Disks.pulled(target.path) || Disks.pulled(n.path))) Fail(Why.UNMOUNTED, target.path, it) else it }
+            bytesDone = begun; val x = explain(e, n.path).let { if (it.why != Why.UNMOUNTED && it.why != Why.CANCELLED && it.why != Why.FULL && (Disks.pulled(target.path) || Disks.pulled(n.path))) Fail(Why.UNMOUNTED, target.path, it) else if (it.why == Why.IO && fs.local && fs.free(dir.path) in 0 until (1L shl 20)) Fail(Why.FULL, target.path, it) else it }
+            // After the disk itself refused, nothing says which part of the file got there, so it is written again from its start.
+            if (unsure && x.why != Why.UNMOUNTED && x.why != Why.OFFLINE) { try { fs.remove(part.path) } catch (y: IOException) { }; throw x }
             // What a lost connection or a pulled card leaves behind is kept to go on from. Anything else is cleared away.
             if (x.why != Why.OFFLINE && x.why != Why.UNMOUNTED && x.why != Why.IO || !fs.renames) try { fs.remove(part.path) } catch (y: IOException) { } else cut.add(n.key)
             throw x

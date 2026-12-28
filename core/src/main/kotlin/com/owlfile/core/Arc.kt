@@ -300,7 +300,7 @@ class Packing(private val from: List<Loc>, private val to: File, private val kin
                         for ((p, n) in all) { check(); name = n.name; val e = TarArchiveEntry(if (n.dir) "$p/" else p).apply { size = if (n.dir) 0 else n.size; setModTime(n.time) }; z.putArchiveEntry(e); if (!n.dir) data(n) { x, k -> z.write(x, 0, k) }; z.closeArchiveEntry() } }
                 }
             }
-            RandomAccessFile(part, "rw").use { it.fd.sync() }
+            RandomAccessFile(part, "rw").use { Disks.sync(it.fd) }
             enter(Phase.CHECKING); bytesDone = write; val seen = HashMap<String, Long>()
             Arc.open(part, password).use { a -> a.extract({ check(); !it.dir }) { e -> name = e.name; object : OutputStream() { var n = 0L; override fun write(b: Int) { n++ }; override fun write(b: ByteArray, o: Int, l: Int) { check(); n += l; moved(l.toLong()) }; override fun close() { seen[e.path] = n } } } }
             for ((p, n) in all) if (!n.dir && seen[Arc.clean(p)] != n.size) throw Fail(Why.VERIFY, p)

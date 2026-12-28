@@ -43,6 +43,8 @@ object Places {
 
     fun load() {
         refresh(); Disks.pulled = { p -> p.startsWith("/storage/") && !inside(p, main) && volumes().none { inside(p, it) } }
+        // Java's own way of asking hides the reason of a failure.
+        Disks.sync = { d -> try { android.system.Os.fsync(d) } catch (e: android.system.ErrnoException) { if (e.errno !in listOf(android.system.OsConstants.EINVAL, android.system.OsConstants.ENOTSUP, android.system.OsConstants.ENOSYS)) throw IOException(e.message, e) } }
         // A card going in or out is seen at once, on whatever page is open.
         val f = android.content.IntentFilter().apply { for (x in listOf(Intent.ACTION_MEDIA_MOUNTED, Intent.ACTION_MEDIA_UNMOUNTED, Intent.ACTION_MEDIA_EJECT, Intent.ACTION_MEDIA_REMOVED, Intent.ACTION_MEDIA_BAD_REMOVAL)) addAction(x); addDataScheme("file") }
         val b = object : android.content.BroadcastReceiver() { override fun onReceive(c: Context?, i: Intent?) { ui.removeCallbacks(look); ui.postDelayed(look, 400) } }
@@ -127,7 +129,7 @@ class SafFs(private val uuid: String, private val tree: Uri) : Fs("saf:$uuid") {
         val got = DocumentsContract.getDocumentId(u).substringAfterLast('/').substringAfterLast(':'); if (got != n) { val w = try { DocumentsContract.renameDocument(cr, u, n) } catch (e: Exception) { null }; if (w == null || stat(p) == null) { DocumentsContract.deleteDocument(cr, w ?: u); throw Fail(Why.BAD_NAME, p) } } }
     override fun write(path: String, append: Boolean, size: Long): Out = go(path) {
         if (!append) make(path, "application/octet-stream"); val d = fd(path, "rw"); val o = ParcelFileDescriptor.AutoCloseOutputStream(d); if (append) o.channel.position(o.channel.size())
-        object : Out() { override fun write(b: ByteArray, off: Int, len: Int) = go(path) { o.write(b, off, len) }; override fun sync() { try { d.fileDescriptor.sync() } catch (e: IOException) { val x = explain(e, path); if (x.why == Why.FULL || x.why == Why.UNMOUNTED) throw x } }; override fun close() = go(path) { o.close() } }
+        object : Out() { override fun write(b: ByteArray, off: Int, len: Int) = go(path) { o.write(b, off, len) }; override fun sync() = go(path) { Disks.sync(d.fileDescriptor) }; override fun close() = go(path) { o.close() } }
     }
     override fun mkdir(path: String) { go(path) { make(path, Document.MIME_TYPE_DIR) } }
     override fun rename(from: String, to: String) { go(to) { really(to, { shift(from, to) }) { from != to && stat(to) != null && stat(from) == null } } }

@@ -17,7 +17,11 @@ class Shaky(id: String, roots: () -> List<String>, val fuse: Fuse) : LocalFs(id,
     override fun read(path: String, from: Long): InputStream { fuse.step(); val i = super.read(path, from); return object : InputStream() { override fun read() = i.read(); override fun read(b: ByteArray, o: Int, n: Int): Int { fuse.step(); return i.read(b, o, minOf(n, 700)) }; override fun close() = i.close() } }
     override fun write(path: String, append: Boolean, size: Long): Out { fuse.step(); val o = super.write(path, append, size); return object : Out() {
         override fun write(b: ByteArray, off: Int, len: Int) { if (fuse.left == 1 && len > 1) o.write(b, off, len / 2); fuse.step(); o.write(b, off, len) }
-        override fun sync() { fuse.step(); o.sync() }; override fun close() { o.close(); if (fuse.dead) throw Killed() } } }
+        override fun sync() {
+            // What the disk could not take is lost, and only this call says so.
+            try { fuse.step() } catch (e: IOException) { java.io.RandomAccessFile(path, "rw").use { f -> val n = f.length(); if (n > 1) { f.seek(n / 2); f.write(ByteArray((n - n / 2).toInt())) } }; throw e }
+            o.sync()
+        }; override fun close() { o.close(); if (fuse.dead) throw Killed() } } }
     override fun mkdir(path: String) { fuse.step(); super.mkdir(path) }
     override fun rename(from: String, to: String) { fuse.step(); super.rename(from, to); if (fuse.dead) throw Killed() }
     override fun remove(path: String) { fuse.step(); super.remove(path) }
