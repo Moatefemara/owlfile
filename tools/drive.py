@@ -7,7 +7,7 @@ def sh(c, timeout=90): return adb("shell", c, timeout=timeout).stdout.decode("ut
 def shot(n):
     with open(f"{OUT}/{n}.png", "wb") as f: f.write(adb("exec-out", "screencap", "-p").stdout)
 def check(n, ok, why=""):
-    (good if ok else bad).append(n); print(("ok   " if ok else "FAIL ") + n + ("" if ok else "  " + str(why)[:420].replace("\n", " | ")), flush=True)
+    (good if ok else bad).append(n); print(("ok   " if ok else "FAIL ") + n + ("" if ok else "  " + str(why)[:900].replace("\n", " | ")), flush=True)
     global row
     row = 0 if ok else row + 1
     if not ok: shot("fail-%02d" % len(bad))
@@ -45,10 +45,11 @@ W, H = 1080, 2400
 def scroll(up=True): sh(f"input swipe {W//2} {int(H*(.68 if up else .4))} {W//2} {int(H*(.4 if up else .68))} 350"); time.sleep(.6)
 def tap(s, sec=10, exact=False, roll=True):
     n = wait(s, sec if not roll else min(sec, 6), exact)
-    for d in ([True] * 5 + [False] * 8) if roll and not n else []:
-        scroll(d); n = find(s, exact=exact)
+    way = []
+    for d in ([True] * 6 + [False] * 8) if roll and not n else []:
+        scroll(d); time.sleep(.3); l = dump(); n = find(s, l, exact=exact); way.append([x.text or x.desc for x in l if x.text or x.desc][-7:-3])
         if n: break
-    if not n: check(f"tap {s}", False, words()); return False
+    if not n: check(f"tap {s}", False, words() + "\n" + str(way[:6])); return False
     point(*n.mid()); return True
 def more():
     """More, on the bar of the selected files and not the one of the page."""
