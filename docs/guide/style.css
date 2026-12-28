@@ -1,0 +1,14 @@
+@font-face{font-family:P;src:url(../../app/src/main/res/font/plex_regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(../../app/src/main/res/font/plex_medium.ttf);font-weight:500}
+@font-face{font-family:P;src:url(../../app/src/main/res/font/plex_semibold.ttf);font-weight:600}
+@page{size:A4;margin:14mm 15mm 15mm;background:#fff;@bottom-center{content:"OWLFILE  ·  " counter(page);font:400 9pt P;color:#8a9098}}
+@page :first{margin:0;@bottom-center{content:none}}
+*{box-sizing:border-box}body{font:400 10.8pt/1.65 P;color:#24272b;direction:rtl;margin:0}
+.cover{height:297mm;background:#121315;color:#f6f7f8;text-align:center;padding-top:62mm;page-break-after:always}
+.cover img{width:62mm}.cover h1{font-size:40pt;font-weight:600;letter-spacing:.05em;margin:4mm 0 0;direction:ltr}.cover h1 span{color:#8e949b}
+.cover p{color:#9da3ab;font-size:15pt;margin:2mm 0}.cover .by img{width:52mm;margin-bottom:3mm}.cover .by{margin-top:46mm;font-size:11pt;direction:ltr}
+h2{font-size:17pt;font-weight:600;margin:6mm 0 1.5mm;border-bottom:.6pt solid #c9cdd2;padding-bottom:1.5mm;break-after:avoid}h2:first-child{margin-top:0}
+ol,ul{padding-right:7mm;margin:1mm 0 3mm}li{margin:.8mm 0}b{font-weight:600}
+table.shots{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:3mm 0;margin:4mm 0;break-inside:avoid}table.shots td{text-align:center;vertical-align:top;font-size:9.5pt;color:#555a62}table.shots img{width:40mm;display:block;margin:0 auto 1.5mm;border-radius:3mm;border:.6pt solid #c9cdd2}
+table.t{width:100%;border-collapse:collapse;font-size:9.6pt;margin:3mm 0}table.t th{background:#26292d;color:#fff;font-weight:600;padding:2mm;text-align:right}table.t td{border-bottom:.5pt solid #d5d8dc;padding:1.8mm 2mm;vertical-align:top}table.t tr{break-inside:avoid}
+.box{background:#eceef0;border-radius:3mm;padding:3.5mm 5mm;margin:4mm 0;break-inside:avoid}bdi{unicode-bidi:isolate}
