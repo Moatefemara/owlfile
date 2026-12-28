@@ -207,6 +207,10 @@ def card():
     if find("ما كملش"): back()
     # bin and rename on the card
     sh(f"echo hi > '{CARD}/ورقة.txt'"); tap("الرئيسية", exact=True); tap("كارت الذاكرة"); time.sleep(1); hold("ورقة.txt"); tap("للسلة", exact=True); time.sleep(2); check("bin on the card", "ورقة.txt" not in ls(CARD), ls(CARD)); tap("تراجع", roll=False); time.sleep(2); check("back on the card", "ورقة.txt" in ls(CARD), ls(CARD))
+    # many tiny jobs right on top of each other: each is over before Android has started the service for it
+    sh(f"mkdir -p '{SD}/هدف'; echo hi > '{SD}/هدف/ورقة.txt'"); into("هدف"); n = wait("ورقة.txt"); x, y = n.mid(); push = f"input swipe {W//5} {y} {W*4//5} {y} 200"; sh(push); u = wait("تراجع"); ux, uy = u.mid() if u else (0, 0); point(ux, uy, 1.5); pid = sh(f"pidof {PKG}")
+    for i in range(12): sh(f"{push}; sleep 0.{i % 6 + 2}; input tap {ux} {uy}; sleep 0.{(i * 3) % 7 + 2}")
+    time.sleep(12); check("quick jobs: the app is still up", sh(f"pidof {PKG}") == pid, words()); k = find("تراجع"); point(*k.mid(), 1.5) if k and "ورقة.txt" not in ls(f"{SD}/هدف") else 0; w = ls(f"{SD}/هدف"); b = sh(f"find {SD}/.OwlBin -name '*ورقة*' | head -3"); check("quick jobs: the file is somewhere to be found", "ورقة.txt" in w or b, f"{w} {b}")
 
 def lent(ip, port, code):
     """What a computer sees, through the emulator's own cable."""

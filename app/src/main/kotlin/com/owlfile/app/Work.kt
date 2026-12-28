@@ -108,10 +108,13 @@ class Worker : Service() {
     override fun onCreate() { super.onCreate(); me = this
         awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "owlfile:work").apply { setReferenceCounted(false); acquire(12 * 3600_000L) }
         @Suppress("DEPRECATION") runCatching { wifi = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager).createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "owlfile:net").apply { setReferenceCounted(false); acquire() } }
+        show()
     }
-    override fun onStartCommand(i: Intent?, f: Int, id: Int): Int { show(); if (!busy()) stop(); return START_NOT_STICKY }
+    override fun onStartCommand(i: Intent?, f: Int, id: Int): Int { last = id; show(); if (!busy()) stop(); return START_NOT_STICKY }
     private fun show() { val n = note(); try { if (Build.VERSION.SDK_INT >= 34) startForeground(WORK, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) else startForeground(WORK, n) } catch (e: Exception) { } }
-    private fun stop() { stopForeground(STOP_FOREGROUND_REMOVE); stopSelf() }
+    /** Stops only as far as the last start that arrived: Android closes the app when a service stops with a start still on its way. That start stops it itself. */
+    private var last = 0
+    private fun stop() { if (last == 0) return; stopForeground(STOP_FOREGROUND_REMOVE); stopSelf(last) }
     override fun onDestroy() { me = null; awake?.release(); wifi?.release(); super.onDestroy() }
 
     private fun note(): Notification {
