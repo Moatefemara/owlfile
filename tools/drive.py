@@ -1,0 +1,193 @@
+"""Uses the real app on an emulator the way a person would, and checks the files on the phone afterwards.
+drive.py <tour|safe|card|doors> <apk>"""
+import os, re, subprocess, sys, time, xml.etree.ElementTree as ET
+PLAN, APK = sys.argv[1], sys.argv[2]; OUT = "out"; os.makedirs(OUT, exist_ok=True); PKG = "com.owlfile.app"; bad, good = [], []; T0 = time.time()
+def adb(*a, timeout=90): return subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
+def sh(c, timeout=90): return adb("shell", c, timeout=timeout).stdout.decode("utf-8", "replace").strip()
+def shot(n):
+    with open(f"{OUT}/{n}.png", "wb") as f: f.write(adb("exec-out", "screencap", "-p").stdout)
+def check(n, ok, why=""):
+    (good if ok else bad).append(n); print(("ok   " if ok else "FAIL ") + n + ("" if ok else "  " + str(why)[:700].replace("\n", " | ")), flush=True)
+    if not ok: shot("fail-%02d" % len(bad))
+    return ok
+class Node:
+    def __init__(s, e): s.text = e.get("text") or ""; s.desc = e.get("content-desc") or ""; s.click = e.get("clickable") == "true"; s.checked = e.get("checked") == "true"; s.cls = e.get("class"); s.pkg = e.get("package"); s.box = list(map(int, re.findall(r"-?\d+", e.get("bounds"))))
+    def mid(s): return (s.box[0] + s.box[2]) // 2, (s.box[1] + s.box[3]) // 2
+def dump():
+    for _ in range(10):
+        sh("rm -f /data/local/tmp/w.xml; uiautomator dump /data/local/tmp/w.xml"); raw = adb("exec-out", "cat", "/data/local/tmp/w.xml").stdout.decode("utf-8", "replace")
+        try: l = [Node(e) for e in ET.fromstring(raw).iter("node")]
+        except ET.ParseError: time.sleep(.7); continue
+        w = [n for n in l if n.text in ("Wait", "انتظار")]
+        if w and not any("OWLFILE" in n.text for n in l): x, y = w[0].mid(); sh(f"input tap {x} {y}"); time.sleep(5); continue
+        return l
+    return []
+def words(l=None): return "\n".join(n.text or n.desc for n in (l or dump()) if n.text or n.desc)
+def find(s, l=None, exact=False):
+    l = l if l is not None else dump(); h = [n for n in l if s in (n.text, n.desc)] or ([] if exact else [n for n in l if s in n.text or s in n.desc]); return h[0] if h else None
+def wait(s, sec=15, exact=False):
+    end = time.time() + sec
+    while True:
+        n = find(s, exact=exact)
+        if n or time.time() > end: return n
+        time.sleep(.4)
+def gone(s, sec=20):
+    end = time.time() + sec
+    while time.time() < end:
+        if not find(s): return True
+        time.sleep(.5)
+    return False
+def point(x, y, t=.6): sh(f"input tap {x} {y}"); time.sleep(t)
+W, H = 1080, 2400
+def scroll(up=True): sh(f"input swipe {W//2} {int(H*(.68 if up else .4))} {W//2} {int(H*(.4 if up else .68))} 350"); time.sleep(.6)
+def tap(s, sec=10, exact=False, roll=True):
+    n = wait(s, sec if not roll else min(sec, 6), exact)
+    for d in ([True] * 5 + [False] * 8) if roll and not n else []:
+        scroll(d); n = find(s, exact=exact)
+        if n: break
+    if not n: check(f"tap {s}", False, words()); return False
+    point(*n.mid()); return True
+def hold(s, ms=900):
+    n = wait(s, 8, True) or wait(s, 3)
+    if not n: check(f"hold {s}", False, words()); return False
+    x, y = n.mid(); sh(f"input swipe {x} {y} {x} {y} {ms}"); time.sleep(.6); return True
+def saw(name, s, sec=15): n = wait(s, sec); check(name, n is not None, words()); return n
+def back(t=.7): sh("input keyevent 4"); time.sleep(t)
+def typed(s): sh("input text '" + s.replace(" ", "%s") + "'"); time.sleep(.5)
+API = int(sh("getprop ro.build.version.sdk")); SD = "/sdcard"
+def allow():
+    if API >= 30: sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+    else: sh(f"pm grant {PKG} android.permission.READ_EXTERNAL_STORAGE; pm grant {PKG} android.permission.WRITE_EXTERNAL_STORAGE")
+    if API >= 33: sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
+def start(wait_home=True):
+    sh(f"am start -W -n {PKG}/.MainActivity"); 
+    if wait_home: wait("الرئيسية", 25)
+def stop(): sh(f"am force-stop {PKG}"); time.sleep(.6)
+def kill(): sh(f"su 0 kill -9 $(pidof {PKG}) || kill -9 $(pidof {PKG})"); time.sleep(.6)
+def crash(name):
+    c = "\n".join(l for l in adb("logcat", "-d", "-b", "crash").stdout.decode("utf-8", "replace").split("\n")); mine = PKG in c; check(f"{name}: no crash", not mine, c[-1500:])
+    a = sh("logcat -d -s ActivityManager:E | grep -i 'ANR in com.owlfile' | head -3"); check(f"{name}: never stuck", not a, a)
+    if mine: open(f"{OUT}/crash.txt", "w").write(c)
+def sums(d): return dict(reversed(l.split("  ", 1)) for l in sh(f"cd '{d}' && find . -type f ! -name '.nomedia' ! -path '*/.OwlBin/*' -exec sha256sum {{}} + | sort -k2", 300).split("\n") if "  " in l)
+def ls(d): return sh(f"ls -A '{d}'").split("\n")
+
+def boot():
+    global W, H
+    adb("root"); time.sleep(2); adb("wait-for-device")
+    sh("setprop persist.sys.locale ar-EG; setprop persist.sys.timezone Africa/Cairo; stop; sleep 2; setprop sys.boot_completed 0; start"); time.sleep(6)
+    end = time.time() + 240
+    while time.time() < end and sh("getprop sys.boot_completed") != "1": time.sleep(2)
+    time.sleep(10); sh("input keyevent 82; wm dismiss-keyguard; settings put secure show_ime_with_hard_keyboard 0; settings put system screen_off_timeout 1800000; settings put global package_verifier_enable 0; settings put secure immersive_mode_confirmations confirmed; settings put global hidden_api_policy 1")
+    sh("settings put global sysui_demo_allowed 1"); [sh("am broadcast -a com.android.systemui.demo -e command " + c) for c in ("enter", "clock -e hhmm 1010", "battery -e level 100 -e plugged false", "network -e wifi show -e level 4 -e fully true", "network -e mobile hide", "notifications -e visible false")]
+    m = re.findall(r"(\d+)x(\d+)", sh("wm size")); W, H = map(int, m[-1]); r = adb("install", "-r", APK, timeout=180); check("installs", b"Success" in r.stdout, r.stdout + r.stderr); sh("logcat -c; logcat -b crash -c")
+def fill():
+    for d in os.listdir("samples"): adb("push", f"samples/{d}", f"{SD}/", timeout=180)
+    sh("content call --uri content://media --method scan_volume --arg external_primary" if API >= 29 else f"for f in $(find {SD}/DCIM {SD}/Pictures -type f | tr ' ' '?'); do am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d \"file://$f\" > /dev/null; done", 180); time.sleep(4)
+
+def tour():
+    fill(); start(False); time.sleep(.9); shot("00-splash"); saw("asks for the permission with a reason", "ادّي الإذن", 25); shot("01-welcome"); tap("ادّي الإذن", roll=False)
+    if API >= 30:
+        time.sleep(2); l = dump(); sw = [n for n in l if "Switch" in (n.cls or "") or n.cls == "android.widget.CheckBox"]; check("the phone's page opens", bool(sw), words(l))
+        if sw: point(*sw[0].mid(), 1.5)
+        back(1.5)
+    saw("home after the permission", "الرئيسية", 20); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS"); time.sleep(2.5); shot("02-home"); check("latest files are on the home page", find("آخر حاجة وصلت") is not None, words())
+    tap("ملفاتي", exact=True); saw("the phone's folders", "Pictures" if False else "الصور"); time.sleep(1); shot("03-files"); tap("مشروع العمارة"); saw("goes into a folder", "لوحات"); time.sleep(.8); shot("04-inside"); tap("لوحات", exact=True); saw("drawings", "لوحة 10.dwg"); time.sleep(1); shot("05-drawings")
+    tap("مسقط الدور الرابع.png"); time.sleep(2.5); shot("06-picture"); back(); tap("لوحات التنفيذ.pdf"); time.sleep(3); shot("07-pdf"); saw("pdf shows its page", "لوحات التنفيذ.pdf"); back(); back(); back()
+    tap("الرئيسية", exact=True); tap("الصور", exact=True); time.sleep(3); shot("08-pictures"); check("pictures listed", find("IMG_2026") is not None, words()); n = find("IMG_2026"); point(*n.mid(), 2) if n else 0; shot("09-photo"); back(); back()
+    tap("المستندات", exact=True); time.sleep(2); shot("10-documents"); back(); tap("ملفاتي", exact=True); hold("الكاميرا"); n = find("المستندات"); shot("11-selected"); tap("نسخ", exact=True); time.sleep(1); shot("12-shelf"); tap("فضّي الرف")
+    x = wait("الموسيقى"); 
+    if x: px, py = x.mid(); subprocess.Popen(["adb", "shell", f"input swipe {W*3//4} {py} {W//5} {py} 2600"]); time.sleep(1.9); shot("13-push"); time.sleep(1.6); tap("فضّي الرف")
+    tap("بحث", exact=True); time.sleep(1); adb("shell", "input text plan"); back(.5); time.sleep(1); shot("14-search"); back(); 
+    if not find("الرئيسية", exact=True): back()
+    tap("الأدوات", exact=True); time.sleep(1.2); shot("15-tools"); tap("المساحة راحت فين"); time.sleep(4); shot("16-space"); back(); tap("الملفات المتكررة"); saw("finds the repeated files", "نسخ، كل واحدة" if False else "حدّد النسخ الزيادة", 25); time.sleep(1); shot("17-twins"); back()
+    tap("السلة", exact=True); time.sleep(1); shot("18-bin"); back(); tap("أجهزة الشبكة"); time.sleep(1); shot("19-network"); tap("ضيف جهاز", exact=True); time.sleep(1); back(.5); shot("20-add"); back(); 
+    if find("ضيف جهاز", exact=True): back()
+    tap("افتح ملفاتك من الكمبيوتر"); tap("ابدأ", exact=True); time.sleep(1.5); shot("21-computer"); saw("shows the address", "ftp://"); tap("اقفل", exact=True); back(); tap("التطبيقات", exact=True); time.sleep(3); shot("22-apps"); back(); tap("الإعدادات", exact=True); time.sleep(1); shot("23-settings"); tap("فاتح", exact=True); time.sleep(2.5); saw("light theme", "الرئيسية"); shot("24-light-home"); tap("ملفاتي", exact=True); time.sleep(1); shot("25-light-files"); tap("الأدوات", exact=True); tap("الإعدادات", exact=True); tap("English", exact=True); time.sleep(2.5); saw("English", "Home"); shot("26-english"); tap("Tools", exact=True); tap("Settings", exact=True); tap("Dark", exact=True); time.sleep(2); tap("Tools", exact=True); tap("Settings", exact=True); tap("العربية", exact=True); time.sleep(2.5); saw("Arabic again", "الرئيسية")
+    tap("ملفاتي", exact=True); sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1"); time.sleep(3); shot("27-two-panes"); sh("settings put system user_rotation 0"); time.sleep(2); saw("upright again", "الرئيسية")
+    tap("الرئيسية", exact=True); tap("الفيديو", exact=True); time.sleep(2); n = find("جولة"); point(*n.mid(), 2.2) if n else 0; shot("28-video"); back(); back(); tap("الصوت", exact=True); time.sleep(1.5); n = find("تسجيل"); point(*n.mid(), 2.5) if n else 0; shot("29-audio"); back(); back()
+
+def pick_all(): tap("المزيد", exact=True); tap("حدّد الكل")
+def into(*p):
+    tap("ملفاتي", exact=True); n = find("ذاكرة الموبايل", exact=True)
+    l = [n for n in dump() if n.text == "ذاكرة الموبايل" or n.desc == "ذاكرة الموبايل"]; c = [n for n in l if n.box[1] > 200 * H // 2400 and n.box[3] < 420 * H // 2400] or l
+    if c: point(*c[-1].mid(), 1)
+    for x in p: tap(x, exact=True); time.sleep(.5)
+def idle_work(sec=240):
+    end = time.time() + sec; time.sleep(1)
+    while time.time() < end:
+        if not find("الشغل اللي ماشي"): return True
+        time.sleep(1)
+    return False
+def leftovers(d): return sh(f"find {SD}/{d} -name '.owl-*' | head").strip()
+
+def safe():
+    allow(); sh(f"mkdir -p '{SD}/كبير/جوه' '{SD}/هدف' '{SD}/تاني'; cd '{SD}/كبير'; for i in 1 2 3; do dd if=/dev/urandom of=big$i.bin bs=1048576 count=260 2>/dev/null; done; i=0; while [ $i -lt 250 ]; do dd if=/dev/urandom of=\"جوه/ملف $i.dat\" bs=9000 count=1 2>/dev/null; i=$((i+1)); done", 400)
+    orig = sums(f"{SD}/كبير"); check("made the test files", len(orig) == 253, len(orig)); start(); time.sleep(2)
+    for name, act, dest, killer in (("copy", "نسخ", "هدف", stop), ("move", "نقل", "تاني", kill)):
+        into(); hold("كبير"); shot(f"{name}-0"); tap(act, exact=True); tap(dest, exact=True); time.sleep(.6); n = wait("انسخ هنا" if name == "copy" else "انقل هنا"); 
+        if not check(f"{name}: can be put here", n is not None, words()): continue
+        x, y = n.mid(); sh(f"input tap {x} {y}; sleep 1.3"); shot(f"{name}-1"); killer(); part = sums(f"{SD}/{dest}"); src = sums(f"{SD}/كبير")
+        final = {k: v for k, v in part.items() if "/.owl-" not in k}; both = {**{k: v for k, v in src.items()}, **{k.replace("./كبير/", "./"): v for k, v in final.items()}}
+        print(f"     cut with {len(final)} of {len(orig)} arrived, {len(src)} still at the source", flush=True)
+        check(f"{name}: cut short before the end", len(final) < len(orig), len(final)); check(f"{name}: nothing lost when cut", both == orig, f"{len(both)} of {len(orig)}"); check(f"{name}: every finished file is whole", all(orig[k.replace('./كبير/', './')] == v for k, v in final.items()))
+        start(False); saw(f"{name}: offers to go on", "ما كملش", 25); shot(f"{name}-2"); tap("كمّل", exact=True); check(f"{name}: goes on to the end", idle_work(), words()); time.sleep(1); shot(f"{name}-3")
+        check(f"{name}: all arrived whole", sums(f"{SD}/{dest}/كبير") == orig, len(sums(f"{SD}/{dest}/كبير"))); check(f"{name}: no scraps left", not leftovers(dest), leftovers(dest)); check(f"{name}: source " + ("kept" if name == "copy" else "gone"), (sums(f"{SD}/كبير") == orig) if name == "copy" else not sh(f"ls -d '{SD}/كبير'").strip(), sh(f"ls -R '{SD}/كبير' | head"))
+    # the same names again
+    sh(f"mkdir -p '{SD}/قديم' '{SD}/جديد'; echo old > '{SD}/قديم/تقرير.txt'; echo new > '{SD}/جديد/تقرير.txt'"); into("جديد"); hold("تقرير.txt"); tap("نسخ", exact=True); into("قديم"); tap("انسخ هنا", exact=True); saw("clash: asks", "في ملف بنفس الاسم"); shot("clash"); tap("سيب الاتنين"); time.sleep(1.5); check("clash: keeps both", sh(f"cat '{SD}/قديم/تقرير.txt' '{SD}/قديم/تقرير (2).txt'").split() == ["old", "new"], ls(f"{SD}/قديم"))
+    into("جديد"); hold("تقرير.txt"); tap("نسخ", exact=True); into("قديم"); tap("انسخ هنا", exact=True); wait("في ملف بنفس الاسم"); tap("بدّل القديم"); time.sleep(1.5); check("clash: replaces", sh(f"cat '{SD}/قديم/تقرير.txt'") == "new"); tap("تراجع", roll=False); time.sleep(2); check("clash: undo brings the old one back", sh(f"cat '{SD}/قديم/تقرير.txt'") == "old", sh(f"cat '{SD}/قديم/'*"))
+    # bin
+    into("قديم"); n = wait("تقرير (2).txt"); x, y = n.mid(); sh(f"input swipe {W//5} {y} {W*4//5} {y} 260"); time.sleep(1.6); check("push to the bin", "تقرير (2).txt" not in ls(f"{SD}/قديم"), ls(f"{SD}/قديم")); shot("binned"); tap("الأدوات", exact=True); tap("السلة", exact=True); tap("تقرير (2).txt"); tap("رجّعه مكانه"); time.sleep(1.5); check("comes back from the bin", sh(f"cat '{SD}/قديم/تقرير (2).txt'") == "new", ls(f"{SD}/قديم")); back()
+    into(); hold("تاني"); tap("للسلة", exact=True); time.sleep(1.5); check("a big folder goes to the bin at once", "تاني" not in ls(SD)); tap("تراجع", roll=False); time.sleep(2); check("and undo brings all of it back", sums(f"{SD}/تاني/كبير") == orig)
+    # full storage, seen before starting and met in the middle
+    free = int(sh("df /data | tail -1").split()[3]) // 1024; sh(f"fallocate -l {free - 330}M /data/local/tmp/fill"); before = sums(f"{SD}/تاني"); into(); hold("تاني"); tap("نسخ", exact=True); into("جديد"); tap("انسخ هنا", exact=True); saw("full: says so before starting", "المساحة مش كفاية"); shot("full-1"); tap("وقّف"); time.sleep(1); check("full: nothing half made", "تاني" not in ls(f"{SD}/جديد") or not leftovers("جديد"), ls(f"{SD}/جديد")); back() if find("ما كملش") else 0; time.sleep(.5)
+    sh("rm /data/local/tmp/fill"); free = int(sh("df /data | tail -1").split()[3]) // 1024; into("جديد"); tap("انسخ هنا", exact=True) if find("انسخ هنا") else 0; sh(f"fallocate -l {max(1, free - 420)}M /data/local/tmp/fill"); n = wait("المساحة خلصت", 40); shot("full-2"); check("full: told in the middle", n is not None, words())
+    if n: sh("rm /data/local/tmp/fill"); tap("جرّب تاني"); check("full: goes on after room is made", idle_work(), words()); time.sleep(1); check("full: all whole in the end", sums(f"{SD}/جديد/تاني") == before, len(sums(f"{SD}/جديد/تاني")))
+    sh("rm -f /data/local/tmp/fill"); check("full: source untouched", sums(f"{SD}/تاني") == before)
+    # a folder with very many files
+    sh(f"mkdir -p '{SD}/كتير'; cd '{SD}/كتير'; i=0; while [ $i -lt 6000 ]; do echo $i > f$i.txt; i=$((i+1)); done", 400); into("كتير"); n = saw("6000 files open", "6000 ملف", 25); [scroll() for _ in range(3)]; shot("many"); sh(f"dumpsys gfxinfo {PKG} reset"); [sh(f"input swipe 540 1700 540 500 120") for _ in range(6)]; g = sh(f"dumpsys gfxinfo {PKG} | grep -E 'Janky|percentile' | head -6"); print("     " + g.replace("\n", " | "), flush=True)
+    into(); hold("كتير"); tap("نقل", exact=True); into("هدف"); tap("انقل هنا", exact=True); idle_work(); check("6000 files moved", sh(f"ls '{SD}/هدف/كتير' | wc -l") == "6000")
+
+def card():
+    allow(); fill(); sh("sm set-virtual-disk true"); time.sleep(4); d = sh("sm list-disks").split("\n")[0].strip(); print("     disk", d, flush=True); sh(f"sm partition {d} public"); time.sleep(6); v = sh("sm list-volumes public"); print("     " + v, flush=True); check("the card is in", "mounted" in v, v); uuid = v.split()[-1] if v else ""; CARD = f"/storage/{uuid}"; pub = v.split()[0] if v else ""
+    start(); time.sleep(2); shot("card-home"); saw("home shows the card", "كارت الذاكرة"); sh(f"dd if=/dev/urandom of='{SD}/فيلم.bin' bs=1048576 count=300 2>/dev/null", 120); one = sh(f"sha256sum '{SD}/فيلم.bin'").split()[0]; into(); hold("فيلم.bin"); tap("نسخ", exact=True); tap("الرئيسية", exact=True); tap("كارت الذاكرة"); time.sleep(1); tap("انسخ هنا", exact=True); time.sleep(1)
+    if API < 30:
+        saw("asks for the card's permission", "ادّي الإذن"); shot("card-door-0"); tap("ادّي الإذن"); tap("افتح الصفحة"); time.sleep(3); shot("card-door"); print("     " + words().replace("\n", " | ")[:400], flush=True)
+        if not find("SELECT") and not find("اختيار") and not find("تحديد"):
+            m = find("Show roots") or find("إظهار الجذور") or find("عرض الجذور"); point(*m.mid(), 1.5) if m else 0; n = [x for x in dump() if "SDCARD" in x.text.upper() or "SD" in x.text or "بطاقة" in x.text]; point(*n[0].mid(), 2) if n else 0
+        shot("card-door-2"); n = find("SELECT") or find("تحديد") or find("اختيار"); point(*n.mid(), 1.5) if n else print("     " + words(), flush=True); n = find("ALLOW") or find("سماح"); point(*n.mid(), 2) if n else 0; shot("card-door-3")
+    subprocess.Popen(["adb", "shell", "true"]); time.sleep(.2); t0 = time.time()
+    check("copied to the card", idle_work(180), words()); time.sleep(1); check("whole on the card", sh(f"sha256sum '{CARD}/فيلم.bin'").startswith(one), ls(CARD)); shot("card-1")
+    # pulled out in the middle
+    sh(f"rm -f '{CARD}/فيلم.bin'"); time.sleep(1); into(); hold("فيلم.bin"); tap("نقل", exact=True); tap("الرئيسية", exact=True); tap("كارت الذاكرة"); time.sleep(1); n = wait("انقل هنا")
+    if n: x, y = n.mid(); sh(f"input tap {x} {y}; sleep 0.6; sm unmount {pub}"); time.sleep(4); shot("card-pulled"); w = words(); check("pulled: the source is still whole", sh(f"sha256sum '{SD}/فيلم.bin'").startswith(one), w); sh(f"sm mount {pub}"); time.sleep(5); shot("card-back"); print("     after: " + words().replace("\n", " | ")[:500], flush=True)
+    n = find("جرّب تاني"); 
+    if n: point(*n.mid(), 1); idle_work(120); print("     again: " + words().replace("\n", " | ")[:300], flush=True)
+    a = sh(f"sha256sum '{SD}/فيلم.bin'").startswith(one); b = sh(f"sha256sum '{CARD}/فيلم.bin'").startswith(one); check("in the end the file is whole in one place at least", a or b, f"{a} {b} {ls(CARD)}"); 
+    if find("ما كملش"): back()
+    # bin and rename on the card
+    sh(f"echo hi > '{CARD}/ورقة.txt'"); tap("الرئيسية", exact=True); tap("كارت الذاكرة"); time.sleep(1); hold("ورقة.txt"); tap("للسلة", exact=True); time.sleep(2); check("bin on the card", "ورقة.txt" not in ls(CARD), ls(CARD)); tap("تراجع", roll=False); time.sleep(2); check("back on the card", "ورقة.txt" in ls(CARD), ls(CARD))
+
+def doors():
+    allow(); fill(); start(); time.sleep(2); into("التنزيلات"); tap("صور الموقع.zip"); saw("opens inside an archive", "صور الموقع"); shot("zip-inside"); tap("ملاحظات الموقع.txt"); saw("reads a file in the archive", "ملاحظات الموقع"); time.sleep(1); shot("zip-text"); back(); hold("صور الموقع"); tap("فك لـ", exact=True); time.sleep(1); shot("zip-to"); tap("فك هنا", exact=True); idle_work(); time.sleep(1); check("unpacked", len(ls(f"{SD}/Download/صور الموقع")) == 4, ls(f"{SD}/Download")); back(); 
+    into("المستندات"); tap("ملاحظات الموقع.txt"); time.sleep(1.5); shot("text"); point(W // 2, H // 2); typed("ZZ9"); shot("text-2"); tap("احفظ", exact=True, roll=False); time.sleep(1.5); check("saves what was typed", "ZZ9" in sh(f"cat '{SD}/Documents/ملاحظات الموقع.txt'"), sh(f"cat '{SD}/Documents/ملاحظات الموقع.txt'")); back(.5); back() if not find("الرئيسية", exact=True) else 0
+    hold("قديم.txt"); tap("المزيد", exact=True); time.sleep(.6); shot("more"); tap("غيّر الاسم"); time.sleep(.8); sh("input keyevent 29"); time.sleep(.3); tap("احفظ", exact=True, roll=False); time.sleep(1.5); print("     " + str(ls(f"{SD}/Documents")), flush=True); check("renames, and keeps the ending", "a.txt" in ls(f"{SD}/Documents"), ls(f"{SD}/Documents"))
+    # vault
+    pw = "abc12345"; one = sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").split()[0]; hold("عقد التوريد.pdf"); tap("المزيد", exact=True); tap("انقل للخزنة"); saw("vault: asks to be made", "اعمل خزنة"); e = [n for n in dump() if n.cls == "android.widget.EditText"]; point(*e[0].mid(), .5); typed(pw); point(*e[1].mid(), .5); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed(pw); back(.6); shot("vault-make"); n = [x for x in dump() if x.desc == "اعمل الخزنة" or x.text == "اعمل الخزنة"]; point(*n[-1].mid(), 3) if n else 0; idle_work(); time.sleep(1); check("vault: the file left the folder", "عقد التوريد.pdf" not in ls(f"{SD}/Documents")); r = sh(f"grep -rl PDF {SD}/.OwlVault | head"); check("vault: nothing readable inside", not r, r)
+    stop(); start(); tap("الأدوات", exact=True); tap("الخزنة", exact=True); time.sleep(1); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed("wrongpw"); sh("input keyevent 66"); saw("vault: a wrong password is refused", "كلمة السر غلط"); [sh("input keyevent 67") for _ in range(9)]; typed(pw); sh("input keyevent 66"); time.sleep(2); saw("vault: opens", "عقد التوريد.pdf"); hold("عقد التوريد.pdf"); tap("المزيد", exact=True); tap("طلّع من الخزنة"); time.sleep(1); tap("المستندات"); time.sleep(.6); tap("طلّعه هنا", exact=True); idle_work(); time.sleep(1); check("vault: gives the file back whole", sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").startswith(one), ls(f"{SD}/Documents"))
+    # pack
+    into(); hold("مشروع العمارة"); tap("المزيد", exact=True); tap("اعمل ملف مضغوط"); time.sleep(.8); shot("pack"); tap("اضغط", exact=True); idle_work(); time.sleep(1); sh(f"cd /data/local/tmp && rm -rf z && mkdir z && cd z && unzip -q '{SD}/مشروع العمارة.zip'"); a = sums(f"{SD}/مشروع العمارة"); b = sums("/data/local/tmp/z/مشروع العمارة"); check("packs a folder whole", a == b and len(a) > 5, f"{len(a)} {len(b)} {ls(SD)}")
+    # lent to a computer
+    tap("الأدوات", exact=True); tap("افتح ملفاتك من الكمبيوتر"); tap("ابدأ", exact=True); time.sleep(1.5); l = dump(); w = words(l); port = re.search(r"ftp://[\d.]+:(\d+)", w); code = [n.text for n in l if re.fullmatch(r"\d{6}", n.text)]
+    if check("computer: address and password show", bool(port and code), w): r = sh(f"curl -s --max-time 20 'ftp://owl:{code[0]}@{re.search(r'ftp://([^\s|]+)', w)[1]}/Documents/' | head -5"); check("computer: lists the files", "txt" in r or "pdf" in r, r)
+    tap("اقفل", exact=True); back()
+    # from other apps
+    i = sh("content query --uri content://media/external/images/media --projection _id --sort '_id LIMIT 1'"); m = re.search(r"_id=(\d+)", i) or re.search(r"_id=(\d+)", sh("content query --uri content://media/external/images/media --projection _id")); stop()
+    if m: u = f"content://media/external/images/media/{m[1]}"; sh(f"am start -W -a android.intent.action.VIEW -d {u} -t image/jpeg --grant-read-uri-permission -n {PKG}/.OpenActivity"); time.sleep(3); shot("open-picture"); saw("opens a picture for another app", ".jpg"); back(1.5); sh(f"am start -W -a android.intent.action.SEND -t image/jpeg --eu android.intent.extra.STREAM {u} --grant-read-uri-permission -n {PKG}/.SaveActivity"); saw("takes a shared file", "احفظ هنا"); time.sleep(1); shot("save-here"); k = len(ls(f"{SD}/Download")); tap("احفظ هنا", exact=True); time.sleep(3); check("puts it in the folder", len(ls(f"{SD}/Download")) == k + 1, ls(f"{SD}/Download"))
+    sh(f"am start -W -a android.intent.action.GET_CONTENT -c android.intent.category.OPENABLE -t 'image/*' -n {PKG}/.PickActivity"); saw("offers files to other apps", "اختار ملف"); shot("pick"); n = find(".jpg"); point(*n.mid(), 1.5) if n else 0; check("the choice closes the page", not find("اختار ملف"), words())
+    start(); tap("ملفاتي", exact=True); into(); tap("Android"); time.sleep(1); 
+    if API >= 30 and tap("data", exact=True): saw("closed folders are explained", "أندرويد قافل"); shot("closed"); back()
+
+boot()
+try: globals()[PLAN]()
+except Exception as e: check("the plan ran to its end", False, repr(e) + " " + words()[:300]); import traceback; traceback.print_exc()
+crash(PLAN); open(f"{OUT}/log.txt", "w").write(sh(f"logcat -d | grep -iE 'owlfile|AndroidRuntime' | tail -400")); print(f"{len(good)} ok, {len(bad)} failed, {int(time.time() - T0)} s, Android API {API}"); sys.exit(1 if bad else 0)

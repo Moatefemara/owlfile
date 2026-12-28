@@ -1,0 +1,7 @@
+<resources>
+    <string name="save_here">احفظ في OWLFILE</string>
+    <string name="sc_search">بحث</string>
+    <string name="sc_downloads">التنزيلات</string>
+    <string name="sc_storage">إيه اللي واكل المساحة</string>
+    <string name="sc_bin">السلة</string>
+</resources>

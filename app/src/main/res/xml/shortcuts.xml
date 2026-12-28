@@ -1,0 +1,14 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="search" android:enabled="true" android:icon="@drawable/sc_search" android:shortcutShortLabel="@string/sc_search">
+        <intent android:action="com.owlfile.app.GO" android:targetPackage="com.owlfile.app" android:targetClass="com.owlfile.app.MainActivity"><extra android:name="go" android:value="search"/></intent>
+    </shortcut>
+    <shortcut android:shortcutId="downloads" android:enabled="true" android:icon="@drawable/sc_downloads" android:shortcutShortLabel="@string/sc_downloads">
+        <intent android:action="com.owlfile.app.GO" android:targetPackage="com.owlfile.app" android:targetClass="com.owlfile.app.MainActivity"><extra android:name="go" android:value="downloads"/></intent>
+    </shortcut>
+    <shortcut android:shortcutId="storage" android:enabled="true" android:icon="@drawable/sc_storage" android:shortcutShortLabel="@string/sc_storage">
+        <intent android:action="com.owlfile.app.GO" android:targetPackage="com.owlfile.app" android:targetClass="com.owlfile.app.MainActivity"><extra android:name="go" android:value="storage"/></intent>
+    </shortcut>
+    <shortcut android:shortcutId="bin" android:enabled="true" android:icon="@drawable/sc_bin" android:shortcutShortLabel="@string/sc_bin">
+        <intent android:action="com.owlfile.app.GO" android:targetPackage="com.owlfile.app" android:targetClass="com.owlfile.app.MainActivity"><extra android:name="go" android:value="bin"/></intent>
+    </shortcut>
+</shortcuts>

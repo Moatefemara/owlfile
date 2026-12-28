@@ -127,6 +127,8 @@ class Journal(private val dir: File) {
             Saved(id, (0 until a.length()).map { a.getString(it) }, j.getString("to"), j.getBoolean("move"), j.getLong("at"), done, names, parts.toList())
         } catch (e: Exception) { null }
     }.sortedBy { it.at }
+    /** Gives up on a saved transfer: what is whole stays, the half-written pieces go. */
+    fun drop(s: Saved, fs: Fs?) { if (fs != null) for (p in s.parts) try { if (p.substringAfterLast('/').startsWith(Transfer.PART) && fs.stat(p) != null) fs.remove(p) } catch (e: IOException) { }; end(s.id) }
     class Log(f: File) {
         private val w = FileOutputStream(f, true).bufferedWriter()
         fun file(p: String) = put("F" + esc(p)); fun part(p: String) = put("P" + esc(p)); fun name(p: String, n: String) = put("N" + esc(p) + "\t" + esc(n))
@@ -269,6 +271,7 @@ class Transfer(
 
     private val parts = LinkedHashSet<String>()
     private val placed = HashMap<String, Loc>()
+    private val cut = HashSet<String>()
     private fun copy(n: Node, dir: Loc, target: Loc, replace: Boolean) {
         val max = fs.largest(target.path); if (max in 0 until n.size) throw Fail(Why.TOO_BIG, n.path, null, "$max")
         val begun = bytesDone
@@ -276,7 +279,7 @@ class Transfer(
         var have = 0L
         try {
             val old = if (fs.renames) fs.stat(part.path) else null
-            if (old != null) { if (saved != null && fs.appends && old.size in 1..n.size) have = old.size else fs.remove(part.path) }
+            if (old != null) { if ((saved != null || n.key in cut) && fs.appends && old.size in 1..n.size) have = old.size else fs.remove(part.path) }
             if (fs.renames) { log?.part(part.path); parts.add(part.path) }
             val aside = if (!fs.renames && replace) aside(target) else null
             val crc = CRC32(); moved(have)
@@ -301,7 +304,7 @@ class Transfer(
         } catch (e: IOException) {
             bytesDone = begun; val x = explain(e, n.path)
             // What a lost connection or a pulled card leaves behind is kept to go on from. Anything else is cleared away.
-            if (x.why != Why.OFFLINE && x.why != Why.UNMOUNTED && x.why != Why.IO || !fs.renames) try { fs.remove(part.path) } catch (y: IOException) { }
+            if (x.why != Why.OFFLINE && x.why != Why.UNMOUNTED && x.why != Why.IO || !fs.renames) try { fs.remove(part.path) } catch (y: IOException) { } else cut.add(n.key)
             throw x
         }
         mark(n.key); filesDone++; touched.add(target)
@@ -429,4 +432,13 @@ class Bin(val fs: Fs, val root: String) {
     fun purge(b: Binned, tick: (Node) -> Unit = {}) { b.inside.stat()?.let { deleteTree(it, tick) }; clear(b) }
     private fun clear(b: Binned) { val h = join(dir, b.id); for (x in listOf("x", "from.json")) try { fs.remove(join(h, x)) } catch (e: IOException) { }; try { fs.remove(h) } catch (e: IOException) { } }
     companion object { const val NAME = ".OwlBin" }
+}
+
+/** New contents for a file that exists. The old ones go only once the new are whole and in place. */
+fun rewrite(l: Loc, b: ByteArray) {
+    val fs = l.fs; val part = l.up.child(Transfer.PART + Job.newId() + ".part"); val old = l.up.child(Transfer.PART + "old-" + Job.newId())
+    try { fs.write(part.path, false, b.size.toLong()).use { it.write(b); it.sync() }; if (fs.stat(part.path)?.size != b.size.toLong()) throw Fail(Why.VERIFY, l.path) } catch (e: IOException) { try { fs.remove(part.path) } catch (x: IOException) { }; throw explain(e, l.path) }
+    val there = fs.stat(l.path) != null; if (there) fs.rename(l.path, old.path)
+    try { fs.rename(part.path, l.path) } catch (e: IOException) { if (there) fs.rename(old.path, l.path); try { fs.remove(part.path) } catch (x: IOException) { }; throw explain(e, l.path) }
+    if (there) try { fs.remove(old.path) } catch (e: IOException) { }
 }

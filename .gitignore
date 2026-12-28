@@ -6,3 +6,4 @@ build/
 local.properties
 .kotlin/
 out/
+__pycache__/

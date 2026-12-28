@@ -1,0 +1,49 @@
+name: android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["tools/drive.py", ".github/workflows/drive.yml", "design/**", "docs/**", "**.md", "robo/**"]
+concurrency: { group: android, cancel-in-progress: true }
+# Write is only for the results branches.
+permissions: { contents: write }
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: chmod +x gradlew && ./gradlew --no-daemon :core:test --tests '*Chaos'
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: chmod +x gradlew && ./gradlew --no-daemon -PandroidApp :app:lintRelease
+      - if: failure()
+        run: bash tools/keep.sh results-lint app/build/reports/lint-results-release.txt || true
+        env: { GH_TOKEN: "${{ github.token }}" }
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: chmod +x gradlew && ./gradlew --no-daemon -PandroidApp :app:assembleRelease
+      # A throwaway key, only so the emulator accepts the file. The real key never comes here.
+      - run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          keytool -genkeypair -keystore t.p12 -storetype PKCS12 -storepass android -alias t -keyalg RSA -validity 30 -dname CN=test
+          cp app/build/outputs/apk/release/app-release-unsigned.apk unsigned.apk
+          $BT/zipalign -f 4 unsigned.apk a.apk && $BT/apksigner sign --ks t.p12 --ks-pass pass:android --out test.apk a.apk
+          ls -l *.apk
+      - run: bash tools/keep.sh results-apk unsigned.apk test.apk app/build/outputs/mapping/release/mapping.txt
+        env: { GH_TOKEN: "${{ github.token }}" }
+  drive:
+    needs: build
+    uses: ./.github/workflows/drive.yml
