@@ -43,6 +43,7 @@ class Art(private val c: Context) {
         if (res != 0) glyph(cv, res, w * .5f, (h * .66f) + drop * .55f, s * .36f * (1 - open * .3f), 0xFF1B1D20.toInt(), a)
         cv.restore()
     }
+    private val stamps = LruCache<String, Bitmap>(64); private val q = Paint(Paint.FILTER_BITMAP_FLAG)
     fun badge(n: Node): Int = if (n.fs !== Places.phone) 0 else when (n.name.lowercase()) { "download", "downloads", "التنزيلات" -> R.drawable.ic_download; "dcim", "camera", "pictures", "screenshots", "الصور" -> R.drawable.ic_image; "movies", "videos", "video", "الفيديوهات" -> R.drawable.ic_video; "music", "audio", "ringtones", "notifications", "alarms", "podcasts", "recordings", "الصوتيات" -> R.drawable.ic_audio; "documents", "المستندات" -> R.drawable.ic_doc; "android" -> R.drawable.ic_gear; "drawings", "cad", "autocad", "الرسومات" -> R.drawable.ic_drawing; else -> 0 }
     fun sign(t: Type): Int = when (t) { Type.IMAGE -> R.drawable.ic_image; Type.VIDEO -> R.drawable.ic_video; Type.AUDIO -> R.drawable.ic_audio; Type.ARCHIVE -> R.drawable.ic_archive; Type.APK -> R.drawable.ic_apk; Type.DRAWING -> R.drawable.ic_drawing; Type.BOOK -> R.drawable.ic_book; Type.FONT -> R.drawable.ic_text; Type.CODE -> R.drawable.ic_hex; else -> 0 }
 
@@ -66,8 +67,14 @@ class Art(private val c: Context) {
         if (video) { val q = minOf(w, h) * .19f; p.color = 0xAA0E0F11.toInt(); p.alpha = a * 7 / 10; cv.drawCircle(x + w / 2, y + h / 2, q, p); glyph(cv, R.drawable.ic_playfull, x + w / 2, y + h / 2, q * 1.15f, Color.WHITE, a) }
     }
     /** Whatever suits this file: its own picture when there is one. */
-    fun node(cv: Canvas, n: Node, x: Float, y: Float, s: Float, open: Float = 0f, a: Int = 255, thumb: Bitmap? = null, lx: Float = 0f, ly: Float = 0f) {
+    fun node(cv: Canvas, n: Node, x: Float, y: Float, s: Float, open: Float = 0f, a: Int = 255, thumb: Bitmap? = null, lx: Float = 0f, ly: Float = 0f, still: Boolean = false) {
         val t = Type.of(n)
+        // At rest the same few drawings fill the whole list, so each is drawn once and then only stamped.
+        if (still && thumb == null && open == 0f && s >= 1f) {
+            val b = if (n.dir) badge(n) else 0; val k = (if (n.dir) "d$b" else "f$t.${n.ext.take(5)}") + "|" + s + K.dark
+            val z = stamps[k] ?: Bitmap.createBitmap(s.toInt() + 3, s.toInt() + 3, Bitmap.Config.ARGB_8888).also { m -> val o = Canvas(m); if (n.dir) folder(o, 1f, 1f, s, 0f, b) else sheet(o, 1f, 1f, s, t, n.ext); stamps.put(k, m) }
+            q.alpha = a; cv.drawBitmap(z, Math.round(x) - 1f, Math.round(y) - 1f, q); return
+        }
         if (n.dir) folder(cv, x, y, s, open, badge(n), a, lx, ly) else if (thumb != null) { if (t == Type.APK) photo(cv, thumb, x + s * .04f, y + s * .04f, s * .92f, s * .92f, s * .2f, a) else photo(cv, thumb, x, y, s, s, s * .14f, a, t == Type.VIDEO) } else sheet(cv, x, y, s, t, n.ext, a)
     }
 }
