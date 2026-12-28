@@ -1,14 +1,17 @@
 """Uses the real app on an emulator the way a person would, and checks the files on the phone afterwards.
 drive.py <tour|safe|card|doors> <apk>"""
 import os, re, subprocess, sys, time, xml.etree.ElementTree as ET
-PLAN, APK = sys.argv[1], sys.argv[2]; OUT = "out"; os.makedirs(OUT, exist_ok=True); PKG = "com.owlfile.app"; bad, good = [], []; T0 = time.time()
+PLAN, APK = sys.argv[1], sys.argv[2]; OUT = "out"; os.makedirs(OUT, exist_ok=True); PKG = "com.owlfile.app"; bad, good = [], []; row = 0; T0 = time.time()
 def adb(*a, timeout=90): return subprocess.run(["adb", *a], capture_output=True, timeout=timeout)
 def sh(c, timeout=90): return adb("shell", c, timeout=timeout).stdout.decode("utf-8", "replace").strip()
 def shot(n):
     with open(f"{OUT}/{n}.png", "wb") as f: f.write(adb("exec-out", "screencap", "-p").stdout)
 def check(n, ok, why=""):
-    (good if ok else bad).append(n); print(("ok   " if ok else "FAIL ") + n + ("" if ok else "  " + str(why)[:700].replace("\n", " | ")), flush=True)
+    (good if ok else bad).append(n); print(("ok   " if ok else "FAIL ") + n + ("" if ok else "  " + str(why)[:420].replace("\n", " | ")), flush=True)
+    global row
+    row = 0 if ok else row + 1
     if not ok: shot("fail-%02d" % len(bad))
+    if row >= 6: row = 0; raise RuntimeError("lost: six in a row failed")
     return ok
 class Node:
     def __init__(s, e): s.text = e.get("text") or ""; s.desc = e.get("content-desc") or ""; s.click = e.get("clickable") == "true"; s.checked = e.get("checked") == "true"; s.cls = e.get("class"); s.pkg = e.get("package"); s.box = list(map(int, re.findall(r"-?\d+", e.get("bounds"))))
@@ -22,7 +25,7 @@ def dump():
         if w and not any("OWLFILE" in n.text for n in l): x, y = w[0].mid(); sh(f"input tap {x} {y}"); time.sleep(5); continue
         return l
     return []
-def words(l=None): return "\n".join(n.text or n.desc for n in (l or dump()) if n.text or n.desc)
+def words(l=None): return "\n".join(dict.fromkeys(n.text or n.desc for n in (l or dump()) if n.text or n.desc))
 def find(s, l=None, exact=False):
     l = l if l is not None else dump(); h = [n for n in l if s in (n.text, n.desc)] or ([] if exact else [n for n in l if s in n.text or s in n.desc]); return h[0] if h else None
 def wait(s, sec=15, exact=False):
