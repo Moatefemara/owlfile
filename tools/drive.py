@@ -91,7 +91,7 @@ def tour():
         if sw: point(*sw[0].mid(), 1.5)
         back(1.5)
     saw("home after the permission", "الرئيسية", 20); sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS"); time.sleep(2.5); shot("02-home"); check("latest files are on the home page", find("آخر حاجة وصلت") is not None, words())
-    tap("ملفاتي", exact=True); saw("the phone's folders", "Pictures" if False else "الصور"); time.sleep(1); shot("03-files"); tap("مشروع العمارة"); saw("goes into a folder", "لوحات"); time.sleep(.8); shot("04-inside"); tap("لوحات", exact=True); saw("drawings", "لوحة 10.dwg"); time.sleep(1); shot("05-drawings")
+    tap("ملفاتي", exact=True); saw("the phone's folders", "Pictures" if False else "الصور"); time.sleep(.5); shot("03-lean"); time.sleep(3.5); shot("03-files"); tap("مشروع العمارة"); saw("goes into a folder", "لوحات"); time.sleep(.8); shot("04-inside"); tap("لوحات", exact=True); saw("drawings", "لوحة 10.dwg"); time.sleep(1); shot("05-drawings")
     tap("مسقط الدور الرابع.png"); time.sleep(2.5); shot("06-picture"); back(); tap("لوحات التنفيذ.pdf"); time.sleep(3); shot("07-pdf"); saw("pdf shows its page", "لوحات التنفيذ.pdf"); back(); back(); back()
     tap("الرئيسية", exact=True); tap("الصور", exact=True); time.sleep(3); shot("08-pictures"); check("pictures listed", find("IMG_2026") is not None, words()); n = find("IMG_2026"); point(*n.mid(), 2) if n else 0; shot("09-photo"); back(); back()
     tap("المستندات", exact=True); time.sleep(2); shot("10-documents"); back(); tap("ملفاتي", exact=True); hold("الكاميرا"); n = find("المستندات"); shot("11-selected"); tap("نسخ", exact=True); time.sleep(1); shot("12-shelf"); tap("فضّي الرف")

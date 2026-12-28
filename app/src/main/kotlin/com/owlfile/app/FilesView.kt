@@ -139,7 +139,7 @@ class FilesView(ctx: Context) : View(ctx) {
         if (e.actionMasked == MotionEvent.ACTION_DOWN) speed = VelocityTracker.obtain(); speed?.addMovement(e)
         val x = e.x; val y = e.y
         when (e.actionMasked) {
-            MotionEvent.ACTION_DOWN -> {
+            MotionEvent.ACTION_DOWN -> { if (leaning) { leaning = false; dropPush() };
                 x0 = x; y0 = y; lx = x; ly = y; val moving = !fling.isFinished; fling.abortAnimation(); at = if (moving) -1 else hit(x, y); doing = Doing.WAIT
                 val edge = if (rtl) x < 26 * d else x > width - 26 * d
                 if (edge && barOn && bar > 0) { doing = Doing.BAR; barHeld = true; slide(y); parent?.requestDisallowInterceptTouchEvent(true); return true }
@@ -180,6 +180,12 @@ class FilesView(ctx: Context) : View(ctx) {
         return true
     }
     private fun slide(y: Float) { val h = height - above - below - 60 * d; scroll = (((y - above - 30 * d) / h).coerceIn(0f, 1f) * most()).toInt(); invalidate() }
+    /** Leans the first row each way once, so the push is there to be found. */
+    private var leaning = false
+    fun lean() {
+        val n = items.firstOrNull { it is Node } as? Node ?: return; if (grid || choosing || !swipes || !Opt.swipe || Ease.still || doing != Doing.NOTHING) return; val far = width * .3f; swiped = n.key; armed = false; leaning = true
+        Ease.run(2600, end = { if (leaning) { leaning = false; dropPush() } }) { if (leaning) { push = far * kotlin.math.sin(it * Math.PI * 2).toFloat() * (if (rtl) -1 else 1); invalidate() } }
+    }
     fun dropPush() { swiped = null; push = 0f; invalidate() }
 
     // Drawing
