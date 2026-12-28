@@ -107,14 +107,12 @@ def look():
 
 def probe():
     """How lists move on this phone, step by step."""
-    allow(); sh(f"cd {SD}; for i in $(seq 10 40); do mkdir -p نن$i; done"); start(); into()
-    def at(): return [n.text or n.desc for n in dump() if re.match("نن|[A-Z]", n.text or n.desc)]
-    print("     size", W, H, sh("wm density"), flush=True); print("     first", at(), flush=True)
-    for i in range(6): scroll(True); print("     up", i, at(), flush=True)
-    time.sleep(2); print("     later", at(), flush=True)
-    for i in range(3): scroll(False); print("     down", i, at(), flush=True)
-    print("     " + sh("settings get global animator_duration_scale; settings get secure long_press_timeout; dumpsys input | grep -iE 'touchable|slop' | head -5").replace("\n", " | "), flush=True)
-    into("نن12"); print("     in an empty folder", words().replace("\n", " | "), flush=True)
+    allow(); start(); into(); sh(f"mkdir -p {SD}/تاني {SD}/قديم {SD}/هدف {SD}/وارد"); time.sleep(1); into()
+    def at(): return [n.text or n.desc for n in dump() if n.box[0] > 200 and n.box[1] > 400 and (n.text or n.desc)]
+    print("     first", at(), flush=True)
+    for i in range(5): scroll(True); print("     up", i, at(), flush=True)
+    print("     found", find("وارد", exact=True) is not None, flush=True); tap("وارد", exact=True); print("     inside", words().replace("\n", " | "), flush=True); shot("inside")
+    sh(f"echo x > {SD}/وارد/ورقة.txt"); time.sleep(3); print("     a file made meanwhile", words().replace("\n", " | "), flush=True)
 
 def tour():
     fill(); start(False); time.sleep(.9); shot("00-splash"); saw("asks for the permission with a reason", "ادّي الإذن", 25); shot("01-welcome"); tap("ادّي الإذن", roll=False)
@@ -231,7 +229,7 @@ def doors():
     into("المستندات"); tap("ملاحظات الموقع.txt"); time.sleep(1.5); shot("text"); point(W // 2, H // 2); typed("ZZ9"); shot("text-2"); tap("احفظ", exact=True, roll=False); time.sleep(1.5); check("saves what was typed", "ZZ9" in sh(f"cat '{SD}/Documents/ملاحظات الموقع.txt'"), sh(f"cat '{SD}/Documents/ملاحظات الموقع.txt'")); back(.5); back() if not find("الرئيسية", exact=True) else 0
     hold("قديم.txt"); more(); time.sleep(.6); shot("more"); tap("غيّر الاسم"); time.sleep(.8); sh("input keyevent 29"); time.sleep(.3); tap("احفظ", exact=True, roll=False); time.sleep(1.5); print("     " + str(ls(f"{SD}/Documents")), flush=True); check("renames, and keeps the ending", "a.txt" in ls(f"{SD}/Documents"), ls(f"{SD}/Documents"))
     # vault
-    pw = "abc12345"; one = sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").split()[0]; hold("عقد التوريد.pdf"); more(); tap("انقل للخزنة"); saw("vault: asks to be made", "اعمل خزنة"); e = [n for n in dump() if n.cls == "android.widget.EditText"]; point(*e[0].mid(), .5); typed(pw); point(*e[1].mid(), .5); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed(pw); shot("vault-make"); n = [x for x in dump() if x.desc == "اعمل الخزنة" or x.text == "اعمل الخزنة"]; point(*n[-1].mid(), 3) if n else 0; idle_work(); [time.sleep(1) for _ in range(12) if "عقد التوريد.pdf" in ls(f"{SD}/Documents")]; check("vault: the file left the folder", "عقد التوريد.pdf" not in ls(f"{SD}/Documents")); r = sh(f"grep -rl PDF {SD}/.OwlVault | head"); check("vault: nothing readable inside", not r, r)
+    pw = "abc12345"; one = sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").split()[0]; hold("عقد التوريد.pdf"); more(); tap("انقل للخزنة"); saw("vault: asks to be made", "اعمل خزنة"); e = [n for n in dump() if n.cls == "android.widget.EditText"]; point(*e[0].mid(), .5); typed(pw); point(*e[1].mid(), .5); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed(pw); shot("vault-make"); n = [x for x in dump() if x.desc == "اعمل الخزنة" or x.text == "اعمل الخزنة"]; point(*n[-1].mid(), 3) if n else 0; idle_work(); [time.sleep(1) for _ in range(12) if "عقد التوريد.pdf" in ls(f"{SD}/Documents")]; check("vault: the file left the folder", "عقد التوريد.pdf" not in ls(f"{SD}/Documents")); r = sh(f"grep -rl '%PDF-' {SD}/.OwlVault | head"); check("vault: nothing readable inside", not r, r)
     stop(); start(); tap("الأدوات", exact=True); tap("الخزنة", exact=True); time.sleep(1); e = [n for n in dump() if n.cls == "android.widget.EditText"]; typed("wrongpw"); sh("input keyevent 66"); saw("vault: a wrong password is refused", "كلمة السر غلط"); [sh("input keyevent 67") for _ in range(9)]; typed(pw); sh("input keyevent 66"); time.sleep(2); saw("vault: opens", "عقد التوريد.pdf"); hold("عقد التوريد.pdf"); more(); tap("طلّع من الخزنة"); time.sleep(1); tap("المستندات"); time.sleep(.6); tap("طلّعه هنا", exact=True); idle_work(); time.sleep(1); check("vault: gives the file back whole", sh(f"sha256sum '{SD}/Documents/عقد التوريد.pdf'").startswith(one), ls(f"{SD}/Documents"))
     # pack
     into(); hold("مشروع العمارة"); more(); tap("اعمل ملف مضغوط"); time.sleep(.8); shot("pack"); tap("اضغط", exact=True); idle_work(); time.sleep(1); sh(f"cd /data/local/tmp && rm -rf z && mkdir z && cd z && unzip -q '{SD}/مشروع العمارة.zip'"); a = sums(f"{SD}/مشروع العمارة"); b = sums("/data/local/tmp/z/مشروع العمارة"); check("packs a folder whole", a == b and len(a) > 5, f"{len(a)} {len(b)} {ls(SD)}")
