@@ -24,7 +24,8 @@ object Safebox {
     fun enter(a: Host, then: (VaultFs) -> Unit) { Places.vault?.let { return then(it) }; later({ VaultFs.exists(Places.phone, dir) }, { a.snack(Words.fail(it)) }) { if (it) unlock(a, then) else create(a, then) } }
     private fun opened(a: Host, v: VaultFs, then: (VaultFs) -> Unit) { Places.vault = v; secure(a); if (v.unreadable > 0) a.snack(t("${files(v.unreadable.toLong())} في الخزنة مش مقروءين. سبتهم مكانهم ما لمستهمش.", "${files(v.unreadable.toLong())} in the vault can't be read. They were left alone.")); then(v) }
     /** Nothing of an open vault shows in screenshots or in the list of open apps. */
-    fun secure(a: Host) { if (Places.vault != null) a.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else a.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
+    /** Nothing of the vault goes into a screenshot or the list of recent apps. Every other page can be pictured as usual. */
+    fun secure(a: Host) { if (Places.vault != null && a.stack.any { it.secret }) a.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else a.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
     fun lock(a: MainActivity?) { val v = Places.vault ?: return; if (Jobs.active.isNotEmpty()) return; Places.vault = null; Shelf.items.values.filter { it.fs === v }.forEach { Shelf.drop(it.key) }; a?.back(v); v.close(); Near.forget(); a?.let { secure(it) } }
 
     private fun create(a: Host, then: (VaultFs) -> Unit) {

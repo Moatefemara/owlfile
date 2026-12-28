@@ -32,6 +32,7 @@ abstract class Full(a: Host) : Screen(a) {
 }
 
 class PicPage(a: Host, private val given: List<Node>, private var i: Int) : Full(a) {
+    override val secret get() = given.any { it.fs.id == "vault" }
     private var l = given.toMutableList(); private val pics = Pics2(); private val n get() = l[i]
     override fun body(): View = pics
     override fun make(): View { val v = super.make(); low.addView(LinearLayout(a).apply { addView(button(R.drawable.ic_share, t("ابعت", "Send")) { Acts(a).share(listOf(n)) }); addView(button(R.drawable.ic_rotate, t("لفّها", "Turn")) { pics.turn() }); addView(button(R.drawable.ic_info, t("التفاصيل", "Details")) { Acts(a).about(listOf(n)) }); if (n.fs.writable) addView(button(R.drawable.ic_bin, if (Places.bin(n.loc) != null) t("للسلة", "Bin") else t("امسح", "Delete")) { Acts(a).bin(listOf(n)) }); addView(button(R.drawable.ic_more, t("المزيد", "More")) { Acts(a).menu(listOf(n), null) }) }); told(); return v }
@@ -69,6 +70,7 @@ class PicPage(a: Host, private val given: List<Node>, private var i: Int) : Full
 
 /** Films and sound. */
 class PlayPage(a: Host, private val l: List<Node>, first: Node) : Full(a), TextureView.SurfaceTextureListener {
+    override val secret get() = l.any { it.fs.id == "vault" }
     private var i = max(0, l.indexOf(first)); private var mp: MediaPlayer? = null; private val tex = TextureView(a); private val eye = Eye(a); private val cover = ImageView(a); private var ok = false; private val bar = SeekBar(a); private val now = a.text("0:00", 12.5, 0xFFD9DCE0.toInt()).ltr(); private val end = a.text("0:00", 12.5, 0xFFD9DCE0.toInt()).ltr(); private lateinit var play: ImageView; private var speed = 1f; private var surf: Surface? = null; private var held = false; private val hint = a.text("", 20, -1, 600).mid(); private var was = 0; private lateinit var speedChip: TextView
     private val video get() = Type.of(l[i]) == Type.VIDEO; private val am = a.getSystemService(AudioManager::class.java)
     @Suppress("DEPRECATION") private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()).setOnAudioFocusChangeListener({ if (it < 0) pause() }, ui).build()
@@ -105,6 +107,7 @@ class PlayPage(a: Host, private val l: List<Node>, first: Node) : Full(a), Textu
 }
 
 class PdfPage(a: Host, private val n: Node) : Full(a) {
+    override val secret get() = n.fs.id == "vault"
     private val pages = Pages(); private var file: File? = null; private var task: Task? = null
     override fun body(): View = pages
     override fun make(): View { val v = super.make(); name.text = n.name; top.addView(ib(R.drawable.ic_print, t("اطبع", "Print")) { print() }); top.addView(ib(R.drawable.ic_share, t("ابعت", "Send")) { Acts(a).share(listOf(n)) }); top.addView(ib(R.drawable.ic_more, t("المزيد", "More")) { Acts(a).menu(listOf(n), null) }); open(null); return v }
@@ -134,6 +137,7 @@ class PdfPage(a: Host, private val n: Node) : Full(a) {
 
 /** Reads and writes text in whatever alphabet it came in. */
 class TextPage(a: Host, private val n: Node, private val edit: Boolean = false) : Screen(a) {
+    override val secret get() = n.fs.id == "vault"
     private val box = EditText(a); private var read: Texts.Read? = null; private var dirty = false; private var cut = false; private lateinit var save: View; private lateinit var undo: View; private lateinit var redo: View; private lateinit var sub: TextView; private val find = Field(a, "", hint = t("دوّر في النص", "Find in the text")); private lateinit var findBar: LinearLayout; private val scroll = ScrollView(a); private var task: Task? = null
     override fun make(): View { save = a.iconButton(R.drawable.ic_save, t("احفظ", "Save")) { save() }; undo = a.iconButton(R.drawable.ic_undo, t("تراجع", "Undo")) { box.onTextContextMenuItem(android.R.id.undo) }.mirrored(); redo = a.iconButton(R.drawable.ic_redo, t("إعادة", "Redo")) { box.onTextContextMenuItem(android.R.id.redo) }.mirrored(); for (v in listOf(save, undo, redo)) v.enabledLook(false); val h = head(n.name, " ", undo, redo, save, a.iconButton(R.drawable.ic_more, t("المزيد", "More")) { more() }); ((h.getChildAt(1) as LinearLayout).getChildAt(0) as TextView).apply { free(); textSize = 16f }; sub = (h.getChildAt(1) as LinearLayout).getChildAt(1) as TextView
         box.apply { background = null; setTextColor(K.TEXT); textSize = App.prefs.getFloat("textSize", 15f); gravity = Gravity.TOP or Gravity.START; typeface = if (Type.of(n) == Type.CODE) Typeface.MONOSPACE else a.face(400); textDirection = if (Type.of(n) == Type.CODE) View.TEXT_DIRECTION_LTR else View.TEXT_DIRECTION_FIRST_STRONG; setPadding(a.dp(18), a.dp(8), a.dp(18), a.dp(80)); inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS; setHorizontallyScrolling(false); isEnabled = false; imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_EXTRACT_UI or android.view.inputmethod.EditorInfo.IME_FLAG_NO_FULLSCREEN; if (Type.of(n) == Type.CODE) typeface = Typeface.MONOSPACE }
@@ -152,6 +156,7 @@ class TextPage(a: Host, private val n: Node, private val edit: Boolean = false) 
 
 /** Any file as its bare bytes. */
 class HexPage(a: Host, private val n: Node) : Screen(a) {
+    override val secret get() = n.fs.id == "vault"
     override fun make(): View { val per = if (a.resources.configuration.screenWidthDp > 560) 16 else 8; val mem = android.util.LruCache<Long, ByteArray>(64); val busy = HashSet<Long>(); val h = head(n.name, size(n.size)); val list = ListView(a).apply { divider = null; isVerticalScrollBarEnabled = true; isFastScrollEnabled = true; layoutDirection = View.LAYOUT_DIRECTION_LTR; setPadding(a.dp(12), 0, a.dp(12), a.dp(20)); clipToPadding = false }
         list.adapter = object : BaseAdapter() { val self = this; override fun getCount() = min(Int.MAX_VALUE.toLong(), (n.size + per - 1) / per).toInt(); override fun getItem(i: Int) = i; override fun getItemId(i: Int) = i.toLong(); override fun isEnabled(i: Int) = false
             override fun getView(i: Int, v: View?, g: ViewGroup): View { val x = v as? TextView ?: a.text("", 12, K.TEXT).ltr().apply { typeface = Typeface.MONOSPACE; textAlignment = View.TEXT_ALIGNMENT_TEXT_START; maxLines = 1; pad(0, 2) }; val at = i.toLong() * per; val pg = at / 4096; val b = mem[pg]; if (b == null) { x.text = "%08X".format(at); if (busy.add(pg)) later({ n.fs.read(n.path, pg * 4096).use { s -> val q = ByteArray(4096); var k = 0; while (k < 4096) { val r = s.read(q, k, 4096 - k); if (r < 0) break; k += r }; q.copyOf(k) } }) { mem.put(pg, it); busy.remove(pg); self.notifyDataSetChanged() } } else { val o = (at % 4096).toInt(); val s = StringBuilder("%08X  ".format(at)); for (k in 0 until per) s.append(if (o + k < b.size) "%02X ".format(b[o + k]) else "   "); s.append(' '); for (k in 0 until per) if (o + k < b.size) { val c = b[o + k].toInt() and 255; s.append(if (c in 32..126) c.toChar() else '·') }; x.text = s }; return x } }

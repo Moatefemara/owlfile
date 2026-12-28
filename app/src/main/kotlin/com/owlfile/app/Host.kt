@@ -21,6 +21,8 @@ abstract class Screen(val a: Host) : Jobs.Watcher {
     /** Covers everything, the system's bars too. */
     open val full get() = false
     open val root get() = false
+    /** Shows something out of the vault now. */
+    open val secret get() = false
     open fun pads(r: Rect) {}
     open fun resized() {}
     open fun result(code: Int, ok: Boolean, i: Intent?) {}
@@ -85,7 +87,7 @@ abstract class Host : Activity(), Jobs.Watcher {
     /** Buttons for what is selected, or null for the usual bar. */
     fun bars(l: List<Choice>?) { acts = l; drawBar() }
     private var drawn: Any? = null
-    open fun drawBar() {
+    open fun drawBar() { Safebox.secure(this);
         if (stack.isEmpty()) return; val l = acts; val key: Any = l?.joinToString { it.title } ?: if (now.root && !typing) "nav" else ""; if (key == drawn) return; val first = drawn == null; drawn = key
         val v = if (l != null) row(*l.map { c -> act(c) }.toTypedArray()).apply { background = round(K.RAISED, dp(24).toFloat()); pad(4, 4) } else if (key == "nav") nav() else null
         bar.removeAllViews(); if (v == null) { bar.visibility = View.GONE; return }; bar.visibility = View.VISIBLE; bar.addView(v, FrameLayout.LayoutParams(-1, -2).apply { if (l != null) setMargins(dp(10), dp(4), dp(10), dp(8)) }); if (!first) { v.translationY = dp(26).toFloat(); v.alpha = 0f; Ease.run(230) { v.alpha = it; v.translationY = dp(26) * (1 - it) } }

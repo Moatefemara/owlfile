@@ -13,7 +13,7 @@ class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a)
     val list = FilesView(a); private val way = LinearLayout(a).apply { gravity = Gravity.CENTER_VERTICAL }; private val wayBox = HorizontalScrollView(a).apply { isHorizontalScrollBarEnabled = false; addView(way) }
     private val info = a.text("", 12.5, K.SOFT, 400, 1); private val sort = a.chip("", res = R.drawable.ic_sort) { sortSheet() }; private val look = a.iconButton(R.drawable.ic_grid, t("شكل القايمة", "Layout"), K.SOFT, 40) { lookSheet() }
     private val none = FrameLayout(a); private val wait = ProgressBar(a).apply { indeterminateTintList = android.content.res.ColorStateList.valueOf(K.SOFT); visibility = View.GONE }
-    private val past = ArrayList<Pair<Loc, Int>>(); private var task: Task? = null; private var watch: FileObserver? = null; private var all: List<Node> = emptyList(); private var onScreen = false
+    private val past = ArrayList<Pair<Loc, Int>>(); private var task: Task? = null; private var watch: FileObserver? = null; private var all: List<Node> = emptyList(); var onScreen = false; private set
     var onMove: () -> Unit = {}; var onPick: () -> Unit = {}; var onFile: ((Node) -> Unit)? = null; var suits: (Node) -> Boolean = { true }; var flash: String? = null
     init {
         val sub = a.row(sort, info.grow(), look, gap = 9).apply { setPaddingRelative(a.dp(14), 0, a.dp(8), a.dp(4)) }; (info.layoutParams as LinearLayout.LayoutParams).marginStart = a.dp(10)
@@ -25,7 +25,7 @@ class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a)
 
     fun go(to: Loc, from: RectF? = null, back: Boolean = false, at: Int = 0) {
         if (to == loc) { list.top(); return }; if (!back) { past.add(loc to list.scroll); if (past.size > 60) past.removeAt(0) }
-        val old = loc; loc = to; list.clear(); if (kind == Kind.FULL) Places.went(to); load(true, at, from, back); if (old.fs is ArcFs && old.fs !== to.fs && past.none { it.first.fs === old.fs }) (old.fs as ArcFs).close()
+        val old = loc; loc = to; Safebox.secure(a); list.clear(); if (kind == Kind.FULL) Places.went(to); load(true, at, from, back); if (old.fs is ArcFs && old.fs !== to.fs && past.none { it.first.fs === old.fs }) (old.fs as ArcFs).close()
     }
     /** One step back, or up when there is nowhere to go back to. */
     fun back(): Boolean {
@@ -47,7 +47,7 @@ class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a)
     private fun enter(from: RectF?, back: Boolean) { if (Ease.still) return; list.pivotX = from?.centerX() ?: (list.width / 2f); list.pivotY = from?.centerY() ?: (list.height * .3f); val s = if (back) 1.1f else if (from != null) .72f else .94f; Ease.run(300, end = { list.scaleX = 1f; list.scaleY = 1f; list.alpha = 1f }) { list.scaleX = lerp(s, 1f, it); list.scaleY = list.scaleX; list.alpha = minOf(1f, it * 1.6f) } }
     private fun watch() { watch?.stopWatching(); watch = null; if (loc.fs !== Places.phone || !onScreen) return; val m = FileObserver.CREATE or FileObserver.DELETE or FileObserver.MOVED_FROM or FileObserver.MOVED_TO or FileObserver.CLOSE_WRITE or FileObserver.DELETE_SELF; @Suppress("DEPRECATION") watch = object : FileObserver(loc.path, m) { override fun onEvent(e: Int, p: String?) { if (p != null && p.startsWith(Transfer.PART)) return; ui.removeCallbacks(again); ui.postDelayed(again, 450) } }.also { it.startWatching() } }
     private val again = Runnable { if (onScreen) load(false) }
-    fun on(v: Boolean) { if (v == onScreen) return; onScreen = v; if (v) { a.spots.add(0, this); if (all.isNotEmpty() || none.childCount > 0) load(false); watch() } else { a.spots.remove(this); watch?.stopWatching(); watch = null } }
+    fun on(v: Boolean) { if (v == onScreen) return; onScreen = v; Safebox.secure(a); if (v) { a.spots.add(0, this); if (all.isNotEmpty() || none.childCount > 0) load(false); watch() } else { a.spots.remove(this); watch?.stopWatching(); watch = null } }
     fun changed(l: kotlin.collections.Set<Loc>) { if (l.isEmpty() || l.any { it.fs.id == loc.fs.id && (it.path == loc.path || up(it.path) == loc.path) }) { ui.removeCallbacks(again); load(false) } else list.invalidate() }
 
     // Above the files
@@ -102,6 +102,7 @@ class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a)
 /** The files, in as many tabs as the owner likes, and two of them side by side when there is room. */
 class FilesPage(a: Host) : Screen(a) {
     override val root get() = true
+    override val secret get() = tabs.any { it.onScreen && it.loc.fs.id == "vault" }
     val tabs = ArrayList<Pane>(); var at = 0; private set; private var side = false; private var right = 1
     private lateinit var strip: LinearLayout; private lateinit var box: LinearLayout; private lateinit var stripBox: HorizontalScrollView; private lateinit var add: View; private var on = false
     val pane get() = tabs[if (side) right.coerceIn(0, tabs.size - 1) else at]; private var focus = 0
