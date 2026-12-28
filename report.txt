@@ -1,0 +1,5 @@
+FAIL installs  b"Performing Streamed Install\nadb: failed to install built/test.apk: \nException occurred while executing 'install':\njava.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.pm.PackageManagerInternal.freeStorage(java.lang.String, long, int)' on a null object reference\n\tat com.android.server.StorageManagerService.allocateBytes(StorageManagerService.java:4299)\n\tat android.os.storage.
+FAIL home shows  
+ok   look: no crash
+ok   look: never stuck
+2 ok, 2 failed, 89 s, Android API 37
