@@ -81,7 +81,7 @@ class FilesView(ctx: Context) : View(ctx) {
     private inline fun each(f: (Int, Node) -> Unit) { var i = first(scroll.toFloat()); while (i < items.size && top[i] < scroll + height) { (items[i] as? Node)?.let { f(i, it) }; i++ } }
     private fun play(ms: Long) { going?.cancel(); if (Ease.still || !isShown) { go = 1f; old.clear(); invalidate(); return }; go = 0f; going = Ease.run(ms, end = { old.clear(); going = null }) { go = it; invalidate() } }
     /** New contents. [fresh] is another folder, otherwise the same one after a change. */
-    fun show(l: List<Any>, fresh: Boolean, at: Int = 0) {
+    fun show(l: List<Any>, fresh: Boolean, at: Int = 0) { post { if (isAttachedToWindow) parent?.notifySubtreeAccessibilityStateChanged(this, this, android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE) };
         if (!fresh) remember() else { old.clear(); fling.abortAnimation(); scroll = 0 }
         if (!fresh && old.isNotEmpty()) { val k = HashSet<String>(l.size * 2); for (x in l) if (x is Node) k.add(x.key); ghosts = old.filterKeys { it !in k }.values.toList() } else ghosts = emptyList()
         said.clear(); items = l; place(); if (fresh) { scroll = at.coerceIn(0, most()); picked.clear(); swiped = null } else { scroll = scroll.coerceIn(0, most()); if (picked.isNotEmpty()) { val m = HashMap<String, Node>(); for (x in l) if (x is Node) m[x.key] = x; val was = picked.size; val keep = picked.keys.filter { it in m }; val now = keep.map { it to m[it]!! }; picked.clear(); picked.putAll(now); if (picked.size != was) owner?.picked() } }
