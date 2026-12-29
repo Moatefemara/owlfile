@@ -73,7 +73,7 @@ Works of others used here are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 <div align="center">
 
-<img src="app/src/main/res/drawable-nodpi/by_brand.png" width="130" alt="by OWLEMAR">
+<img src="docs/by.png" width="170" alt="by OWLEMAR">
 
 © 2026 OWLEMAR · Mohamed Atef Emara
 
