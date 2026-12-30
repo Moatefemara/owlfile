@@ -145,8 +145,8 @@ def pace():
     def took(a, *names, sec=60):
         end = time.time() + sec; m = []
         while time.time() < end:
-            m = marks(); i = next((k for k in range(len(m) - 1, -1, -1) if m[k][1].startswith(a)), None)
-            if i is not None and all(any(x[1].startswith(n) for x in m[i:]) for n in names): return [next(x[0] for x in m[i:] if x[1].startswith(n)) - m[i][0] for n in names]
+            m = marks(); i = next((k for k in range(len(m) - 1, -1, -1) if m[k][1] == a or a == "go" and m[k][1].startswith("go ")), None)
+            if i is not None and all(any(x[1].startswith(n) for x in m[i + 1:]) for n in names): return [next(x[0] for x in m[i + 1:] if x[1].startswith(n)) - m[i][0] for n in names]
             time.sleep(.5)
         return [None] * len(names)
     def note(k, v): res.setdefault(k, []).append(v); print(f"     {k}: {v}", flush=True)
@@ -156,9 +156,9 @@ def pace():
         if r == 0: continue
         for name, p in [("5000 files", "many"), ("400 photos", "photos"), ("40 videos", "videos")]:
             if r == 1: sh(f"su 0 rm -rf /data/data/{PKG}/cache/thumbs"); stop(); sh(f"am start -n {PKG}/.MainActivity"); time.sleep(5)
-            cold(); clear(); go(f"{D}/{p}"); a = took("go", "drawn", "filled"); note(f"{name}, {'first time' if r == 1 else 'later'}: names, pictures", a); shot(f"pace-{p}-{r}"); time.sleep(1)
+            go(f"{D}/tree"); time.sleep(1.5); stop(); cold(); sh(f"am start -n {PKG}/.MainActivity"); time.sleep(4); clear(); go(f"{D}/{p}"); a = took("go", "drawn", "filled"); note(f"{name}, {'first time' if r == 1 else 'later'}: names, pictures", a); shot(f"pace-{p}-{r}"); time.sleep(1)
             if p != "photos": continue
-            clear(); sh(f"dumpsys gfxinfo {PKG} reset"); [sh(f"input swipe 540 1700 540 500 100") for _ in range(8)]; g = sh(f"dumpsys gfxinfo {PKG} | grep -E 'Janky frames:|50th|90th|99th'"); note("fling over photos", g.replace("\n", " | "))
+            clear(); sh(f"dumpsys gfxinfo {PKG} reset"); [sh(f"input swipe 540 1700 540 500 100") for _ in range(8)]; o = sh(f"dumpsys gfxinfo {PKG} framestats"); hd = re.search(r"Flags,.*", o); hd = hd[0].strip().strip(",").split(",") if hd else []; fr = [dict(zip(hd, map(int, l.strip().strip(",").split(",")))) for l in o.split("\n") if re.match(r"\d+,\d+,", l)]; ms = sorted((f["SyncQueued"] - f["HandleInputStart"]) / 1e6 for f in fr if f.get("SyncQueued")); note("fling over photos, the app's part of a frame: half, nine in ten, worst", [round(ms[len(ms) // 2], 2), round(ms[len(ms) * 9 // 10], 2), round(ms[-1], 2)] if ms else None)
         clear(); go(f"{D}/tree"); took("go", "drawn"); clear(); go(f"{D}/many"); note("5000 files, again at once", took("go", "drawn", "filled"))
         clear(); go(f"{D}/photos/IMG_10003.jpg"); note("open a photo", took("pic", "pic seen")); back(1); clear(); go(f"{D}/long.pdf"); note("open a 400 page PDF", took("pdf", "pdf seen")); back(1)
         stop(); cold(); sh(f"am start -n {PKG}/.MainActivity"); time.sleep(5); clear(); tap("الصور", exact=True); note("all pictures", took("cat", "drawn", "filled")); back(1)
