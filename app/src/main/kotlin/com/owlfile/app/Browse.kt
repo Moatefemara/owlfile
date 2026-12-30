@@ -191,7 +191,7 @@ class FilesPage(a: Host) : Screen(a) {
     }
     private fun restore() { val l = App.prefs.getString("tabs", "")!!.split('\n').filter { it.startsWith("file|") }.mapNotNull { Places.loc(it) }.filter { java.io.File(it.path).isDirectory }; for (x in l.take(8)) tabs.add(pane(x)); if (tabs.isEmpty()) tabs.add(pane(Places.volumes[0].top)); at = App.prefs.getInt("tab", 0).coerceIn(0, tabs.size - 1) }
     private fun keep() { App.prefs.edit().putString("tabs", tabs.joinToString("\n") { it.loc.key }).putInt("tab", at).apply() }
-    private fun pane(l: Loc) = Pane(a, l).also { p -> p.onMove = { if (this::strip.isInitialized) { draw(); keep(); a.trayAgain() } }; p.onPick = { add.visibility = if (p.list.choosing) View.GONE else View.VISIBLE }; var was = 0; p.onRoll = { y -> if (this::add.isInitialized && p === now()) { if (y > was + a.dp(6)) tuck(true) else if (y < was - a.dp(6) || y == 0) tuck(false) }; if (abs(y - was) > a.dp(6) || y == 0) was = y } }
+    private fun pane(l: Loc) = Pane(a, l).also { p -> p.onMove = { if (this::strip.isInitialized) { tuck(false); draw(); keep(); a.trayAgain() } }; p.onPick = { add.visibility = if (p.list.choosing) View.GONE else View.VISIBLE }; var was = 0; p.onRoll = { y -> if (this::add.isInitialized && p === now()) { if (y > was + a.dp(6)) tuck(true) else if (y < was - a.dp(6) || y == 0) tuck(false) }; if (abs(y - was) > a.dp(6) || y == 0) was = y } }
     private var tucked = false
     /** The round button steps out of the way while the list goes down. */
     private fun tuck(on: Boolean) { if (on == tucked) return; tucked = on; add.animate().translationY(if (on) a.dp(110).toFloat() else 0f).setDuration(if (Ease.still) 0 else 260).setInterpolator(if (on) Ease.both else Ease.spring) }
@@ -217,7 +217,7 @@ class FilesPage(a: Host) : Screen(a) {
     private fun close(i: Int) { val p = tabs.removeAt(i); p.on(false); (p.parent as? ViewGroup)?.removeView(p); if (at > i || at >= tabs.size) at = maxOf(0, at - 1); if (right > i || right >= tabs.size) right = maxOf(0, right - 1); lay(); keep() }
     /** Shows a folder in the tab at hand, or a new one when that is busy choosing. */
     fun go(l: Loc, flash: String? = null) { view; val p = now(); p.flash = flash; if (p.loc == l) { flash?.let { p.list.reveal(it) } } else p.go(l) }
-    override fun shown() { on = true; tabs.forEach { p -> p.on(p === tabs[at] || side && p === tabs[right]) }; if (now().list.choosing) now().picked() }
+    override fun shown() { on = true; if (this::add.isInitialized) tuck(false); tabs.forEach { p -> p.on(p === tabs[at] || side && p === tabs[right]) }; if (now().list.choosing) now().picked() }
     override fun hidden() { on = false; tabs.forEach { it.on(false) } }
     override fun back() = now().back()
     override fun changed(l: kotlin.collections.Set<Loc>) { val gone = tabs.filter { p -> p.loc.fs === Places.phone && Places.volumeOf(p.loc) == null || Places.fs(p.loc.fs.id) == null }; gone.forEach { it.go(Places.volumes[0].top) }; tabs.forEach { if (it.isShown) it.changed(l) } }

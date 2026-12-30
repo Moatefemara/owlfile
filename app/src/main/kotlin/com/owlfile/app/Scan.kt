@@ -15,9 +15,11 @@ object Scan {
         had[top.key]?.let { if (top.key in fresh && System.currentTimeMillis() - it.at < 120_000) return it.h }
         // A folder inside something that was just measured is already known.
         for ((key, v) in had) if (key in fresh && System.currentTimeMillis() - v.at < 120_000 && top.key.startsWith(key.trimEnd('/') + "/")) within(v.h, top.path)?.let { return it }
-        val h = Sizes.scan(top, k::check, hands, said); had[top.key] = Had(h, System.currentTimeMillis()); fresh = fresh + top.key
+        val h = Sizes.scan(top, k::check, hands, said); took(top, h); return h
+    }
+    private fun took(top: Loc, h: Heap) {
+        had[top.key] = Had(h, System.currentTimeMillis()); fresh = fresh + top.key
         if (top.fs === Places.phone) { Sizes.each(h) { if (it.dir) weights[it.path] = it.size }; stamp = System.nanoTime().toString(); if (Places.volumes.any { it.top == top }) { save(top, h); if (top.path == Places.main) note(h) } }
-        return h
     }
     private fun within(h: Heap, p: String): Heap? { var x = h; while (x.path != p) x = x.kids.firstOrNull { it.dir && (p == it.path || p.startsWith(it.path + "/")) } ?: return null; return x }
     /** What it was the last time, however long ago. */
@@ -30,7 +32,10 @@ object Scan {
     fun forget() { fresh = emptySet() }
 
     /** A slow look in the background now and then, so that the answers are at hand when they are asked for. */
-    fun quiet() { if (!Places.allowed() || !Jobs.visible) return; val at = App.prefs.getLong("scanned", 0); val now = System.currentTimeMillis(); if (weights.isNotEmpty() || now - at < 3 * 3600_000L && now >= at) return; later({ k -> Places.volumes.filter { it.main }.forEach { get(it.top, k, 2) { _, _ -> } } }) }
+    fun quiet() { if (!Places.allowed() || !Jobs.visible) return; val at = App.prefs.getLong("scanned", 0); val now = System.currentTimeMillis(); if (weights.isNotEmpty() || now - at < 3 * 3600_000L && now >= at) return; later({ k -> Thread.currentThread().priority = 1; Places.volumes.filter { it.main }.forEach { v -> val h = Sizes.scan(v.top, { while (busy()) Thread.sleep(250); if (!Jobs.visible) k.stop(); k.check() }, 1); took(v.top, h) } }) }
+    /** When the owner last touched the screen. The slow look stands still until they are done. */
+    @Volatile var used = 0L
+    private fun busy() = Jobs.visible && (android.os.SystemClock.uptimeMillis() - used < 4000 || Jobs.active.isNotEmpty())
 
     // On the disk
     private val home by lazy { File(App.me.filesDir, "scans").apply { mkdirs() } }

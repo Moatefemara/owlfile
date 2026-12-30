@@ -64,6 +64,7 @@ abstract class Host : Activity(), Jobs.Watcher {
     private var peek = 0f
     private fun shrink(k: Float) { peek = k; val v = if (stack.isEmpty()) return else now.view; v.scaleX = 1 - k * .07f; v.scaleY = 1 - k * .07f; v.alpha = 1 - k * .25f }
     @Deprecated("") override fun onBackPressed() = leave()
+    override fun dispatchTouchEvent(e: MotionEvent): Boolean { Scan.used = android.os.SystemClock.uptimeMillis(); return super.dispatchTouchEvent(e) }
     var glance: Glance? = null; var fan: Fan? = null
     fun leave() { if (glance?.close() == true || fan?.close() == true) return; if (stack.isNotEmpty() && now.back()) return; if (stack.size > 1) pop() else out() }
     open fun out() = finish()

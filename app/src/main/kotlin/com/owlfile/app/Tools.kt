@@ -37,7 +37,7 @@ class FindPage(a: Host, private val from: Loc?) : ListPage(a, "") {
             }
             for (x in tops) Finder.walk(x, q, k::check) { n -> real.add(n.key); val o = got[n.key]; if (o == null || o.time != n.time) got[n.key] = n; if (got.size > 5000) return@walk; push(false) }; push(true); 0 }, { if (it.why != Why.CANCELLED) { sub.text = Words.fail(it) } })
     }
-    private fun show(l: List<Node>, end: Boolean) { all = l; list.mark = field.value.trim().split(' ')[0]; Pace.mark("found ${l.size}"); list.show(l, list.items.isEmpty()); sub.text = if (l.isEmpty()) (if (end) "" else t("بدوّر", "Searching")) else things(l.size.toLong()) + if (end) "" else t("، ولسه بدوّر", ", still searching"); if (end && l.isEmpty()) say(if (contents || field.value.isBlank()) t("ملقتش حاجة.", "Nothing found.") else t("ملقتش اسم زي ده. جرّب «جوه الملفات كمان».", "No such name. Try “Inside files too”.")) }
+    private fun show(l: List<Node>, end: Boolean) { all = l; list.mark = field.value.trim().split(' ')[0]; if (end) Pace.mark("found ${l.size}"); list.show(l, list.items.isEmpty()); sub.text = if (l.isEmpty()) (if (end) "" else t("بدوّر", "Searching")) else things(l.size.toLong()) + if (end) "" else t("، ولسه بدوّر", ", still searching"); if (end && l.isEmpty()) say(if (contents || field.value.isBlank()) t("ملقتش حاجة.", "Nothing found.") else t("ملقتش اسم زي ده. جرّب «جوه الملفات كمان».", "No such name. Try “Inside files too”.")) }
     override fun tell() {}
     override fun closed() { task?.stop() }
     override fun open(n: Node, at: RectF) { a.getSystemService(android.view.inputmethod.InputMethodManager::class.java).hideSoftInputFromWindow(field.windowToken, 0); super.open(n, at) }
@@ -121,7 +121,7 @@ object Chores {
         s.put(tabs).put(see.apply { background = round(K.BG, a.dp(18).toFloat()); pad(15, 13) }).put(go).show(); draw(); later({ l.fs.list(l.path) }) { nodes = it; draw() }
     }
     /** Lets go of what has waited in the bin longer than the owner said. */
-    fun daily() { ui.postDelayed({ Scan.quiet() }, 9000); later({ Thumbs.tidy(); Lists.tidy(); val d = Opt.binDays; if (d > 0) { val old = System.currentTimeMillis() - d * 86400_000L; Places.bins().forEach { b -> try { b.list().filter { it.at < old }.forEach { b.purge(it) } } catch (e: java.io.IOException) { } } } }) }
+    fun daily() { ui.postDelayed({ Scan.quiet() }, 20000); later({ Thumbs.tidy(); Lists.tidy(); val d = Opt.binDays; if (d > 0) { val old = System.currentTimeMillis() - d * 86400_000L; Places.bins().forEach { b -> try { b.list().filter { it.at < old }.forEach { b.purge(it) } } catch (e: java.io.IOException) { } } } }) }
 }
 
 class AppsPage(a: Host, private var by: Int = 0) : Screen(a) {
