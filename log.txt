@@ -1,0 +1,4 @@
+12-30 12:33:13.383  2395  2395 D CarrierSvcBindHelper: onPackageAdded: com.owlfile.app
+12-30 12:33:13.447  2820  2857 D SessionCommitReceiver: Removing PromiseIcon for package: com.owlfile.app, install reason: 0, alreadyAddedPromiseIcon: false
+12-30 12:33:13.462  2053  2255 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10209, mPackageName='com.owlfile.app, mAppProcessToken='null'}
+12-30 12:33:13.475  2558  2558 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.owlfile.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
