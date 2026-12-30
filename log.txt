@@ -1,0 +1,16 @@
+12-30 11:18:38.591 11678 11678 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 11:18:38.593 11678 11678 I AndroidRuntime: Using default boot image
+12-30 11:18:38.593 11678 11678 I AndroidRuntime: Leaving lock profiling enabled
+12-30 11:18:38.650 11678 11678 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 11:18:38.653  2160  5890 I ActivityTaskManager: moveTaskToBack: Task{d59f1d5 #30 visible=true type=standard mode=fullscreen translucent=false A=10167:com.owlfile.app U=0 StackId=30 sz=1}
+12-30 11:18:38.656 11678 11678 D AndroidRuntime: Shutting down VM
+12-30 11:18:39.879  2160  3313 I ActivityManager: Force stopping com.owlfile.app appid=10167 user=0: from pid 11694
+12-30 11:18:39.880  2160  3313 I ActivityManager: Killing 11588:com.owlfile.app/u0a167 (adj 700): stop com.owlfile.app due to from pid 11694
+12-30 11:18:39.883  2160  3313 W ActivityTaskManager: Force removing ActivityRecord{90c8fbf u0 com.owlfile.app/.MainActivity t30 f}}: app died, no saved state
+12-30 11:18:41.928  2160  5890 I ActivityTaskManager: START u0 {act=com.owlfile.app.GO flg=0x10000000 cmp=com.owlfile.app/.MainActivity (has extras)} from uid 0
+12-30 11:18:41.967  2160  2187 I ActivityManager: Start proc 11713:com.owlfile.app/u0a167 for pre-top-activity {com.owlfile.app/com.owlfile.app.MainActivity}
+12-30 11:18:42.006 11713 11713 W com.owlfile.ap: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 11:18:42.084  2160  2174 W UriGrantsManagerService: No permission grants found for com.owlfile.app
+12-30 11:18:42.086  2160  5890 W UriGrantsManagerService: No permission grants found for com.owlfile.app
+12-30 11:18:43.014  2160  2185 D ArtManagerInternalImpl: /data/misc/iorapd/com.owlfile.app/1/com.owlfile.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-30 11:18:43.017  2160  2185 I ActivityTaskManager: Displayed com.owlfile.app/.MainActivity: +1s70ms

@@ -1,0 +1,50 @@
+ok   installs
+     start to home: 1040
+     start to home: 847
+     5000 files, first time: names, pictures: [690, 1036]
+       go many 0, show 5060 683, drawn 690, filled 1036, show 5060 1495
+     400 photos, first time: names, pictures: [263, 1476]
+       go photos 0, show 400 260, drawn 263, show 400 810, filled 1476
+     fling over photos, the app's part of a frame: half, nine in ten, worst: [0.96, 7.23, 37.01]
+     40 videos, first time: names, pictures: [40, 1415]
+       go videos 0, show 40 39, drawn 40, show 40 507, filled 1415
+     5000 files, again at once: [307, 669]
+     open a photo: something to see, sharp: [256, 256]
+     open a 400 page PDF: [681]
+     all pictures: [492, 1491]
+     search: [24, 3440]
+     measure the storage: [1561]
+     start to home: 967
+     5000 files, later: names, pictures: [441, 817]
+       go many 0, show 5060 439, drawn 441, filled 817
+     400 photos, later: names, pictures: [254, 1431]
+       go photos 0, show 400 252, drawn 254, show 400 866, filled 1431
+     fling over photos, the app's part of a frame: half, nine in ten, worst: [0.95, 6.87, 22.38]
+     40 videos, later: names, pictures: [25, 429]
+       go videos 0, show 40 23, drawn 25, filled 429
+     5000 files, again at once: [39, 578]
+     open a photo: something to see, sharp: [267, 267]
+     open a 400 page PDF: [631]
+     all pictures: [520, 887]
+     search: [20, 3489]
+     measure the storage: [1590]
+     start to home: -3265
+     5000 files, later: names, pictures: [417, 783]
+       go many 0, show 5060 411, drawn 417, filled 783
+     400 photos, later: names, pictures: [383, 756]
+       go photos 0, show 400 381, drawn 383, filled 756, show 400 862
+     fling over photos, the app's part of a frame: half, nine in ten, worst: [0.88, 5.66, 30.71]
+     40 videos, later: names, pictures: [40, 466]
+       go videos 0, show 40 39, drawn 40, filled 466, show 40 553
+     5000 files, again at once: [34, 409]
+     open a photo: something to see, sharp: [243, 243]
+     open a 400 page PDF: [648]
+     all pictures: [523, 901]
+     search: [66, 3390]
+     measure the storage: [1855]
+ok   pace: no crash
+ok   pace: never stuck
+ok   measured
+ok   pace: no crash
+ok   pace: never stuck
+6 ok, 0 failed, 369 s, Android API 30
