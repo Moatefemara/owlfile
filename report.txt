@@ -1,0 +1,26 @@
+ok   installs
+     
+     disk disk:7,344
+     public:7,345 mounted 27AD-140B
+ok   the card is in
+ok   home shows the card
+ok   copied to the card
+ok   whole on the card
+ok   pulled: the source is still whole
+     the app was closed by Android
+     after: في نقل ما كملش | اقفل | عنصر واحد لـ ⁨كارت الذاكرة⁩. مفيش حاجة ضاعت: اللي ما وصلش لسه في مكانه الأصلي. | كمّل | سيبه كده
+     again: OWLFILE | الإعدادات | ذاكرة الموبايل | فاضي 6.23 جيجا | من 7.73 جيجا | كارت الذاكرة | فاضي 210 ميجا من 511 ميجا | بحث | دوّر في كل ملفاتك | الصور | الفيديو | المستندات | الرسومات | الصوت | المضغوط | ملفات APK | التنزيلات | آخر حاجة وصلت | شوف الكل | فيلم.bin | مسقط الدور الرابع.png | لوحات التنفيذ.p
+ok   in the end the file is whole in one place at least
+ok   pulled: goes on to the end
+ok   pulled: no scraps on the card
+ok   killed: whole in one place
+     killed with it on the way
+ok   killed: moved whole in the end
+ok   killed: no scraps
+ok   bin on the card
+ok   back on the card
+ok   quick jobs: the app is still up
+ok   quick jobs: the file is somewhere to be found
+ok   card: no crash
+ok   card: never stuck
+18 ok, 0 failed, 382 s, Android API 35
