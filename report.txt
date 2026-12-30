@@ -1,0 +1,39 @@
+ok   installs
+ok   made the test files
+ok   copy: can be put here
+     cut with 250 of 253 arrived, 253 still at the source
+ok   copy: cut short before the end
+ok   copy: nothing lost when cut
+ok   copy: every finished file is whole
+ok   copy: offers to go on
+ok   copy: goes on to the end
+ok   copy: all arrived whole
+ok   copy: no scraps left
+ok   copy: source kept
+ok   move: can be put here
+     cut with 253 of 253 arrived, 0 still at the source
+ok   move: on one disk it is done at once, nothing to cut
+ok   clash: asks
+ok   clash: keeps both
+ok   clash: replaces
+ok   clash: undo brings the old one back
+ok   push to the bin
+ok   comes back from the bin
+ok   three chosen: all three go to the bin
+ok   three chosen: and all come back
+ok   three chosen: all three are copied
+ok   a big folder goes to the bin at once
+ok   and undo brings all of it back
+ok   full: says so before starting
+ok   full: nothing half made
+ok   full: told in the middle
+ok   full: goes on after room is made
+ok   full: all whole in the end
+ok   full: source untouched
+ok   6000 files open
+     Janky frames: 78 (98.73%) | 50th percentile: 48ms | 90th percentile: 61ms | 95th percentile: 65ms | 99th percentile: 77ms
+     the app's own part of a frame, ms: half under 2.3, nine in ten under 5.1
+ok   6000 files moved
+ok   safe: no crash
+ok   safe: never stuck
+34 ok, 0 failed, 673 s, Android API 26

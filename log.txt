@@ -1,0 +1,400 @@
+12-30 12:40:36.198 10954 10954 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:40:36.208 10954 10954 D AndroidRuntime: Shutting down VM
+12-30 12:40:36.587  3165  3165 D SurfaceFlinger: duplicate layer name: changing com.owlfile.app/com.owlfile.app.MainActivity to com.owlfile.app/com.owlfile.app.MainActivity#1
+12-30 12:40:37.132 10974 10974 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:37.203 10974 10974 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:38.253 10974 10974 D AndroidRuntime: Shutting down VM
+12-30 12:40:38.368 10990 10990 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:38.401 10990 10990 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:39.449 10990 10990 D AndroidRuntime: Shutting down VM
+12-30 12:40:39.819 11011 11011 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:39.872 11011 11011 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:40.926 11011 11011 D AndroidRuntime: Shutting down VM
+12-30 12:40:41.165 11026 11026 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:41.217 11026 11026 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:40:41.233 11026 11026 D AndroidRuntime: Shutting down VM
+12-30 12:40:41.413  3165  3165 D SurfaceFlinger: duplicate layer name: changing com.owlfile.app/com.owlfile.app.MainActivity to com.owlfile.app/com.owlfile.app.MainActivity#2
+12-30 12:40:42.974 11046 11046 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:43.008 11046 11046 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:44.029 11046 11046 D AndroidRuntime: Shutting down VM
+12-30 12:40:44.140 11059 11059 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:44.173 11059 11059 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:40:44.178 11059 11059 D AndroidRuntime: Shutting down VM
+12-30 12:40:45.493 11087 11087 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:45.525 11087 11087 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:46.553 11087 11087 D AndroidRuntime: Shutting down VM
+12-30 12:40:46.661 11103 11103 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:46.699 11103 11103 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:47.734 11103 11103 D AndroidRuntime: Shutting down VM
+12-30 12:40:47.847 11121 11121 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:47.879 11121 11121 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:40:47.882 11121 11121 D AndroidRuntime: Shutting down VM
+12-30 12:40:48.707 11132 11132 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:48.778 11132 11132 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:40:49.166 11132 11132 D AndroidRuntime: Shutting down VM
+12-30 12:40:50.013 11145 11145 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:50.116 11145 11145 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:51.479 11145 11145 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c04c; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1556 - 1038, 1556); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:40:51.479 11145 11145 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@be905; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -142, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: ورقة1.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:40:51.480 11145 11145 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@becc6; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -378, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:40:51.480 11145 11145 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf087; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -614, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير (2).txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:40:51.489 11145 11145 D AndroidRuntime: Shutting down VM
+12-30 12:40:51.603 11159 11159 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:51.635 11159 11159 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:40:51.640 11159 11159 D AndroidRuntime: Shutting down VM
+12-30 12:40:53.058 11173 11173 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:53.092 11173 11173 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:54.132 11173 11173 D AndroidRuntime: Shutting down VM
+12-30 12:40:54.644 11189 11189 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:54.677 11189 11189 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:55.712 11189 11189 D AndroidRuntime: Shutting down VM
+12-30 12:40:56.221 11205 11205 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:56.252 11205 11205 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:57.289 11205 11205 D AndroidRuntime: Shutting down VM
+12-30 12:40:57.794 11221 11221 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:57.826 11221 11221 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:40:58.862 11221 11221 D AndroidRuntime: Shutting down VM
+12-30 12:40:58.974 11238 11238 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:40:59.006 11238 11238 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:00.056 11238 11238 D AndroidRuntime: Shutting down VM
+12-30 12:41:00.573 11254 11254 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:00.605 11254 11254 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:01.648 11254 11254 D AndroidRuntime: Shutting down VM
+12-30 12:41:01.750 11267 11267 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:01.783 11267 11267 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:02.169 11267 11267 D AndroidRuntime: Shutting down VM
+12-30 12:41:03.368 11281 11281 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:03.401 11281 11281 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:04.447 11281 11281 D AndroidRuntime: Shutting down VM
+12-30 12:41:04.553 11294 11294 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:04.585 11294 11294 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:04.975 11294 11294 D AndroidRuntime: Shutting down VM
+12-30 12:41:06.200 11307 11307 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:06.234 11307 11307 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:07.268 11307 11307 D AndroidRuntime: Shutting down VM
+12-30 12:41:07.375 11320 11320 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:07.409 11320 11320 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:07.786 11320 11320 D AndroidRuntime: Shutting down VM
+12-30 12:41:09.003 11333 11333 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:09.035 11333 11333 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:10.081 11333 11333 D AndroidRuntime: Shutting down VM
+12-30 12:41:10.233 11348 11348 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:10.265 11348 11348 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:10.682 11348 11348 D AndroidRuntime: Shutting down VM
+12-30 12:41:11.903 11363 11363 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:11.936 11363 11363 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:12.973 11363 11363 D AndroidRuntime: Shutting down VM
+12-30 12:41:13.079 11376 11376 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:13.111 11376 11376 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:13.510 11376 11376 D AndroidRuntime: Shutting down VM
+12-30 12:41:14.731 11389 11389 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:14.763 11389 11389 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:15.800 11389 11389 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@192cc; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2201 - 199, 2106); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:41:15.808 11389 11389 D AndroidRuntime: Shutting down VM
+12-30 12:41:15.915 11403 11403 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:15.947 11403 11403 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:16.656 11403 11403 D AndroidRuntime: Shutting down VM
+12-30 12:41:17.374 11425 11425 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:17.408 11425 11425 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:18.446 11425 11425 D AndroidRuntime: Shutting down VM
+12-30 12:41:18.555 11438 11438 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:18.590 11438 11438 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:18.595 11438 11438 D AndroidRuntime: Shutting down VM
+12-30 12:41:19.312 11451 11451 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:19.348 11451 11451 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:20.385 11451 11451 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@192da; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2023 - 199, 1928); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:41:20.393 11451 11451 D AndroidRuntime: Shutting down VM
+12-30 12:41:20.506 11467 11467 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:20.538 11467 11467 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:21.563 11467 11467 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@192e2; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2023 - 199, 1928); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:41:21.570 11467 11467 D AndroidRuntime: Shutting down VM
+12-30 12:41:21.687 11480 11480 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:21.721 11480 11480 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:21.725 11480 11480 D AndroidRuntime: Shutting down VM
+12-30 12:41:22.545 11490 11490 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:22.616 11490 11490 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:23.030 11490 11490 D AndroidRuntime: Shutting down VM
+12-30 12:41:23.854 11503 11503 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:23.924 11503 11503 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:25.033 11503 11503 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c0b5; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1556 - 1038, 1556); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:41:25.034 11503 11503 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@be96e; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -142, 1928); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: ورقة1.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:41:25.034 11503 11503 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bed2f; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -378, 1928); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:41:25.034 11503 11503 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf0f0; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -614, 1928); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير (2).txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:41:25.042 11503 11503 D AndroidRuntime: Shutting down VM
+12-30 12:41:25.149 11516 11516 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:25.181 11516 11516 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:25.185 11516 11516 D AndroidRuntime: Shutting down VM
+12-30 12:41:26.601 11529 11529 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:26.636 11529 11529 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:27.672 11529 11529 D AndroidRuntime: Shutting down VM
+12-30 12:41:28.186 11545 11545 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:28.220 11545 11545 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:29.250 11545 11545 D AndroidRuntime: Shutting down VM
+12-30 12:41:29.758 11561 11561 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:29.791 11561 11561 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:30.827 11561 11561 D AndroidRuntime: Shutting down VM
+12-30 12:41:31.338 11578 11578 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:31.371 11578 11578 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:32.403 11578 11578 D AndroidRuntime: Shutting down VM
+12-30 12:41:32.911 11594 11594 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:32.943 11594 11594 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:33.975 11594 11594 D AndroidRuntime: Shutting down VM
+12-30 12:41:34.079 11608 11608 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:34.112 11608 11608 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:34.521 11608 11608 D AndroidRuntime: Shutting down VM
+12-30 12:41:35.595 11635 11635 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:35.627 11635 11635 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:36.657 11635 11635 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19313; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2023 - 199, 1928); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:41:36.668 11635 11635 D AndroidRuntime: Shutting down VM
+12-30 12:41:36.770 11648 11648 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:36.801 11648 11648 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:36.810 11648 11648 D AndroidRuntime: Shutting down VM
+12-30 12:41:38.011 11661 11661 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:38.042 11661 11661 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:39.075 11661 11661 D AndroidRuntime: Shutting down VM
+12-30 12:41:39.186 11674 11674 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:39.219 11674 11674 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:39.222 11674 11674 D AndroidRuntime: Shutting down VM
+12-30 12:41:39.740  7715  7720 I zygote64: Compiler allocated 4MB to compile java.lang.Object com.owlfile.core.Transfer$$ExternalSyntheticLambda4.invoke()
+12-30 12:41:40.145 11704 11704 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:40.197 11704 11704 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:45.562  3165  3165 D SurfaceFlinger: duplicate layer name: changing com.owlfile.app/com.owlfile.app.MainActivity to com.owlfile.app/com.owlfile.app.MainActivity#1
+12-30 12:41:47.117 11704 11704 D AndroidRuntime: Shutting down VM
+12-30 12:41:47.431 11726 11726 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:47.466 11726 11726 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:48.489 11726 11726 D AndroidRuntime: Shutting down VM
+12-30 12:41:48.603 11745 11745 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:48.635 11745 11745 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:49.673 11745 11745 D AndroidRuntime: Shutting down VM
+12-30 12:41:49.783 11758 11758 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:49.816 11758 11758 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:41:49.820 11758 11758 D AndroidRuntime: Shutting down VM
+12-30 12:41:51.667 11771 11771 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:51.738 11771 11771 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:56.967 11771 11771 D AndroidRuntime: Shutting down VM
+12-30 12:41:57.321 11792 11792 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:41:57.403 11792 11792 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:41:58.439 11792 11792 D AndroidRuntime: Shutting down VM
+12-30 12:42:14.664 11823 11823 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:14.725 11823 11823 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:15.766 11823 11823 D AndroidRuntime: Shutting down VM
+12-30 12:42:15.878 11839 11839 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:15.912 11839 11839 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:16.939 11839 11839 D AndroidRuntime: Shutting down VM
+12-30 12:42:17.047 11852 11852 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:17.079 11852 11852 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:17.087 11852 11852 D AndroidRuntime: Shutting down VM
+12-30 12:42:17.938 11862 11862 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:18.006 11862 11862 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:18.409 11862 11862 D AndroidRuntime: Shutting down VM
+12-30 12:42:19.328 11875 11875 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:19.407 11875 11875 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:20.686 11875 11875 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c121; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1556 - 1038, 1556); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:20.686 11875 11875 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@be9da; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -142, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: ورقة1.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:20.686 11875 11875 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bed9b; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -378, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:20.686 11875 11875 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf15c; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -614, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير (2).txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:20.697 11875 11875 D AndroidRuntime: Shutting down VM
+12-30 12:42:20.821 11888 11888 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:20.854 11888 11888 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:20.858 11888 11888 D AndroidRuntime: Shutting down VM
+12-30 12:42:22.269 11901 11901 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:22.307 11901 11901 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:23.351 11901 11901 D AndroidRuntime: Shutting down VM
+12-30 12:42:23.870 11917 11917 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:23.906 11917 11917 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:24.940 11917 11917 D AndroidRuntime: Shutting down VM
+12-30 12:42:25.453 11933 11933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:25.486 11933 11933 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:26.517 11933 11933 D AndroidRuntime: Shutting down VM
+12-30 12:42:27.029 11951 11951 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:27.063 11951 11951 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:28.096 11951 11951 D AndroidRuntime: Shutting down VM
+12-30 12:42:28.606 11967 11967 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:28.639 11967 11967 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:29.680 11967 11967 D AndroidRuntime: Shutting down VM
+12-30 12:42:29.790 11980 11980 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:29.823 11980 11980 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:30.222 11980 11980 D AndroidRuntime: Shutting down VM
+12-30 12:42:31.236 11994 11994 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:31.267 11994 11994 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:32.292 11994 11994 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1937e; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2201 - 199, 2106); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:32.298 11994 11994 D AndroidRuntime: Shutting down VM
+12-30 12:42:32.404 12007 12007 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:32.436 12007 12007 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:32.444 12007 12007 D AndroidRuntime: Shutting down VM
+12-30 12:42:33.656 12028 12028 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:33.693 12028 12028 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:35.366 12028 12028 D AndroidRuntime: Shutting down VM
+12-30 12:42:35.483 12045 12045 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:35.517 12045 12045 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:36.546 12045 12045 D AndroidRuntime: Shutting down VM
+12-30 12:42:36.663 12058 12058 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:36.695 12058 12058 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:37.061 12058 12058 D AndroidRuntime: Shutting down VM
+12-30 12:42:37.790 12068 12068 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:37.824 12068 12068 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:38.187 12068 12068 D AndroidRuntime: Shutting down VM
+12-30 12:42:38.893 12078 12078 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:38.925 12078 12078 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:39.339 12078 12078 D AndroidRuntime: Shutting down VM
+12-30 12:42:40.279 12097 12097 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:40.311 12097 12097 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:40.459 12097 12097 D AndroidRuntime: Shutting down VM
+12-30 12:42:40.665 12107 12107 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:40.741 12107 12107 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:40.866 12107 12107 D AndroidRuntime: Shutting down VM
+12-30 12:42:41.108 12117 12117 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:41.169 12117 12117 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:41.331 12117 12117 D AndroidRuntime: Shutting down VM
+12-30 12:42:41.552 12127 12127 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:41.624 12127 12127 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:41.802 12127 12127 D AndroidRuntime: Shutting down VM
+12-30 12:42:42.045 12137 12137 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:42.107 12137 12137 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:42.253 12137 12137 D AndroidRuntime: Shutting down VM
+12-30 12:42:42.464 12147 12147 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:42.532 12147 12147 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:42.691 12147 12147 D AndroidRuntime: Shutting down VM
+12-30 12:42:43.149 12171 12171 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:43.236 12171 12171 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:44.323 12171 12171 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19398; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2201 - 199, 2106); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:44.329 12171 12171 D AndroidRuntime: Shutting down VM
+12-30 12:42:44.453 12187 12187 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:44.487 12187 12187 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:45.543 12187 12187 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1939b; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2201 - 199, 2106); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:45.578 12187 12187 D AndroidRuntime: Shutting down VM
+12-30 12:42:45.744 12200 12200 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:45.776 12200 12200 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:45.780 12200 12200 D AndroidRuntime: Shutting down VM
+12-30 12:42:46.569 12210 12210 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:46.641 12210 12210 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:47.030 12210 12210 D AndroidRuntime: Shutting down VM
+12-30 12:42:47.876 12223 12223 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:47.946 12223 12223 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:49.081 12223 12223 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c16e; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1556 - 1038, 1556); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:49.082 12223 12223 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bea27; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -142, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: ورقة1.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:49.082 12223 12223 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bede8; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -378, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:49.082 12223 12223 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf1a9; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -614, 1982); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير (2).txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:42:49.087 12223 12223 D AndroidRuntime: Shutting down VM
+12-30 12:42:49.195 12236 12236 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:49.227 12236 12236 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:49.230 12236 12236 D AndroidRuntime: Shutting down VM
+12-30 12:42:50.725 12251 12251 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:50.781 12251 12251 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:51.820 12251 12251 D AndroidRuntime: Shutting down VM
+12-30 12:42:52.334 12268 12268 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:52.367 12268 12268 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:53.400 12268 12268 D AndroidRuntime: Shutting down VM
+12-30 12:42:53.906 12285 12285 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:53.938 12285 12285 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:54.974 12285 12285 D AndroidRuntime: Shutting down VM
+12-30 12:42:55.482 12301 12301 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:55.514 12301 12301 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:56.559 12301 12301 D AndroidRuntime: Shutting down VM
+12-30 12:42:56.666 12318 12318 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:56.699 12318 12318 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:57.739 12318 12318 D AndroidRuntime: Shutting down VM
+12-30 12:42:58.244 12334 12334 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:58.277 12334 12334 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:42:59.315 12334 12334 D AndroidRuntime: Shutting down VM
+12-30 12:42:59.420 12347 12347 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:42:59.452 12347 12347 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:42:59.846 12347 12347 D AndroidRuntime: Shutting down VM
+12-30 12:43:01.066 12360 12360 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:01.097 12360 12360 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:02.138 12360 12360 D AndroidRuntime: Shutting down VM
+12-30 12:43:02.250 12373 12373 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:02.281 12373 12373 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:02.689 12373 12373 D AndroidRuntime: Shutting down VM
+12-30 12:43:03.913 12386 12386 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:03.947 12386 12386 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:04.983 12386 12386 D AndroidRuntime: Shutting down VM
+12-30 12:43:05.089 12399 12399 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:05.120 12399 12399 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:05.515 12399 12399 D AndroidRuntime: Shutting down VM
+12-30 12:43:06.720 12412 12412 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:06.752 12412 12412 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:07.788 12412 12412 D AndroidRuntime: Shutting down VM
+12-30 12:43:07.907 12426 12426 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:07.939 12426 12426 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:08.338 12426 12426 D AndroidRuntime: Shutting down VM
+12-30 12:43:09.552 12439 12439 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:09.584 12439 12439 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:10.622 12439 12439 D AndroidRuntime: Shutting down VM
+12-30 12:43:10.726 12452 12452 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:10.757 12452 12452 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:11.144 12452 12452 D AndroidRuntime: Shutting down VM
+12-30 12:43:12.355 12465 12465 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:12.386 12465 12465 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:13.422 12465 12465 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@193ef; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2201 - 199, 2106); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:43:13.431 12465 12465 D AndroidRuntime: Shutting down VM
+12-30 12:43:13.532 12479 12479 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:13.564 12479 12479 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:14.272 12479 12479 D AndroidRuntime: Shutting down VM
+12-30 12:43:14.982 12500 12500 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:15.015 12500 12500 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:16.055 12500 12500 D AndroidRuntime: Shutting down VM
+12-30 12:43:16.162 12514 12514 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:16.196 12514 12514 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:16.200 12514 12514 D AndroidRuntime: Shutting down VM
+12-30 12:43:16.903 12527 12527 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:16.936 12527 12527 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:17.975 12527 12527 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@193fc; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2023 - 199, 1928); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:43:17.983 12527 12527 D AndroidRuntime: Shutting down VM
+12-30 12:43:18.102 12543 12543 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:18.136 12543 12543 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:19.169 12543 12543 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19404; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2023 - 199, 1928); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:43:19.175 12543 12543 D AndroidRuntime: Shutting down VM
+12-30 12:43:19.281 12556 12556 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:19.316 12556 12556 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:19.319 12556 12556 D AndroidRuntime: Shutting down VM
+12-30 12:43:20.131 12566 12566 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:20.194 12566 12566 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:20.601 12566 12566 D AndroidRuntime: Shutting down VM
+12-30 12:43:21.456 12579 12579 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:21.546 12579 12579 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:22.654 12579 12579 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@c1d7; boundsInParent: Rect(0, 0 - 996, 0); boundsInScreen: Rect(42, 1556 - 1038, 1556); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:43:22.654 12579 12579 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bea90; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -142, 1928); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: ورقة1.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:43:22.654 12579 12579 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bee51; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -378, 1928); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير.txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:43:22.654 12579 12579 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bf212; boundsInParent: Rect(0, 0 - 236, 289); boundsInScreen: Rect(42, 1693 - -614, 1928); packageName: com.owlfile.app; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; contentDescription: تقرير (2).txt; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_LONG_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:43:22.659 12579 12579 D AndroidRuntime: Shutting down VM
+12-30 12:43:22.766 12592 12592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:22.797 12592 12592 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:22.802 12592 12592 D AndroidRuntime: Shutting down VM
+12-30 12:43:22.805 12592 12601 I AndroidRuntime: NOTE: attach of thread 'Binder:12592_2' failed
+12-30 12:43:24.202 12605 12605 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:24.236 12605 12605 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:25.277 12605 12605 D AndroidRuntime: Shutting down VM
+12-30 12:43:25.796 12622 12622 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:25.830 12622 12622 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:26.864 12622 12622 D AndroidRuntime: Shutting down VM
+12-30 12:43:27.370 12639 12639 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:27.401 12639 12639 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:28.440 12639 12639 D AndroidRuntime: Shutting down VM
+12-30 12:43:28.959 12655 12655 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:28.992 12655 12655 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:30.028 12655 12655 D AndroidRuntime: Shutting down VM
+12-30 12:43:30.539 12671 12671 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:30.571 12671 12671 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:31.611 12671 12671 D AndroidRuntime: Shutting down VM
+12-30 12:43:31.716 12685 12685 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:31.747 12685 12685 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:32.162 12685 12685 D AndroidRuntime: Shutting down VM
+12-30 12:43:33.174 12699 12699 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:33.205 12699 12699 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:34.227 12699 12699 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19433; boundsInParent: Rect(0, 0 - 152, 152); boundsInScreen: Rect(47, 2023 - 199, 1928); packageName: com.owlfile.app; className: android.widget.ImageView; text: null; error: null; maxTextLength: -1; contentDescription: جديد; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-30 12:43:34.236 12699 12699 D AndroidRuntime: Shutting down VM
+12-30 12:43:34.346 12712 12712 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:34.381 12712 12712 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:34.394 12712 12712 D AndroidRuntime: Shutting down VM
+12-30 12:43:35.610 12726 12726 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:35.647 12726 12726 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:36.676 12726 12726 D AndroidRuntime: Shutting down VM
+12-30 12:43:36.795 12740 12740 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:36.831 12740 12740 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 12:43:36.839 12740 12740 D AndroidRuntime: Shutting down VM
+12-30 12:43:36.943  3216  3216 I NotificationService: Cannot find enqueued record for key: 0|com.owlfile.app|1|null|10077
+12-30 12:43:38.717 12755 12755 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 12:43:38.783 12755 12755 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 12:43:36.943  3216  3216 I NotificationService: Cannot find enqueued record for key: 0|com.owlfile.app|1|null|10077
+12-30 12:43:39.877 12755 12755 D AndroidRuntime: Shutting down VM
