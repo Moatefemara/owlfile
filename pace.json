@@ -1,0 +1,151 @@
+{
+ "start to home": [
+  1609,
+  1005,
+  1125,
+  1037
+ ],
+ "5000 files, first time: names, pictures": [
+  [
+   989,
+   1811
+  ]
+ ],
+ "400 photos, first time: names, pictures": [
+  [
+   351,
+   1676
+  ]
+ ],
+ "fling over photos, the app's part of a frame: half, nine in ten, worst": [
+  [
+   3.08,
+   14.44,
+   30.26
+  ],
+  [
+   2.2,
+   15.07,
+   26.09
+  ],
+  [
+   3.02,
+   21.28,
+   38.82
+  ]
+ ],
+ "40 videos, first time: names, pictures": [
+  [
+   39,
+   1904
+  ]
+ ],
+ "5000 files, again at once": [
+  [
+   869,
+   1219
+  ],
+  [
+   905,
+   1282
+  ],
+  [
+   955,
+   1336
+  ]
+ ],
+ "open a photo: something to see, sharp": [
+  [
+   630,
+   630
+  ],
+  [
+   606,
+   606
+  ],
+  [
+   633,
+   633
+  ]
+ ],
+ "open a 400 page PDF": [
+  [
+   715
+  ],
+  [
+   748
+  ],
+  [
+   830
+  ]
+ ],
+ "all pictures": [
+  [
+   570,
+   1909
+  ],
+  [
+   535,
+   951
+  ],
+  [
+   565,
+   953
+  ]
+ ],
+ "search": [
+  [
+   193,
+   1922
+  ],
+  [
+   46,
+   1640
+  ],
+  [
+   56,
+   1576
+  ]
+ ],
+ "measure the storage": [
+  [
+   3543
+  ],
+  [
+   3517
+  ],
+  [
+   2777
+  ]
+ ],
+ "5000 files, later: names, pictures": [
+  [
+   1200,
+   2025
+  ],
+  [
+   1194,
+   1948
+  ]
+ ],
+ "400 photos, later: names, pictures": [
+  [
+   313,
+   1775
+  ],
+  [
+   50,
+   418
+  ]
+ ],
+ "40 videos, later: names, pictures": [
+  [
+   29,
+   553
+  ],
+  [
+   23,
+   532
+  ]
+ ]
+}
