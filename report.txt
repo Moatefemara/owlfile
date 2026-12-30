@@ -1,0 +1,50 @@
+ok   installs
+     start to home: 1284
+     start to home: 999
+     5000 files, first time: names, pictures: [580, 1036]
+       go many 0, names 1, names 2, names 391, sorted 430, show 5060 498, show 5060 531, drawn 580, show 5060 580, filled 1036
+     400 photos, first time: names, pictures: [407, 1576]
+       go photos 0, names 1, names 1, names 78, sorted 84, show 400 377, show 400 379, show 400 385, drawn 407, names 848, filled 1576
+     fling over photos, the app's part of a frame: half, nine in ten, worst: [0.76, 4.64, 29.67]
+     40 videos, first time: names, pictures: [34, 2051]
+       go videos 0, names 1, names 1, names 6, show 40 28, drawn 34, names 698, filled 2051
+     5000 files, again at once: [80, 422]
+     open a photo: something to see, sharp: [304, 304]
+     open a 400 page PDF: [614]
+     all pictures: [207, 1173]
+     search: [30, 1945]
+     measure the storage: [1746]
+     start to home: 1171
+     5000 files, later: names, pictures: [376, 1004]
+       go many 0, names 1, names 2, kept 31, show 5060 337, drawn 376, names 423, filled 1004
+     400 photos, later: names, pictures: [103, 1686]
+       go photos 0, names 2, names 2, kept 6, show 400 26, drawn 103, names 156, names 1066, filled 1686
+     fling over photos, the app's part of a frame: half, nine in ten, worst: [0.8, 10.1, 33.12]
+     40 videos, later: names, pictures: [76, 1184]
+       go videos 0, names 2, names 3, names 6, show 40 62, drawn 76, names 792, filled 1184
+     5000 files, again at once: [52, 454]
+     open a photo: something to see, sharp: [328, 328]
+     open a 400 page PDF: [632]
+     all pictures: [187, 940]
+     search: [38, 2504]
+     measure the storage: [666]
+     start to home: -2703
+     5000 files, later: names, pictures: [380, 903]
+       go many 0, names 1, names 2, kept 19, show 5060 328, drawn 380, names 432, filled 903
+     400 photos, later: names, pictures: [86, 937]
+       go photos 0, kept 5, names 5, names 5, show 400 53, drawn 86, names 101, names 769, filled 937
+     fling over photos, the app's part of a frame: half, nine in ten, worst: [0.91, 5.01, 33.16]
+     40 videos, later: names, pictures: [43, 1238]
+       go videos 0, names 2, names 3, names 5, show 40 32, drawn 43, names 825, filled 1238
+     5000 files, again at once: [153, 542]
+     open a photo: something to see, sharp: [299, 299]
+     open a 400 page PDF: [632]
+     all pictures: [128, 958]
+     search: [17, 1785]
+     measure the storage: [975]
+ok   pace: no crash
+ok   pace: never stuck
+ok   measured
+ok   pace: no crash
+ok   pace: never stuck
+6 ok, 0 failed, 391 s, Android API 30

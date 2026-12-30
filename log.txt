@@ -1,0 +1,17 @@
+12-30 11:30:36.527 11730 11730 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 11:30:36.529 11730 11730 I AndroidRuntime: Using default boot image
+12-30 11:30:36.529 11730 11730 I AndroidRuntime: Leaving lock profiling enabled
+12-30 11:30:36.693 11730 11730 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 11:30:36.695  2062  4426 I ActivityTaskManager: moveTaskToBack: Task{a986ff5 #30 visible=true type=standard mode=fullscreen translucent=false A=10167:com.owlfile.app U=0 StackId=30 sz=1}
+12-30 11:30:36.699 11730 11730 D AndroidRuntime: Shutting down VM
+12-30 11:30:37.906  2062  2996 I ActivityManager: Force stopping com.owlfile.app appid=10167 user=0: from pid 11746
+12-30 11:30:37.907  2062  2996 I ActivityManager: Killing 11657:com.owlfile.app/u0a167 (adj 700): stop com.owlfile.app due to from pid 11746
+12-30 11:30:37.912  2062  2996 W ActivityTaskManager: Force removing ActivityRecord{7ee18df u0 com.owlfile.app/.MainActivity t30 f}}: app died, no saved state
+12-30 11:30:39.934  2062  5031 I ActivityTaskManager: START u0 {act=com.owlfile.app.GO flg=0x10000000 cmp=com.owlfile.app/.MainActivity (has extras)} from uid 0
+12-30 11:30:39.947  2062  2089 I ActivityManager: Start proc 11766:com.owlfile.app/u0a167 for pre-top-activity {com.owlfile.app/com.owlfile.app.MainActivity}
+12-30 11:30:39.986 11766 11766 W com.owlfile.ap: Unexpected CPU variant for X86 using defaults: x86_64
+12-30 11:30:40.104  2062  5031 W UriGrantsManagerService: No permission grants found for com.owlfile.app
+12-30 11:30:40.118  2062  2077 W UriGrantsManagerService: No permission grants found for com.owlfile.app
+12-30 11:30:40.352  2062  2392 W UriGrantsManagerService: No permission grants found for com.owlfile.app
+12-30 11:30:41.347  2062  2087 D ArtManagerInternalImpl: /data/misc/iorapd/com.owlfile.app/2/com.owlfile.app.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-30 11:30:41.348  2062  2087 I ActivityTaskManager: Displayed com.owlfile.app/.MainActivity: +1s331ms
