@@ -115,6 +115,57 @@ def probe():
     print("     found", find("وارد", exact=True) is not None, flush=True); tap("وارد", exact=True); print("     inside", words().replace("\n", " | "), flush=True); shot("inside")
     sh(f"echo x > {SD}/وارد/ورقة.txt"); time.sleep(3); print("     a file made meanwhile", words().replace("\n", " | "), flush=True)
 
+def photos(n):
+    """Big pictures the way a phone's camera writes them: twelve million points, and a small picture of itself inside."""
+    from PIL import Image, ImageDraw, ImageFilter
+    import io, random, struct; os.makedirs("made12", exist_ok=True)
+    for k in range(n):
+        r = random.Random(k); im = Image.effect_noise((1000, 750), 60).convert("RGB").resize((4000, 3000), Image.BILINEAR); d = ImageDraw.Draw(im)
+        for _ in range(60): x, y = r.randrange(4000), r.randrange(3000); g = r.randrange(256); d.ellipse([x, y, x + r.randrange(900), y + r.randrange(900)], fill=(g, g, g))
+        im = Image.blend(im, Image.effect_noise((4000, 3000), 40).convert("RGB"), .25); t = io.BytesIO(); im.resize((512, 384)).save(t, "JPEG", quality=80); t = t.getvalue(); b = io.BytesIO(); im.save(b, "JPEG", quality=88); b = b.getvalue()
+        e = lambda tag, typ, cnt, v: struct.pack("<HHII", tag, typ, cnt, v)
+        ifd0 = struct.pack("<H", 1) + e(0x112, 3, 1, 1) + struct.pack("<I", 26); ifd1 = struct.pack("<H", 3) + e(0x103, 3, 1, 6) + e(0x201, 4, 1, 26 + 42) + e(0x202, 4, 1, len(t)) + struct.pack("<I", 0)
+        x = b"Exif\0\0" + b"II*\0" + struct.pack("<I", 8) + ifd0 + ifd1 + t; open(f"made12/{k}.jpg", "wb").write(b[:2] + b"\xff\xe1" + struct.pack(">H", len(x) + 2) + x + b[2:])
+def longpdf(n):
+    o = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Count %d/Kids[%s]>>" % (n, b" ".join(b"%d 0 R" % (4 + 2 * i) for i in range(n))), b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"]
+    for i in range(n): s = b"BT /F 14 Tf 60 760 Td 18 TL " + b"".join(b"(Page %d line %d of plain words) ' " % (i + 1, j) for j in range(38)) + b"ET"; o += [b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F 3 0 R>>>>/Contents %d 0 R>>" % (5 + 2 * i), b"<</Length %d>>stream\n%s\nendstream" % (len(s), s)]
+    b = b"%PDF-1.4\n"; at = []
+    for i, x in enumerate(o): at.append(len(b)); b += b"%d 0 obj%s endobj\n" % (i + 1, x)
+    z = len(b); b += b"xref\n0 %d\n0000000000 65535 f \n" % (len(o) + 1) + b"".join(b"%010d 00000 n \n" % a for a in at) + b"trailer<</Size %d/Root 1 0 R>>startxref\n%d\n%%%%EOF" % (len(o) + 1, z); open("long.pdf", "wb").write(b)
+def marks(): return [(int(m[1]), m[2]) for m in re.finditer(r"owlpace\s*: (\d+) (.*)", adb("logcat", "-d", "-s", "owlpace:D").stdout.decode("utf-8", "replace"))]
+def pace():
+    """How long the owner waits, measured inside the app: from asking for something to seeing it."""
+    allow(); sh("setprop log.tag.owlpace DEBUG"); photos(8); longpdf(400); D = f"{SD}/Pace"; sh(f"mkdir -p {D}/many {D}/photos {D}/tree"); [adb("push", f"made12/{k}.jpg", f"{D}/src{k}.jpg") for k in range(8)]; adb("push", "long.pdf", f"{D}/long.pdf"); adb("push", next(os.path.join("samples/Movies", f) for f in os.listdir("samples/Movies")), f"{D}/v.mp4")
+    sh(f"cd {D}/many; i=0; while [ $i -lt 5000 ]; do echo $i > note$i.txt; i=$((i+1)); done; i=0; while [ $i -lt 60 ]; do mkdir dir$i; i=$((i+1)); done", 600)
+    sh(f"cd {D}; i=0; while [ $i -lt 400 ]; do cp src$((i%8)).jpg photos/IMG_$((10000+i)).jpg; i=$((i+1)); done; mkdir videos; i=0; while [ $i -lt 40 ]; do cp v.mp4 videos/VID_$i.mp4; i=$((i+1)); done; rm src*.jpg", 900)
+    sh(f"cd {D}/tree; i=0; while [ $i -lt 400 ]; do mkdir -p d$((i%20))/e$i; j=0; while [ $j -lt 25 ]; do echo $j > d$((i%20))/e$i/f$i-$j.dat; j=$((j+1)); done; i=$((i+1)); done", 900)
+    sh("content call --uri content://media --method scan_volume --arg external_primary", 300); time.sleep(8); res = {}
+    def cold(): sh("su 0 sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'"); time.sleep(1)
+    def go(p): sh(f"am start -n {PKG}/.MainActivity -a com.owlfile.app.GO --es at 'file|{p}'")
+    def took(a, *names, sec=60):
+        end = time.time() + sec; m = []
+        while time.time() < end:
+            m = marks(); i = next((k for k in range(len(m) - 1, -1, -1) if m[k][1].startswith(a)), None)
+            if i is not None and all(any(x[1].startswith(n) for x in m[i:]) for n in names): return [next(x[0] for x in m[i:] if x[1].startswith(n)) - m[i][0] for n in names]
+            time.sleep(.5)
+        return [None] * len(names)
+    def note(k, v): res.setdefault(k, []).append(v); print(f"     {k}: {v}", flush=True)
+    def clear(): adb("logcat", "-c"); time.sleep(.3)
+    for r in range(4):
+        stop(); cold(); clear(); sh(f"am start -n {PKG}/.MainActivity"); time.sleep(6); m = marks(); s = next((int(x[1].split()[1]) for x in m if x[1].startswith("app ")), 0); h = next((x[0] for x in m if x[1] == "home"), 0); note("start to home", h - s)
+        if r == 0: continue
+        for name, p in [("5000 files", "many"), ("400 photos", "photos"), ("40 videos", "videos")]:
+            if r == 1: sh(f"su 0 rm -rf /data/data/{PKG}/cache/thumbs"); stop(); sh(f"am start -n {PKG}/.MainActivity"); time.sleep(5)
+            cold(); clear(); go(f"{D}/{p}"); a = took("go", "drawn", "filled"); note(f"{name}, {'first time' if r == 1 else 'later'}: names, pictures", a); shot(f"pace-{p}-{r}"); time.sleep(1)
+            if p != "photos": continue
+            clear(); sh(f"dumpsys gfxinfo {PKG} reset"); [sh(f"input swipe 540 1700 540 500 100") for _ in range(8)]; g = sh(f"dumpsys gfxinfo {PKG} | grep -E 'Janky frames:|50th|90th|99th'"); note("fling over photos", g.replace("\n", " | "))
+        clear(); go(f"{D}/tree"); took("go", "drawn"); clear(); go(f"{D}/many"); note("5000 files, again at once", took("go", "drawn", "filled"))
+        clear(); go(f"{D}/photos/IMG_10003.jpg"); note("open a photo", took("pic", "pic seen")); back(1); clear(); go(f"{D}/long.pdf"); note("open a 400 page PDF", took("pdf", "pdf seen")); back(1)
+        stop(); cold(); sh(f"am start -n {PKG}/.MainActivity"); time.sleep(5); clear(); tap("الصور", exact=True); note("all pictures", took("cat", "drawn", "filled")); back(1)
+        stop(); cold(); clear(); sh(f"am start -n {PKG}/.MainActivity -a com.owlfile.app.GO --es go search"); time.sleep(4); clear(); sh("input text note49"); note("search", took("find", "show", "found")); back(); back()
+        stop(); cold(); clear(); sh(f"am start -n {PKG}/.MainActivity -a com.owlfile.app.GO --es go storage"); note("measure the storage", took("scan", "scanned"))
+    crash("pace"); check("measured", True); import json; json.dump(res, open(f"{OUT}/pace.json", "w"), ensure_ascii=False, indent=1)
+
 def tour():
     fill(); start(False); time.sleep(.9); shot("00-splash"); saw("asks for the permission with a reason", "ادّي الإذن", 25); shot("01-welcome"); tap("ادّي الإذن", roll=False)
     if API >= 30:
