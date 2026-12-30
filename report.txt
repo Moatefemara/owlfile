@@ -1,0 +1,30 @@
+ok   installs
+ok   opens inside an archive
+ok   reads a file in the archive
+ok   unpacked
+ok   saves what was typed
+     ['a.txt', 'خطة الأسبوع.pptx', 'عقد التوريد.pdf', 'ملاحظات الموقع.txt']
+ok   renames, and keeps the ending
+ok   vault: asks to be made
+ok   vault: the file left the folder
+ok   vault: nothing readable inside
+ok   vault: a wrong password is refused
+ok   vault: opens
+ok   vault: gives the file back whole
+ok   packs a folder whole
+ok   computer: address and password show
+ok   computer: a wrong password is refused
+ok   computer: lists the files
+ok   computer: a file arrives whole
+ok   computer: puts a file on the phone
+ok   computer: what it deletes goes to the bin
+ok   computer: can't write once that is switched off
+ok   opens a picture for another app
+ok   takes a shared file
+ok   puts it in the folder
+ok   offers files to other apps
+ok   the choice closes the page
+ok   closed folders are explained
+ok   doors: no crash
+ok   doors: never stuck
+28 ok, 0 failed, 340 s, Android API 35

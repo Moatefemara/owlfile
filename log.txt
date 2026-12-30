@@ -1,0 +1,6 @@
+12-30 12:34:26.129  2713  2713 D CarrierSvcBindHelper: onPackageAdded: com.owlfile.app
+12-30 12:34:26.152  2367  2559 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10209, mPackageName='com.owlfile.app, mAppProcessToken='null'}
+12-30 12:34:26.168  3074  3117 D SessionCommitReceiver: Removing PromiseIcon for package: com.owlfile.app, install reason: 0, alreadyAddedPromiseIcon: false
+12-30 12:34:26.176  2861  2861 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.owlfile.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-30 12:34:26.208  2367  2367 I AppsFilter: interaction: PackageSetting{ad535f3 com.android.microdroid.empty_payload/10204} -> PackageSetting{2a32b0 com.owlfile.app/10209} BLOCKED
+12-30 12:34:26.215  2713  2908 D ImsResolver: maybeAddedImsService, packageName: com.owlfile.app
