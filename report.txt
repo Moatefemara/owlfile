@@ -1,0 +1,18 @@
+ok   installs
+     versionName=1.0
+ok   before: in the bin
+ok   before: in the vault
+ok   installs over 1.0
+     versionName=2.0
+ok   it is the new one
+ok   after: the favourite is still there
+ok   after: the settings are the same
+ok   after: the bin still holds it
+ok   after: and gives it back
+ok   after: the vault opens with the same password
+ok   after: and gives the file back whole
+ok   update: no crash
+ok   update: never stuck
+ok   update: no crash
+ok   update: never stuck
+15 ok, 0 failed, 304 s, Android API 35
