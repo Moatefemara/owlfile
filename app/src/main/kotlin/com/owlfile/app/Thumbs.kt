@@ -58,26 +58,27 @@ object Thumbs {
         val had = mem[k]; if (had != null) return had
         val other = if (b == 160) mem[id + 360] ?: mem[id + 720] else if (b == 360) mem[id + 720] ?: mem[id + 160] else mem[id + 360] ?: mem[id + 160]
         if (hurry || k in none || !busy.add(k, ready)) return other
-        val lane = if (n.fs !== Places.phone) away else when (Type.of(n)) { Type.IMAGE -> still; Type.VIDEO -> films; else -> rest }
-        while (lane.line.size > 140) (lane.line.pollLast() as? Work)?.let { busy.take(it.k) }
-        lane.pool.execute(Work(k, n, b, early)); return other
+        send(Work(k, n, b, early), if (n.fs !== Places.phone) away else still); return other
     }
+    private fun send(w: Work, lane: Lane) { while (lane.line.size > 140) (lane.line.pollLast() as? Work)?.let { busy.take(it.k) }; lane.pool.execute(w) }
     /** A small one to measure, made here and now, away from the screen. */
     fun small(n: Node): Bitmap? { val k = "${n.key}|${n.size}|${n.time}|160"; val f = File(home, sha(k).take(32)); if (f.exists()) BitmapFactory.decodeFile(f.path)?.let { return it }; val b = make(n, 160) {} ?: return null; try { f.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 86, it) } } catch (e: Exception) { f.delete() }; return b }
     fun get(n: Node, px: Int, ready: () -> Unit): Bitmap? = pic(n, px, ready = ready)?.b
     /** Whether a better picture of [n] is still on its way. */
     fun wanted(n: Node, px: Int): Boolean { if (!able(n)) return false; val k = "${n.key}|${n.size}|${n.time}|${step(px)}"; return k !in none && mem[k] == null }
-    private class Work(val k: String, val n: Node, val px: Int, val early: Boolean) : Runnable {
-        override fun run() { try {
+    private class Work(val k: String, val n: Node, val px: Int, val early: Boolean, val known: Boolean = false) : Runnable {
+        override fun run() { var on = false; try {
             val f = File(home, sha(k).take(32)); val keep = n.fs.id != "vault"; val o = BitmapFactory.Options(); if (hard) o.inPreferredConfig = Bitmap.Config.HARDWARE
             var b = if (keep && f.exists()) BitmapFactory.decodeFile(f.path, o)?.also { if (System.currentTimeMillis() - f.lastModified() > 86400_000L) f.setLastModified(System.currentTimeMillis()) } else null
             if (b != null) Ratios.put(n, b.width.toFloat() / b.height)
+            // One that is kept already is only read, however slow it was to make. The slow ones go on in their own line.
+            else if (!known && n.fs === Places.phone && Type.of(n) != Type.IMAGE) { on = true; send(Work(k, n, px, early, true), if (Type.of(n) == Type.VIDEO) films else rest); return }
             else {
                 b = make(n, px) { r -> mem.put(k, Pic(fast(r), true)); val l = busy.look(k); ui.post { l.forEach { it() } } }
                 if (b != null) { Ratios.put(n, b.width.toFloat() / b.height); if (keep) try { f.outputStream().use { s -> @Suppress("DEPRECATION") b!!.compress(if (b!!.hasAlpha()) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 86, s) } } catch (e: Exception) { f.delete() }; b = fast(b!!) }
             }
             if (b != null) mem.put(k, Pic(b, false)) else none.add(k)
-        } catch (e: Throwable) { none.add(k) } finally { busy.done(k) } }
+        } catch (e: Throwable) { none.add(k) } finally { if (!on) busy.done(k) } }
     }
     /** Kept where the screen's own chip reads it, so that scrolling has nothing to carry over. */
     private fun fast(b: Bitmap): Bitmap = if (!hard || b.config == Bitmap.Config.HARDWARE) b else b.copy(Bitmap.Config.HARDWARE, false)?.also { b.recycle() } ?: b
