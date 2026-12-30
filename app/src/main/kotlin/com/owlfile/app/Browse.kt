@@ -24,7 +24,7 @@ class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a)
     val title get() = Places.title(loc)
 
     fun go(to: Loc, from: RectF? = null, back: Boolean = false, at: Int = 0) {
-        if (to == loc) { list.top(); return }; if (!back) { past.add(loc to list.scroll); if (past.size > 60) past.removeAt(0) }
+        if (to == loc) { list.top(); return }; Pace.mark("go ${to.name}"); if (!back) { past.add(loc to list.scroll); if (past.size > 60) past.removeAt(0) }
         val old = loc; loc = to; Safebox.secure(a); list.clear(); if (kind == Kind.FULL) Places.went(to); load(true, at, from, back); if (old.fs is ArcFs && old.fs !== to.fs && past.none { it.first.fs === old.fs }) (old.fs as ArcFs).close()
     }
     /** One step back, or up when there is nowhere to go back to. */

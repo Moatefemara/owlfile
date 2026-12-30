@@ -53,7 +53,7 @@ val cats get() = listOf(Cat("image", R.drawable.ic_image, t("الصور", "Pictu
 /** All of one kind, wherever it lies. */
 class CatPage(a: Host, private val c: Cat) : ListPage(a, c.name) {
     private var whole: List<Node> = emptyList(); private var only: String? = null; private val chips = LinearLayout(a)
-    override fun begin() { if (c.id == "image" || c.id == "video") list.mode(3) else list.mode(1); top.addView(Slide(a).apply { isHorizontalScrollBarEnabled = false; addView(chips); setPadding(a.dp(14), 0, a.dp(14), a.dp(6)); clipToPadding = false }); load(true) }
+    override fun begin() { Pace.mark("cat"); if (c.id == "image" || c.id == "video") list.mode(3) else list.mode(1); top.addView(Slide(a).apply { isHorizontalScrollBarEnabled = false; addView(chips); setPadding(a.dp(14), 0, a.dp(14), a.dp(6)); clipToPadding = false }); load(true) }
     private fun load(fresh: Boolean) { later({ if (c.id == "recent") Media.recent(400) else Media.of(c.types) }) { whole = it; if (it.isEmpty()) say(t("مفيش حاجة من النوع ده على الموبايل.", "Nothing of this kind on the phone.")) else none.removeAllViews(); draw(); lay(fresh) } }
     private fun group(n: Node): String = if (c.types.size > 1) when (Type.of(n)) { Type.PDF -> "PDF"; Type.WORD -> "Word"; Type.SHEET -> "Excel"; Type.SLIDES -> "PowerPoint"; Type.TEXT -> t("نصوص", "Text"); else -> t("كتب", "Books") } else if (c.id == "draw") n.ext.uppercase() else Places.title(n.loc.up)
     private fun draw() { chips.removeAllViews(); val g = whole.groupBy { group(it) }.entries.sortedByDescending { it.value.size }.take(20); if (g.size < 2) return; fun add(s: String, k: String?) = chips.addView(a.chip(s, only == k) { only = k; draw(); lay(true) }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = a.dp(7) })
@@ -94,7 +94,7 @@ class HomePage(a: Host) : Screen(a) {
     }
     private fun net(k: String) { later({ Places.loc(k) }, { a.snack(Words.fail(it)) }) { l -> if (l != null) (a as MainActivity).go(l) else a.snack(t("المكان ده مش موجود دلوقتي.", "That place isn't here now.")) } }
     private fun tile(n: Node, s: String, f: () -> Unit) = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL; addView(Icon1(a, n), LinearLayout.LayoutParams(a.dp(74), a.dp(74))); addView(a.text(s, 12, K.TEXT, 500, 1).free().mid(), LinearLayout.LayoutParams(a.dp(80), -2).apply { topMargin = a.dp(6) }); pad(5, 6); background = a.press(K.CLEAR, 16); tap(s, f); springy() }
-    override fun shown() { view; draw(); eye.wake(520) }
+    override fun shown() { view; draw(); eye.wake(520); if (Pace.on) view.post { Pace.mark("home") } }
     override fun changed(l: kotlin.collections.Set<Loc>) { if (view.isShown) draw() }
     override fun finished(r: Run) { if (view.isShown) ui.postDelayed({ if (view.isShown) draw() }, 900) }
 }

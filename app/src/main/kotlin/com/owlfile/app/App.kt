@@ -33,8 +33,11 @@ fun <T> later(work: (Task) -> T, fail: (com.owlfile.core.Fail) -> Unit = {}, don
     return k
 }
 
+/** Times of what the owner waits for, written down only while a test asks for them. */
+object Pace { val on = android.util.Log.isLoggable("owlpace", android.util.Log.DEBUG); fun mark(s: String) { if (on) android.util.Log.d("owlpace", "${android.os.SystemClock.uptimeMillis()} $s") } }
+
 class App : Application() {
-    override fun onCreate() { super.onCreate(); setUp(this) }
+    override fun onCreate() { super.onCreate(); Pace.mark("app " + android.os.Process.getStartUptimeMillis()); setUp(this) }
     override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); K.set(this) }
 
     companion object {

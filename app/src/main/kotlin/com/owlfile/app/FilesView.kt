@@ -85,10 +85,11 @@ class FilesView(ctx: Context) : View(ctx) {
     private val hear = Runnable { if (isAttachedToWindow) parent?.notifySubtreeAccessibilityStateChanged(this, this, AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE) }
     /** A screen reader keeps what it was told, so it has to hear that other rows are here now. */
     private fun heard() { if (readers?.isEnabled != true) return; removeCallbacks(hear); postDelayed(hear, 150) }
+    private var first = false; private var full = false; private var lacks = 0
     fun show(l: List<Any>, fresh: Boolean, at: Int = 0) { heard()
         if (!fresh) remember() else { old.clear(); fling.abortAnimation(); scroll = 0 }
         if (!fresh && old.isNotEmpty()) { val k = HashSet<String>(l.size * 2); for (x in l) if (x is Node) k.add(x.key); ghosts = old.filterKeys { it !in k }.values.toList() } else ghosts = emptyList()
-        said.clear(); items = l; place(); if (fresh) { scroll = at.coerceIn(0, most()); picked.clear(); swiped = null } else { scroll = scroll.coerceIn(0, most()); if (picked.isNotEmpty()) { val m = HashMap<String, Node>(); for (x in l) if (x is Node) m[x.key] = x; val was = picked.size; val keep = picked.keys.filter { it in m }; val now = keep.map { it to m[it]!! }; picked.clear(); picked.putAll(now); if (picked.size != was) owner?.picked() } }
+        if (fresh && l.isNotEmpty()) { first = true; full = true }; if (l.isNotEmpty()) Pace.mark("show ${l.size}"); said.clear(); items = l; place(); if (fresh) { scroll = at.coerceIn(0, most()); picked.clear(); swiped = null } else { scroll = scroll.coerceIn(0, most()); if (picked.isNotEmpty()) { val m = HashMap<String, Node>(); for (x in l) if (x is Node) m[x.key] = x; val was = picked.size; val keep = picked.keys.filter { it in m }; val now = keep.map { it to m[it]!! }; picked.clear(); picked.putAll(now); if (picked.size != was) owner?.picked() } }
         rise = fresh; play(if (fresh) 340 else 300); sendAccessibilityEvent(AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED); owner?.scrolled(scroll)
     }
     fun mode(m: Int) { val n = m.coerceIn(0, 4); if (n == mode) return; if (leaning) { leaning = false; dropPush() }; ghosts = emptyList(); val keep = first(scroll + above + 1f).coerceAtMost(max(0, items.size - 1)); remember(); mode = n; rise = false; place(); if (items.isNotEmpty()) scroll = (top[keep] - above).coerceIn(0, most()); if (scroll < above) scroll = if (keep == 0) 0 else scroll; play(320); buzz(); owner?.modeChanged(n) }
@@ -204,7 +205,7 @@ class FilesView(ctx: Context) : View(ctx) {
     private fun title(n: Node) = if (n.dir) Places.known(n.loc) ?: n.name else n.name
 
     override fun onDraw(c: Canvas) {
-        c.save(); if (pull > 0) { val f = min(1f, pull / (66 * d)); art.folder(c, width / 2f - 21 * d, above + pull / 2 - 20 * d, 42 * d, f, 0, (255 * f).toInt()); c.translate(0f, pull) }
+        lacks = 0; c.save(); if (pull > 0) { val f = min(1f, pull / (66 * d)); art.folder(c, width / 2f - 21 * d, above + pull / 2 - 20 * d, 42 * d, f, 0, (255 * f).toInt()); c.translate(0f, pull) }
         val a = scroll.toFloat(); var i = first(a)
         if (go < 1) for (o in ghosts) { val v = o.second; draw(c, o.first, v, (1 - go * 1.6f).coerceIn(0f, 1f), -1, v.y, .9f + .1f * (1 - go)) }
         var row = 0
@@ -222,7 +223,7 @@ class FilesView(ctx: Context) : View(ctx) {
             }
             i++
         }
-        c.restore(); bar(c)
+        c.restore(); bar(c); if (first && items.isNotEmpty()) { first = false; Pace.mark("drawn") }; if (full && lacks == 0 && items.isNotEmpty()) { full = false; Pace.mark("filled") }
     }
 
     private fun draw(c: Canvas, n: Node, v: Vis, alpha: Float, i: Int, y: Float, grow: Float, words: Float = 1f) {
@@ -233,7 +234,7 @@ class FilesView(ctx: Context) : View(ctx) {
         if (on || pr > 0 || hot || fl > 0 || dx != 0f) { val q = 4 * d; box.set(v.x + (if (grid) 2 * d else 2 * d), y + 1.5f * d, v.x + v.w - 2 * d, y + v.h - 1.5f * d); p.style = Paint.Style.FILL; p.color = if (dx != 0f) K.BG else if (on) K.PICK else fade(K.PICK, max(pr * .8f, max(fl, if (hot) open else 0f))); p.alpha = (Color.alpha(p.color) * alpha).toInt(); val r = (if (grid) 16 else 18) * d; c.drawRoundRect(box, r, r, p)
             if (hot) { p.style = Paint.Style.STROKE; p.strokeWidth = 2 * d; p.color = fade(K.MAIN, open * alpha); c.drawRoundRect(box, r, r, p) } }
         val s = v.s * (if (on && grid) .86f else 1 - pr * .05f); val ix = v.ix + (v.s - s) / 2; val iy = v.iy + (v.s - s) / 2
-        val th = Thumbs.get(n, v.s.toInt()) { invalidate() }; val still = go >= 1f && pr == 0f && !hot && !(on && grid)
+        val th = Thumbs.get(n, v.s.toInt()) { invalidate() }; if (Pace.on && full && th == null && Thumbs.able(n)) lacks++; val still = go >= 1f && pr == 0f && !hot && !(on && grid)
         if (grid && mode >= 3 && n.dir) { val k = s * .8f; art.node(c, n, ix + (s - k) / 2, iy + (s - k) / 2, k, if (hot) open else pr * .55f, a, still = still) } else if (grid && !n.dir && th == null) { val k = s * .78f; art.node(c, n, ix + (s - k) / 2, iy + (s - k) / 2, k, 0f, a, still = still) } else art.node(c, n, ix, iy, s, if (hot) open else pr * .55f, a, th, still = still)
         if (on || alwaysPick) { val r = 10.5f * d; val bx = if (rtl) ix + s - r * .55f else ix + r * .55f; val by = iy + s - r * .55f; val ex = if (grid) (if (rtl) ix + s - r * 1.2f else ix + r * 1.2f) else bx; val ey = if (grid) iy + r * 1.2f else by; p.style = Paint.Style.FILL; p.color = fade(K.BG, alpha); c.drawCircle(ex, ey, r + 2 * d, p); if (on) { p.color = fade(K.MAIN, alpha); c.drawCircle(ex, ey, r, p); art.glyph(c, R.drawable.ic_check, ex, ey, r * 1.5f, K.ON, a) } else { p.style = Paint.Style.STROKE; p.strokeWidth = 1.5f * d; p.color = fade(K.DIM, alpha); c.drawCircle(ex, ey, r - d, p) } }
         val ta = (a * words).toInt(); val ww = v.tw.toInt()
