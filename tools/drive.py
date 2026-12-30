@@ -115,14 +115,15 @@ def probe():
     print("     found", find("وارد", exact=True) is not None, flush=True); tap("وارد", exact=True); print("     inside", words().replace("\n", " | "), flush=True); shot("inside")
     sh(f"echo x > {SD}/وارد/ورقة.txt"); time.sleep(3); print("     a file made meanwhile", words().replace("\n", " | "), flush=True)
 
-def photos(n):
+def photos(n, of=()):
     """Big pictures the way a phone's camera writes them: twelve million points, and a small picture of itself inside."""
     from PIL import Image, ImageDraw, ImageFilter
     import io, random, struct; os.makedirs("made12", exist_ok=True)
     for k in range(n):
         r = random.Random(k); im = Image.effect_noise((1000, 750), 60).convert("RGB").resize((4000, 3000), Image.BILINEAR); d = ImageDraw.Draw(im)
         for _ in range(60): x, y = r.randrange(4000), r.randrange(3000); g = r.randrange(256); d.ellipse([x, y, x + r.randrange(900), y + r.randrange(900)], fill=(g, g, g))
-        im = Image.blend(im, Image.effect_noise((4000, 3000), 40).convert("RGB"), .25); t = io.BytesIO(); im.resize((512, 384)).save(t, "JPEG", quality=80); t = t.getvalue(); b = io.BytesIO(); im.save(b, "JPEG", quality=88); b = b.getvalue()
+        if of: im = Image.open(of[k % len(of)]).convert("RGB"); im = im.crop((0, 0, im.width, im.width * 3 // 4)).resize((4000, 3000), Image.LANCZOS)
+        im = Image.blend(im, Image.effect_noise((4000, 3000), 40).convert("RGB"), .07 if of else .25); t = io.BytesIO(); im.resize((512, 384)).save(t, "JPEG", quality=80); t = t.getvalue(); b = io.BytesIO(); im.save(b, "JPEG", quality=96 if of else 88); b = b.getvalue()
         e = lambda tag, typ, cnt, v: struct.pack("<HHII", tag, typ, cnt, v)
         ifd0 = struct.pack("<H", 1) + e(0x112, 3, 1, 1) + struct.pack("<I", 26); ifd1 = struct.pack("<H", 3) + e(0x103, 3, 1, 6) + e(0x201, 4, 1, 26 + 42) + e(0x202, 4, 1, len(t)) + struct.pack("<I", 0)
         x = b"Exif\0\0" + b"II*\0" + struct.pack("<I", 8) + ifd0 + ifd1 + t; open(f"made12/{k}.jpg", "wb").write(b[:2] + b"\xff\xe1" + struct.pack(">H", len(x) + 2) + x + b[2:])
@@ -176,7 +177,7 @@ def pages(f):
     return len(re.findall(rb"/Type\s*/Page[^s]", b" ".join(more) + b" "))
 def fresh():
     """What is new in the second version: the ways to look, the gestures, and the cleaning."""
-    allow(); fill(); photos(3); [adb("push", f"made12/{k}.jpg", f"{SD}/DCIM/Camera/IMG_2026120{k + 1}_10000{k}.jpg") for k in range(3)]; adb("push", "made12/0.jpg", f"{SD}/DCIM/Camera/IMG_20261201_100009.jpg")
+    allow(); fill(); photos(3, sorted(os.path.join(r, f) for r, _, l in os.walk("samples/DCIM") for f in l if f.endswith(".jpg"))[1::3]); [adb("push", f"made12/{k}.jpg", f"{SD}/DCIM/Camera/IMG_2026120{k + 1}_10000{k}.jpg") for k in range(3)]; adb("push", "made12/0.jpg", f"{SD}/DCIM/Camera/IMG_20261201_100009.jpg")
     old = "touch -t 202601011200"; sh(f"cd {SD}; mkdir -p 'فاضي خالص' Download DCIM/.thumbnails Pictures/Screenshots; dd if=/dev/urandom of=Download/film.mp4.crdownload bs=1048576 count=30; dd if=/dev/urandom of=DCIM/.thumbnails/9.jpg bs=1024 count=900; dd if=/dev/urandom of='Download/كتاب قديم.pdf' bs=1024 count=5000; {old} Download/film.mp4.crdownload DCIM/.thumbnails/9.jpg 'Download/كتاب قديم.pdf'"); sh("content call --uri content://media --method scan_volume --arg external_primary" if API >= 29 else f"for f in {SD}/DCIM/Camera/*; do am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$f > /dev/null; done", 180)
     start(); time.sleep(4); shot("n01-home"); into(); shot("n02-files")
     # ways to look
