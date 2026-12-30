@@ -47,7 +47,7 @@ object Thumbs {
         val pool = ThreadPoolExecutor(n, n, 5, TimeUnit.SECONDS, line) { r -> Thread(r, "owl-$name").apply { priority = 4; isDaemon = true } }.apply { allowCoreThreadTimeOut(true) }
     }
     private val cores = Runtime.getRuntime().availableProcessors()
-    private val still = Lane((cores - 2).coerceIn(3, 6), "thumb"); private val films = Lane(if (cores > 4) 3 else 2, "film"); private val rest = Lane(2, "cover"); private val away = Lane(2, "far")
+    private val still = Lane((cores - 2).coerceIn(3, 6), "thumb"); private val films = Lane(if (cores > 4) 4 else 3, "film"); private val rest = Lane(2, "cover"); private val away = Lane(2, "far")
     private val home by lazy { File(App.me.cacheDir, "thumbs").apply { mkdirs() } }
     private val kinds = setOf(Type.IMAGE, Type.VIDEO, Type.AUDIO, Type.APK, Type.PDF)
     fun able(n: Node) = Opt.thumbs && !n.dir && n.size > 0 && Type.of(n) in kinds && n.ext != "svg" && n.ext != "psd" && (n.fs === Places.phone || Type.of(n) == Type.IMAGE && (n.fs.id == "vault" || n.fs.id.startsWith("saf") && n.size < 40L shl 20 || n.fs.id.startsWith("net") && n.size < 6L shl 20))
