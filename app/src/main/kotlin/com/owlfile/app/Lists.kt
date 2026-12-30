@@ -21,12 +21,13 @@ object Lists {
 
     // Large folders are remembered on the disk too, for the first look after the app was closed.
     private fun file(l: Loc) = File(home, sha(l.key).take(24))
-    fun old(l: Loc): List<Node>? = if (l.fs !== Places.phone) null else try {
-        DataInputStream(BufferedInputStream(FileInputStream(file(l)), 65536)).use { i -> if (i.readInt() != 2) return null; val n = i.readInt(); val out = ArrayList<Node>(n); for (k in 0 until n) { val s = i.readUTF(); val f = i.readByte().toInt(); out.add(Node(l.fs, join(l.path, s), f and 1 != 0, i.readLong(), i.readLong(), f and 2 != 0)) }; out }
+    /** What was kept, and the order it is in. */
+    fun old(l: Loc): Pair<String, List<Node>>? = if (l.fs !== Places.phone) null else try {
+        DataInputStream(BufferedInputStream(FileInputStream(file(l)), 65536)).use { i -> if (i.readInt() != 3) return null; val how = i.readUTF(); val n = i.readInt(); val out = ArrayList<Node>(n); for (k in 0 until n) { val s = i.readUTF(); val f = i.readByte().toInt(); out.add(Node(l.fs, join(l.path, s), f and 1 != 0, i.readLong(), i.readLong(), f and 2 != 0)) }; how to out }
     } catch (e: Exception) { null }
-    fun save(l: Loc, raw: List<Node>) {
+    fun save(l: Loc, raw: List<Node>, how: String) {
         if (l.fs !== Places.phone) return; val f = file(l); if (raw.size < 200) { if (f.exists()) f.delete(); return }
-        try { val t = File(home, f.name + ".t" + Thread.currentThread().id); DataOutputStream(BufferedOutputStream(FileOutputStream(t), 65536)).use { o -> o.writeInt(2); o.writeInt(raw.size); for (n in raw) { o.writeUTF(n.name); o.writeByte((if (n.dir) 1 else 0) or (if (n.link) 2 else 0)); o.writeLong(n.size); o.writeLong(n.time) } }; t.renameTo(f) } catch (e: Exception) { f.delete() }
+        try { val t = File(home, f.name + ".t" + Thread.currentThread().id); DataOutputStream(BufferedOutputStream(FileOutputStream(t), 65536)).use { o -> o.writeInt(3); o.writeUTF(how); o.writeInt(raw.size); for (n in raw) { o.writeUTF(n.name); o.writeByte((if (n.dir) 1 else 0) or (if (n.link) 2 else 0)); o.writeLong(n.size); o.writeLong(n.time) } }; t.renameTo(f) } catch (e: Exception) { f.delete() }
     }
     fun tidy() { val l = home.listFiles() ?: return; if (l.size > 200) l.map { it to it.lastModified() }.sortedBy { it.second }.take(l.size - 120).forEach { it.first.delete() } }
 }

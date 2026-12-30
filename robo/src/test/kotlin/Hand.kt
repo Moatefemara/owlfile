@@ -12,6 +12,12 @@ import java.io.File
 import java.time.Duration
 import java.util.concurrent.TimeUnit
 
+/** The pretend system finds every file, even one that isn't there. The real one says so. */
+@Implements(className = "libcore.io.Linux", isInAndroidSdk = false) class RealOs : ShadowLinux() {
+    private fun there(p: String) { if (!File(p).exists()) throw android.system.ErrnoException("lstat", android.system.OsConstants.ENOENT) }
+    @Implementation override fun lstat(p: String): android.system.StructStat { there(p); return super.stat(p) }
+    @Implementation override fun stat(p: String): android.system.StructStat { there(p); return super.stat(p) }
+}
 @Implements(android.os.Environment::class) class AllFiles : ShadowEnvironment() { companion object { @JvmStatic @Implementation fun isExternalStorageManager() = on; @JvmField var on = true } }
 
 /** The app on a pretend phone, used the way a person would: find words, press, hold, drag, look. */

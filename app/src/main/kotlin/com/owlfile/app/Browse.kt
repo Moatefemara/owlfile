@@ -59,13 +59,13 @@ class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a)
         task = later({ k ->
             fun early(l: List<Node>) { if (!k.stopped) ui.post { if (!k.stopped && here == loc && wish != null) present(l, false) } }
             val fs = here.fs; val raw = if (fs is LocalFs) {
-                if (first && plain) Lists.old(here)?.let { early(order.sort(fine(it))) }
+                if (first && plain) Lists.old(here)?.let { (h, x) -> Pace.mark("kept"); early(if (h == how) fine(x) else order.sort(fine(x))) }
                 val names = fs.names(here.path)
                 // In a crowded folder the first screenful is asked about first, and shown while the rest is still being read.
                 if (first && plain && names.size > 350 && k0.by == 0 && wish != null) { val guess = names.filter { seen(it, true) }.map { Node(fs, join(here.path, it), extOf(it).isEmpty(), BARE, 0) }; val a1 = order.sort(guess); val n1 = 70; val top = fs.looks(here.path, a1.take(n1).map { it.name }).associateBy { it.name }; val a2 = a1.mapNotNull { x -> if (x.name in top) top[x.name] else x }; early(if (a2.take(n1).any { x -> x.dir != extOf(x.name).isEmpty() }) order.sort(a2) else a2) }
                 fs.looks(here.path, names.asList())
             } else fs.list(here.path)
-            k.check(); val l = order.sort(fine(raw)); if (plain) { val was = Lists.raw(here); Lists.keep(here, raw, how, l); if (raw.size >= 200 && (was == null || was.size != raw.size || was != raw)) later({ Lists.save(here, raw) }) }; l
+            k.check(); val l = order.sort(fine(raw)); if (plain) { val was = Lists.raw(here); Lists.keep(here, raw, how, l); if (raw.size >= 200 && (was == null || was.size != raw.size || was != raw)) later({ Lists.save(here, order.sort(raw), how) }) }; l
         }, { f -> if (here == loc) { ui.removeCallbacks(slow); wish = null; list.loading = false; Lists.forget(here); broken(f) } }) { l -> if (here == loc) present(l, true) }
     }
     /** Puts files on the screen: as a new folder the first time, and as a change of it after that. */

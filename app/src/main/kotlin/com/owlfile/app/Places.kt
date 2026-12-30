@@ -35,11 +35,13 @@ object Places {
         private fun card(p: String): Pair<SafFs, String>? = cards.entries.firstOrNull { p == it.key || p.startsWith(it.key + "/") }?.let { it.value to p.removePrefix(it.key).ifEmpty { "/" } }
         private fun shut(p: String): Boolean = Build.VERSION.SDK_INT < 30 && volumes.any { !it.main && it.top.fs === this && (p == it.top.path || p.startsWith(it.top.path + "/")) }
         private inline fun <T> door(p: String, plain: () -> T, card: (SafFs, String) -> T): T { val c = card(p); return if (c != null) card(c.first, c.second) else if (shut(p)) throw Fail(Why.DENIED, p, null, "card") else plain() }
-        /** One short question to the system, without Java's longer way round. */
-        override fun look(path: String): Node? = try {
+        /** One short question to the system, without Java's longer way round. Java's own answer drops the parts of a second on older phones, so both ways in must be this one, or a file looks changed when it is not. */
+        private fun ask(path: String): Node {
             var s = android.system.Os.lstat(path); val link = android.system.OsConstants.S_ISLNK(s.st_mode); if (link) try { s = android.system.Os.stat(path) } catch (e: android.system.ErrnoException) { }
-            val dir = android.system.OsConstants.S_ISDIR(s.st_mode); Node(this, path, dir, if (dir && !link) 0 else s.st_size, if (Build.VERSION.SDK_INT >= 27) s.st_mtim.tv_sec * 1000 + s.st_mtim.tv_nsec / 1_000_000 else s.st_mtime * 1000, link)
-        } catch (e: android.system.ErrnoException) { null }
+            val dir = android.system.OsConstants.S_ISDIR(s.st_mode); return Node(this, path, dir, if (dir && !link) 0 else s.st_size, if (Build.VERSION.SDK_INT >= 27) s.st_mtim.tv_sec * 1000 + s.st_mtim.tv_nsec / 1_000_000 else s.st_mtime * 1000, link)
+        }
+        override fun look(path: String): Node? = try { ask(path) } catch (e: android.system.ErrnoException) { null }
+        override fun stat(path: String): Node? = try { ask(path) } catch (e: android.system.ErrnoException) { if (e.errno == android.system.OsConstants.ENOENT || e.errno == android.system.OsConstants.ENOTDIR) null else super.stat(path) }
         override fun write(path: String, append: Boolean, size: Long): Out = door(path, { super.write(path, append, size) }) { f, p -> f.write(p, append, size) }
         override fun mkdir(path: String) = door(path, { super.mkdir(path) }) { f, p -> f.mkdir(p) }
         override fun remove(path: String) = door(path, { super.remove(path) }) { f, p -> f.remove(p) }

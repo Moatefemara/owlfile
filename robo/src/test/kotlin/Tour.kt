@@ -7,7 +7,7 @@ import java.io.File
 import java.nio.file.Files as JFiles
 
 /** Walks through every screen and keeps a picture of each. */
-@RunWith(RobolectricTestRunner::class) @Config(sdk = [36], qualifiers = "ar-rEG-w411dp-h891dp-xhdpi", shadows = [AllFiles::class])
+@RunWith(RobolectricTestRunner::class) @Config(sdk = [36], qualifiers = "ar-rEG-w411dp-h891dp-xhdpi", shadows = [AllFiles::class, RealOs::class])
 class Tour {
     private val home = JFiles.createTempDirectory("phone").toFile()
     private fun fill() { fun f(p: String, n: Int, days: Int = 0) { val x = File(home, p); x.parentFile!!.mkdirs(); x.writeBytes(ByteArray(n) { (it * 31).toByte() }); x.setLastModified(System.currentTimeMillis() - days * 86400_000L) }
@@ -25,4 +25,8 @@ class Tour {
     /** Work that is over before Android has started the service for it. Stopping there closes the whole app. */
     @Test fun quick() { fill(); val h = Hand(home); h.open(); h.idle(600); val c = org.robolectric.Robolectric.buildService(Worker::class.java).create(); val s = org.robolectric.Shadows.shadowOf(c.get()); Worker.refresh(); Assert.assertFalse("stopped before its start", s.isStoppedBySelf)
         c.startCommand(0, 7); Assert.assertTrue(s.isStoppedBySelf); Assert.assertEquals(7, s.stopSelfId); c.destroy() }
+    /** The buttons under a selection work on all of it, however it grew. */
+    @Test fun several() { fill(); val h = Hand(home); h.open(); h.idle(2600); h.tap("ملفاتي"); val (x, y) = h.at("notes.txt"); h.touchAt(x, y, 600); h.file("backup.zip"); h.file("Plan (1).dxf"); h.tap("للسلة"); h.done(); h.idle(600); for (n in listOf("notes.txt", "backup.zip", "Plan (1).dxf")) Assert.assertFalse("$n should be in the bin", File(home, n).exists()); Assert.assertTrue(File(home, "عقد التوريد.pdf").exists())
+        h.tap("تراجع"); h.done(); h.idle(600); for (n in listOf("notes.txt", "backup.zip", "Plan (1).dxf")) Assert.assertTrue("$n should be back", File(home, n).exists())
+        val (p, q) = h.at("notes.txt"); h.touchAt(p, q, 600); h.file("backup.zip"); h.file("notes.txt"); h.file("Plan (1).dxf"); h.tap("نقل"); h.idle(500); h.file("صور الفرح"); h.tap("انقل هنا"); h.done(); h.idle(600); Assert.assertEquals(setOf("Plan (1).dxf", "backup.zip"), File(home, "صور الفرح").list()!!.toSet()); Assert.assertTrue(File(home, "notes.txt").exists()); h.away() }
 }

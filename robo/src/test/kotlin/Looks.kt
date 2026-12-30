@@ -8,7 +8,7 @@ import java.io.File
 import java.nio.file.Files as JFiles
 
 /** The same screens in other shapes: light, on its side, large letters, English, and the questions that work can ask. */
-@RunWith(RobolectricTestRunner::class) @Config(sdk = [36], qualifiers = "ar-rEG-w411dp-h891dp-xhdpi", shadows = [AllFiles::class])
+@RunWith(RobolectricTestRunner::class) @Config(sdk = [36], qualifiers = "ar-rEG-w411dp-h891dp-xhdpi", shadows = [AllFiles::class, RealOs::class])
 class Looks {
     private val home = JFiles.createTempDirectory("phone").toFile().also { File("/tmp/samples").copyRecursively(it, true); File("/tmp/samples").walk().forEach { f -> File(it, f.relativeTo(File("/tmp/samples")).path).setLastModified(f.lastModified()) } }
     @Test fun light() { Opt.theme = 2; val h = Hand(home); h.open(); h.idle(2600); h.shot("40-l-home"); h.tap("ملفاتي"); h.idle(700); h.file("DCIM"); h.file("Camera"); h.idle(1500); h.a.files.now().list.mode(3); h.idle(1500); h.shot("41-l-grid"); val (x, y) = h.at("IMG_20261210_091040.jpg"); h.touchAt(x, y, 700); h.shot("42-l-pick"); h.tap("المزيد"); h.idle(500); h.shot("43-l-menu"); h.tap("التفاصيل"); h.idle(700); h.shot("44-l-about"); h.away() }
@@ -19,7 +19,7 @@ class Looks {
 }
 
 /** Every way to look at files, and every thing a held file can do. */
-@RunWith(RobolectricTestRunner::class) @Config(sdk = [36], qualifiers = "ar-rEG-w411dp-h891dp-xhdpi", shadows = [AllFiles::class])
+@RunWith(RobolectricTestRunner::class) @Config(sdk = [36], qualifiers = "ar-rEG-w411dp-h891dp-xhdpi", shadows = [AllFiles::class, RealOs::class])
 class Ways {
     private val home = JFiles.createTempDirectory("phone").toFile().also { File("/tmp/samples").copyRecursively(it, true); File("/tmp/samples").walk().forEach { f -> File(it, f.relativeTo(File("/tmp/samples")).path).setLastModified(f.lastModified()) } }
     @Test fun all() { val h = Hand(home); h.open(); h.idle(1600); h.tap("ملفاتي"); h.idle(500); h.shot("60-root"); val p = h.a.files.now(); h.tap("طريقة العرض"); h.idle(500); h.shot("61-look"); h.tap("جدول"); h.idle(500); h.back(); h.shot("62-table"); h.tap("طريقة العرض"); h.tap("شجرة"); h.back(); h.idle(300)
@@ -31,7 +31,7 @@ class Ways {
 }
 
 /** Cleaning, comparing, and what fans out of the round button. */
-@RunWith(RobolectricTestRunner::class) @Config(sdk = [36], qualifiers = "ar-rEG-w411dp-h891dp-xhdpi", shadows = [AllFiles::class])
+@RunWith(RobolectricTestRunner::class) @Config(sdk = [36], qualifiers = "ar-rEG-w411dp-h891dp-xhdpi", shadows = [AllFiles::class, RealOs::class])
 class Cleaning {
     private val home = JFiles.createTempDirectory("phone").toFile().also { File("/tmp/samples").copyRecursively(it, true) }
     private fun put(p: String, days: Int, kb: Int) = File(home, p).apply { parentFile!!.mkdirs(); writeBytes(kotlin.random.Random(p.hashCode()).nextBytes(kb * 1024)); setLastModified(System.currentTimeMillis() - days * 86400_000L) }
