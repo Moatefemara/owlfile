@@ -223,7 +223,7 @@ class FilesView(ctx: Context) : View(ctx) {
             }
             i++
         }
-        c.restore(); bar(c); if (first && items.isNotEmpty()) { first = false; Pace.mark("drawn") }; if (full && lacks == 0 && items.isNotEmpty()) { full = false; Pace.mark("filled") }
+        c.restore(); bar(c); if (first && items.isNotEmpty()) { first = false; Pace.mark("drawn") }; if (full && lacks == 0 && go >= 1f && items.isNotEmpty()) { full = false; Pace.mark("filled") }
     }
 
     private fun draw(c: Canvas, n: Node, v: Vis, alpha: Float, i: Int, y: Float, grow: Float, words: Float = 1f) {
