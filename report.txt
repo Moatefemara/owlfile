@@ -1,0 +1,19 @@
+ok   installs
+ok   asks for the permission with a reason
+ok   the phone's page opens
+ok   home after the permission
+ok   latest files are on the home page
+ok   the phone's folders
+ok   goes into a folder
+ok   drawings
+ok   pdf shows its page
+ok   pictures listed
+ok   finds the repeated files
+ok   shows the address
+ok   light theme
+ok   English
+ok   Arabic again
+ok   upright again
+ok   tour: no crash
+ok   tour: never stuck
+18 ok, 0 failed, 442 s, Android API 35
