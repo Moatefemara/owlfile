@@ -129,7 +129,7 @@ open class LocalFs(id: String = "file", private val roots: () -> List<String> = 
     /** Size and date of one of them. The phone's side has a shorter way to ask. */
     open fun look(path: String): Node? = stat(path)
     /** Asking for the size and date is the slow part on Android, and answers come back side by side. */
-    fun looks(path: String, names: List<String>): List<Node> { val out = arrayOfNulls<Node>(names.size); Together.each(names.size) { i -> out[i] = try { look(join(path, names[i])) } catch (e: IOException) { null } }; return out.filterNotNull() }
+    fun looks(path: String, names: List<String>, hands: Int = 8): List<Node> { val out = arrayOfNulls<Node>(names.size); Together.each(names.size, hands) { i -> out[i] = try { look(join(path, names[i])) } catch (e: IOException) { null } }; return out.filterNotNull() }
     override fun list(path: String): List<Node> = looks(path, names(path).asList())
 
     override fun stat(path: String): Node? = wrap(path) {
