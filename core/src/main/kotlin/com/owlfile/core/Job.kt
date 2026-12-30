@@ -290,8 +290,7 @@ class Transfer(
                     try { o.sync() } catch (e: IOException) { unsure = true; throw e }
                 } }
             } catch (e: IOException) { aside?.back(); throw e }
-            val now = n.fs.stat(n.path)
-            if (n.size >= 0 && (now == null || now.size != n.size || now.time != n.time)) throw Fail(Why.CHANGED, n.path)
+            if (n.size >= 0 && !steady(n, part)) throw Fail(Why.CHANGED, n.path)
             val got = fs.stat(part.path); if (got == null || (n.size >= 0 && got.size != n.size)) throw Fail(Why.VERIFY, target.path)
             if (move || verify || have > 0) {
                 enter(Phase.CHECKING)
@@ -314,9 +313,9 @@ class Transfer(
     }
 
     private fun removeSource(n: Node, target: Loc) {
-        val now = n.fs.stat(n.path) ?: return
+        n.fs.stat(n.path) ?: return
         val copy = target.stat() ?: throw Fail(Why.VERIFY, target.path)
-        if (now.size != n.size || now.time != n.time || (n.size >= 0 && copy.size != n.size)) throw Fail(Why.CHANGED, n.path)
+        if (n.size >= 0 && copy.size != n.size || !steady(n, target)) throw Fail(Why.CHANGED, n.path)
         n.fs.remove(n.path); touched.add(n.loc)
     }
 
@@ -330,6 +329,14 @@ class Transfer(
         val s = t.up.child(".owl-old-" + newId()); fs.rename(t.path, s.path); return Aside(t, s, null)
     }
 
+    /**
+     * Whether [n] is still what it was when [copy] was made of it. Android may set the time of a file that was only just written a moment later,
+     * so another time alone is no change: then the two are held against each other, byte by byte.
+     */
+    private fun steady(n: Node, copy: Loc): Boolean {
+        repeat(3) { val now = n.fs.stat(n.path) ?: return false; if (now.size != n.size) return false; if (now.time == n.time) return true; if (!same(n.loc, copy)) return false; val then = n.fs.stat(n.path); if (then != null && then.size == now.size && then.time == now.time) return true }
+        return false
+    }
     private fun crcOf(l: Loc): Long { val c = CRC32(); val b = ByteArray(BLOCK); l.fs.read(l.path).use { while (true) { check(); val r = it.read(b); if (r < 0) break; c.update(b, 0, r) } }; return c.value }
     private fun same(a: Loc, b: Loc): Boolean = sameBytes(a, b) { check() }
     companion object { const val PART = ".owl-" }

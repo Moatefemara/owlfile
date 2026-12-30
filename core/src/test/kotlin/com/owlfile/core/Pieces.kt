@@ -134,3 +134,15 @@ class Servers2 : Room() {
     @Test fun ftp() { val a = env("T_FTP") ?: return; Remote.exercise(this, FtpFs(Server("s", Net.FTP, "", a.substringBefore(':'), a.substringAfter(':').toInt(), "owl"), "secret1"), "/") }
     @Test fun dav() { val a = env("T_DAV") ?: return; val s = Server("s", Net.DAV, "", a.substringBefore(':'), a.substringAfter(':').toInt(), "owl", "/dav", false); Remote.exercise(this, DavFs(s, "secret1") { true }, "/"); assertEquals(Why.AUTH, assertFailsWith<Fail> { DavFs(s, "bad") { true }.list("/") }.why) }
 }
+
+/** A file whose date settles a moment after it was written, as Android does it, and one that really changes under the copy. */
+class Settling : Room() {
+    private inner class Late(val after: (String) -> Unit) : LocalFs("late", { listOf(base.path) }) { override fun read(path: String, from: Long): java.io.InputStream { val i = super.read(path, from); return object : java.io.InputStream() { private var had = false; override fun read() = i.read(); override fun read(b: ByteArray, o: Int, n: Int): Int { val r = i.read(b, o, n); if (r < 0 && !had) { had = true; after(path) }; return r }; override fun close() = i.close() } } }
+    private fun go(move: Boolean, change: Boolean): Pair<Transfer, File> {
+        val a = f("in/new.bin"); a.writeBytes(ByteArray(3_000_000) { (it * 7).toByte() }); a.setLastModified(1_700_000_000_000); f("out").mkdirs(); var n = 0
+        val l = Late { p -> if (p == a.path && n++ == 0) { if (change) java.io.RandomAccessFile(a, "rw").use { it.seek(1_000_000); it.write(99) }; a.setLastModified(1_700_000_000_037) } }
+        val t = Transfer(listOf(Loc(l, a.path)), loc("out"), move); t.asker = object : Asker { override fun clash(from: Node, to: Node): Answer = error("no clash here"); override fun trouble(f: Fail, name: String, canSkip: Boolean) = Remedy.SKIP }; t.run(); return t to a
+    }
+    @Test fun settles() { for (m in listOf(false, true)) { val (t, a) = go(m, false); assertEquals(Phase.DONE, t.phase, "${t.error}"); assertEquals(emptyList(), t.left.map { "$it" }); assertEquals(3_000_000, File(base, "out/new.bin").length()); assertEquals(!m, a.exists()); File(base, "out/new.bin").delete() } }
+    @Test fun changes() { for (m in listOf(false, true)) { val (t, a) = go(m, true); assertTrue(a.exists()); assertFalse(File(base, "out/new.bin").exists()); assertEquals(1, t.left.size); assertEquals(Why.CHANGED, t.left[0].second.why) } }
+}

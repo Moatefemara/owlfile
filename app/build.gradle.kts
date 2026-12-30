@@ -3,7 +3,7 @@ plugins { id("com.android.application"); kotlin("android") }
 android {
     namespace = "com.owlfile.app"
     compileSdk = 36
-    defaultConfig { applicationId = "com.owlfile.app"; minSdk = 26; targetSdk = 36; versionCode = 2; versionName = "2.0" }
+    defaultConfig { applicationId = "com.owlfile.app"; minSdk = 26; targetSdk = 36; versionCode = 3; versionName = "2.0" }
     buildTypes { release { isMinifyEnabled = true; isShrinkResources = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "rules.pro") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_11; targetCompatibility = JavaVersion.VERSION_11 }
     sourceSets["main"].kotlin.srcDir("src/main/kotlin")
