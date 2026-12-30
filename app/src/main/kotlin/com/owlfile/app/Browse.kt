@@ -79,7 +79,7 @@ class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a)
         told(l); none.removeAllViews(); if (l.isEmpty() && whole) empty(); flash?.let { k -> if (whole || l.any { it.key == k }) { flash = null; list.reveal(k) } }; measure()
     }
     private var pinned = 0
-    private fun pictures(l: List<Node>): Boolean { var p = 0; var f = 0; for (n in l) if (!n.dir) { f++; if (Type.of(n).let { it == Type.IMAGE || it == Type.VIDEO }) p++ } ; return p >= 12 && p > f * .8f && l.size - f < p }
+    private fun pictures(l: List<Node>): Boolean { var p = 0; var f = 0; for (n in l) if (!n.dir) { f++; if (Type.of(n).let { it == Type.IMAGE || it == Type.VIDEO }) p++ } ; return p >= 8 && p > f * .8f && l.size - f < p }
     private fun told(l: List<Node>) { var d = 0; var f = 0; var b = 0L; var bare = false; for (n in l) if (n.dir) d++ else { f++; if (n.bare) bare = true else b += n.size }; info.text = listOf(if (d > 0) folders(d.toLong()) else "", if (f > 0) files(f.toLong()) else "").filter { it.isNotEmpty() }.joinToString("، ").let { if (App.arabic) it else it.replace("،", ",") } + if (f > 0 && !bare && b > 0) "  ·  " + size(b) else ""; tellChips(l) }
     /** The shapes of the pictures, read from their first bytes, so that the wall is right before its pictures are. */
     private fun measure() { if (list.mode != FilesView.WALL) return; val l = all.filter { !it.dir && it.fs === Places.phone && Type.of(it) == Type.IMAGE && Ratios[it] == null }.take(3000); if (l.isEmpty()) return; val here = loc; later({ Together.each(l.size) { i -> Head.of(l[i].fs, l[i].path, false)?.let { Ratios.put(l[i], it.ratio) } } }) { if (here == loc && list.mode == FilesView.WALL) list.relay(l.size < 400) {} } }
