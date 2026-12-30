@@ -1,0 +1,34 @@
+ok   installs
+ok   table: heads of columns
+ok   tree: unfolds in place
+ok   another folder keeps the usual look
+ok   a long hold brings it closer
+ok   and back closes it
+ok   the round button fans out
+ok   hold Files: places
+ok   pictures become a PDF
+ok   with a page for each of the two
+ok   folders compared
+ok   what was missing is copied across
+ok   cleaning finds leftovers
+ok   old downloads are listed but not ticked
+ok   says what goes
+ok   nothing moved before the yes
+ok   leftovers are gone, the old book is not
+ok   they wait in the bin
+ok   and only they are emptied out
+ok   alike pictures are found
+ok   lighter pictures: says how much
+     a picture of 3683202 bytes takes 859619 now
+ok   pictures got lighter
+ok   and kept their time
+ok   the originals wait in the bin
+ok   undo brings the originals back
+ok   cards: counts what goes
+ok   what was done is written down
+ok   a far pull opens the search
+ok   fresh: no crash
+ok   fresh: never stuck
+ok   fresh: no crash
+ok   fresh: never stuck
+32 ok, 0 failed, 518 s, Android API 35
