@@ -1,0 +1,28 @@
+ok   installs
+     
+     disk disk:7,0
+     public:7,1 mounted 64E1-140E
+ok   the card is in
+ok   home shows the card
+ok   asks for the card's permission
+     عرض الجذور | الأخيرة | المزيد من الخيارات | آخر تعديل | تنازلي | ليس هناك أي عناصر.
+ok   copied to the card
+ok   whole on the card
+ok   pulled: the source is still whole
+     the app stayed open
+     after: وقفت عند ملف | اقفل | الكارت أو الفلاشة اتشالت. ركّبها تاني وجرّب. | اعمل كده مع الباقي كمان | اعمل كده مع الباقي | جرّب تاني | سيبه وكمّل | الملف يفضل في مكانه | وقّف | اللي خلص هيفضل مكانه
+     again: ذاكرة الموبايل | تبويب جديد | بحث | المزيد | الاسم ↑ | 8 فولدرات | طريقة العرض | Android | الكاميرا | المستندات | التنزيلات | الأفلام | الموسيقى | الصور | مشروع العمارة | جديد | اتنقل عنصر واحد لـ ⁨كارت الذاكرة⁩ | تراجع | الرئيسية | ملفاتي | الأدوات
+ok   in the end the file is whole in one place at least
+ok   pulled: goes on to the end
+ok   pulled: no scraps on the card
+ok   killed: whole in one place
+     killed with it on the way
+ok   killed: moved whole in the end
+ok   killed: no scraps
+ok   bin on the card
+ok   back on the card
+ok   quick jobs: the app is still up
+ok   quick jobs: the file is somewhere to be found
+ok   card: no crash
+ok   card: never stuck
+19 ok, 0 failed, 437 s, Android API 28
