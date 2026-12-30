@@ -353,7 +353,12 @@ fun deleteTree(n: Node, tick: (Node) -> Unit) {
 class ToBin(val from: List<Loc>, private val bin: (Loc) -> Bin?) : Job() {
     override fun work() {
         filesAll = from.size.toLong(); enter(Phase.WORKING); val u = Undo(); undo = u
-        for (l in from) { check(); name = l.name; attempt(l.path) { val b = bin(l) ?: throw Fail(Why.NO_BIN, l.path); u.note(u.binned, b.put(l)); touched.add(l); touched.add(l.up) }; filesDone++ }
+        // Every way back is on the disk before its file moves. For many files those notes are written side by side, and the moves follow one by one.
+        for (part in from.chunked(96)) {
+            val had = arrayOfNulls<Binned>(part.size); if (part.size > 6 && part[0].fs.local) Together.each(part.size) { i -> check(); had[i] = try { bin(part[i])?.ready(part[i]) } catch (e: IOException) { if ((e as? Fail)?.why == Why.CANCELLED) throw e; null } }
+            try { for ((i, l) in part.withIndex()) { check(); name = l.name; attempt(l.path) { val b = bin(l) ?: throw Fail(Why.NO_BIN, l.path); val h = had[i]; had[i] = null; u.note(u.binned, if (h != null) b.move(h) else b.put(l)); touched.add(l); touched.add(l.up) }; filesDone++ } }
+            finally { had.forEach { it?.let { h -> h.bin.unready(h) } } }
+        }
     }
 }
 
@@ -392,7 +397,9 @@ class Restore(private val l: List<Binned>) : Job() {
     override fun work() { filesAll = l.size.toLong(); enter(Phase.WORKING); for (x in l) { check(); name = x.name; attempt(x.from) { made.add(x.bin.restore(x)) }; touched.add(Loc(x.bin.fs, up(x.from))); touched.add(Loc(x.bin.fs, x.from)); filesDone++ } }
 }
 class Purge(private val l: List<Binned>) : Job() {
-    override fun work() { filesAll = l.size.toLong(); enter(Phase.WORKING); for (x in l) { check(); name = x.name; attempt(x.name) { x.bin.purge(x) { check() } }; filesDone++ } }
+    override fun work() { filesAll = l.size.toLong(); enter(Phase.WORKING); var rest = l
+        if (l.size > 12 && l.all { it.bin.fs.local }) { val gone = java.util.Collections.synchronizedSet(HashSet<Binned>()); Together.each(l.size) { i -> check(); try { l[i].bin.purge(l[i]) { check() }; gone.add(l[i]); synchronized(this) { filesDone++ } } catch (e: IOException) { if ((e as? Fail)?.why == Why.CANCELLED) throw e } }; rest = l.filter { it !in gone } }
+        for (x in rest) { check(); name = x.name; attempt(x.name) { x.bin.purge(x) { check() } }; filesDone++ } }
 }
 
 class Binned(val bin: Bin, val id: String, val name: String, val from: String, val at: Long, val dir: Boolean, val size: Long) { val inside: Loc get() = Loc(bin.fs, join(join(bin.dir, id), "x/$name")) }
@@ -400,7 +407,9 @@ class Binned(val bin: Bin, val id: String, val name: String, val from: String, v
 /** Deleted things wait in a hidden folder on their own disk. Going there and back is a rename, so it is quick and needs no space. */
 class Bin(val fs: Fs, val root: String) {
     val dir = join(root, NAME)
-    fun put(l: Loc): Binned {
+    fun put(l: Loc): Binned = move(ready(l))
+    /** Writes where [l] is now, on the disk, so that nothing can end up here without its way back. */
+    fun ready(l: Loc): Binned {
         val n = l.stat() ?: throw Fail(Why.GONE, l.path)
         if (inside(dir, l.path) || inside(l.path, dir)) throw Fail(Why.NO_BIN, l.path)
         if (fs.stat(dir) == null) try { fs.mkdir(dir) } catch (e: IOException) { throw if (e is Fail && e.why == Why.DENIED && e.note.isNotEmpty()) e else Fail(Why.NO_BIN, l.path, e) }
@@ -409,17 +418,17 @@ class Bin(val fs: Fs, val root: String) {
         val home = join(dir, b.id)
         try {
             fs.mkdir(home); fs.mkdir(join(home, "x"))
-            // Where it came from is on the disk before it moves, so nothing can end up here without its way back.
             fs.write(join(home, "from.json")).use { it.write(JSONObject().put("name", b.name).put("from", b.from).put("at", b.at).put("dir", b.dir).put("size", b.size).toString().toByteArray()); it.sync() }
-            fs.rename(l.path, b.inside.path)
-        } catch (e: IOException) { for (x in listOf("from.json", "x")) try { fs.remove(join(home, x)) } catch (y: IOException) { }; try { fs.remove(home) } catch (y: IOException) { }; throw e }
+        } catch (e: IOException) { unready(b); throw e }
         return b
     }
+    fun move(b: Binned): Binned { try { fs.rename(b.from, b.inside.path) } catch (e: IOException) { unready(b); throw e }; return b }
+    fun unready(b: Binned) = clear(b)
     fun list(): List<Binned> {
         if (fs.stat(dir) == null) return emptyList()
         return fs.list(dir).filter { it.dir }.mapNotNull { h ->
             val x = try { fs.list(join(h.path, "x")).firstOrNull() } catch (e: IOException) { null }
-            if (x == null) { for (k in listOf("from.json", "x")) try { fs.remove(join(h.path, k)) } catch (e: IOException) { }; try { fs.remove(h.path) } catch (e: IOException) { }; return@mapNotNull null }
+            if (x == null) { if (System.currentTimeMillis() - h.time > 600_000) { for (k in listOf("from.json", "x")) try { fs.remove(join(h.path, k)) } catch (e: IOException) { }; try { fs.remove(h.path) } catch (e: IOException) { } }; return@mapNotNull null }
             val j = try { fs.read(join(h.path, "from.json")).use { JSONObject(it.readBytes().decodeToString()) } } catch (e: Exception) { JSONObject() }
             Binned(this, h.name, x.name, j.optString("from", join(root, x.name)), j.optLong("at", h.time), x.dir, x.size)
         }.sortedByDescending { it.at }
@@ -432,7 +441,8 @@ class Bin(val fs: Fs, val root: String) {
         fs.rename(b.inside.path, to); clear(b); return Loc(fs, to)
     }
     fun purge(b: Binned, tick: (Node) -> Unit = {}) { b.inside.stat()?.let { deleteTree(it, tick) }; clear(b) }
-    private fun clear(b: Binned) { val h = join(dir, b.id); for (x in listOf("x", "from.json")) try { fs.remove(join(h, x)) } catch (e: IOException) { }; try { fs.remove(h) } catch (e: IOException) { } }
+    /** The note goes last, and never while something still waits beside it. */
+    private fun clear(b: Binned) { val h = join(dir, b.id); try { fs.remove(join(h, "x")) } catch (e: IOException) { if ((e as? Fail)?.why == Why.NOT_EMPTY) return }; try { fs.remove(join(h, "from.json")) } catch (e: IOException) { }; try { fs.remove(h) } catch (e: IOException) { } }
     companion object { const val NAME = ".OwlBin" }
 }
 

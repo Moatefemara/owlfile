@@ -12,12 +12,16 @@ class Fail(val why: Why, val path: String = "", cause: Throwable? = null, val no
 
 /** One file or folder as it was when it was looked at. */
 class Node(val fs: Fs, val path: String, val dir: Boolean, val size: Long, val time: Long, val link: Boolean = false, val label: String? = null) {
-    val name: String get() = label ?: path.substringAfterLast('/')
+    // Asked for on every frame, so each is worked out once.
+    @JvmField val name: String = label ?: path.substring(path.lastIndexOf('/') + 1)
     val parent: String get() = up(path)
-    val ext: String get() = if (dir) "" else extOf(name)
+    private var e0: String? = null; private var k0: String? = null
+    val ext: String get() = if (dir) "" else e0 ?: extOf(name).also { e0 = it }
     val hidden: Boolean get() = name.startsWith(".")
     val loc: Loc get() = Loc(fs, path)
-    val key: String get() = fs.id + "|" + path
+    val key: String get() = k0 ?: (fs.id + "|" + path).also { k0 = it }
+    /** Only the name is known yet. The rest is on its way. */
+    val bare: Boolean get() = size == BARE
     override fun equals(other: Any?) = other is Node && other.fs.id == fs.id && other.path == path && other.size == size && other.time == time && other.dir == dir
     override fun hashCode() = path.hashCode()
     override fun toString() = key
@@ -90,26 +94,43 @@ abstract class Fs(val id: String) {
 }
 
 const val BLOCK = 1 shl 20
+/** The size of something whose size nobody has asked for yet. */
+const val BARE = -7L
+
+/** Many small questions to a disk, asked side by side. On a phone each one waits its turn at the system's door, and the door has several windows. */
+object Together {
+    private val n = java.util.concurrent.atomic.AtomicInteger()
+    private val crew = java.util.concurrent.ThreadPoolExecutor(8, 8, 8, java.util.concurrent.TimeUnit.SECONDS, java.util.concurrent.LinkedBlockingQueue()) { r -> Thread(r, "owl-look-" + n.incrementAndGet()).apply { isDaemon = true } }.apply { allowCoreThreadTimeOut(true) }
+    /** Calls [f] for every number below [count]. The caller works along, so it ends even when every hand is busy. */
+    fun each(count: Int, hands: Int = 8, f: (Int) -> Unit) {
+        if (count < 48) { for (i in 0 until count) f(i); return }
+        val at = java.util.concurrent.atomic.AtomicInteger(); val bad = java.util.concurrent.atomic.AtomicReference<Throwable>(); val step = (count / 200).coerceIn(4, 64)
+        val work = Runnable { while (bad.get() == null) { val a = at.getAndAdd(step); if (a >= count) break; try { for (i in a until minOf(count, a + step)) f(i) } catch (e: Throwable) { bad.compareAndSet(null, e) } } }
+        val l = (1 until minOf(hands, (count + step - 1) / step)).map { java.util.concurrent.FutureTask(work, null).also { t -> crew.execute(t) } }
+        work.run()
+        // One that never got a hand has nothing left to do.
+        for (t in l) if (crew.remove(t)) t.cancel(false) else try { t.get() } catch (e: java.util.concurrent.CancellationException) { }
+        bad.get()?.let { throw it }
+    }
+}
 
 /** Files of this machine. [roots] are the tops of its disks, the longest match wins. */
 open class LocalFs(id: String = "file", private val roots: () -> List<String> = { emptyList() }) : Fs(id) {
     override val local get() = true
 
-    override fun list(path: String): List<Node> {
+    /** Just the names, which come at once however many there are. */
+    open fun names(path: String): Array<String> {
         val f = File(path)
-        val names = f.list() ?: run {
+        return f.list() ?: run {
             if (!f.exists()) throw missing(path)
             throw Fail(if (f.isDirectory) Why.DENIED else Why.UNSUPPORTED, path)
         }
-        val out = arrayOfNulls<Node>(names.size)
-        fun fill(a: Int, b: Int) { for (i in a until b) out[i] = try { stat(join(path, names[i])) } catch (e: IOException) { null } }
-        if (names.size < 256) fill(0, names.size) else {
-            // Asking for the size and date is the slow part on Android, and answers come back side by side.
-            val part = (names.size + 3) / 4
-            (0 until 4).map { k -> Thread { fill(minOf(names.size, k * part), minOf(names.size, (k + 1) * part)) }.apply { start() } }.forEach { it.join() }
-        }
-        return out.filterNotNull()
     }
+    /** Size and date of one of them. The phone's side has a shorter way to ask. */
+    open fun look(path: String): Node? = stat(path)
+    /** Asking for the size and date is the slow part on Android, and answers come back side by side. */
+    fun looks(path: String, names: List<String>): List<Node> { val out = arrayOfNulls<Node>(names.size); Together.each(names.size) { i -> out[i] = try { look(join(path, names[i])) } catch (e: IOException) { null } }; return out.filterNotNull() }
+    override fun list(path: String): List<Node> = looks(path, names(path).asList())
 
     override fun stat(path: String): Node? = wrap(path) {
         val p = Paths.get(path)

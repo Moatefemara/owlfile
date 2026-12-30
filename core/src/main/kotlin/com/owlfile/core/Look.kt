@@ -20,6 +20,7 @@ class Query(val text: String = "", val types: Set<Type> = emptySet(), val min: L
 object Finder {
     /** Walks a place and hands over what suits, as it is found. */
     fun walk(top: Loc, q: Query, check: () -> Unit, at: (String) -> Unit = {}, found: (Node) -> Unit) {
+        if (top.fs.local && top.fs is LocalFs) return wide(top, q, check, found)
         val todo = ArrayDeque<String>(); todo.add(top.path)
         while (todo.isNotEmpty()) {
             check(); val p = todo.removeFirst(); at(p)
@@ -32,6 +33,26 @@ object Finder {
         }
     }
     private fun IOException.why() = (this as? Fail)?.why
+    /** On the phone's own disks several folders are read at once. */
+    private fun wide(top: Loc, q: Query, check: () -> Unit, found: (Node) -> Unit) {
+        val todo = java.util.concurrent.LinkedBlockingQueue<String>(); val open = java.util.concurrent.atomic.AtomicInteger(1); todo.add(top.path); val bad = java.util.concurrent.atomic.AtomicReference<Throwable>(); val fs = top.fs as LocalFs
+        val hand = Runnable {
+            try { while (open.get() > 0 && bad.get() == null) {
+                val p = todo.poll(20, java.util.concurrent.TimeUnit.MILLISECONDS) ?: continue
+                try {
+                    check(); val l = try { fs.names(p) } catch (e: IOException) { emptyArray() }
+                    for (nm in l) {
+                        if (nm == Bin.NAME || nm == VaultFs.NAME || nm.startsWith(Transfer.PART)) continue
+                        val n = try { fs.look(join(p, nm)) } catch (e: IOException) { null } ?: continue
+                        if (n.dir && !n.link && (q.hidden || !n.hidden)) { open.incrementAndGet(); todo.add(n.path) }
+                        if (q.suits(n) && (q.named(n.name) || q.contents && q.inside(n, check))) synchronized(todo) { found(n) }
+                    }
+                } finally { open.decrementAndGet() }
+            } } catch (e: Throwable) { bad.compareAndSet(null, e) }
+        }
+        val l = (1..5).map { Thread(hand, "owl-find").apply { isDaemon = true; start() } }; hand.run(); l.forEach { t -> while (t.isAlive) try { t.join() } catch (e: InterruptedException) { bad.compareAndSet(null, Fail(Why.CANCELLED)) } }
+        bad.get()?.let { throw it }
+    }
 }
 
 /** Text of any age: with or without a mark at the start, in the alphabets that Arabic files come in. */
@@ -91,7 +112,7 @@ object Contents {
 class Heap(val name: String, val path: String, val dir: Boolean, var size: Long, val time: Long) { var files = 0L; var kids: List<Heap> = emptyList(); val ext get() = if (dir) "" else extOf(name) }
 object Sizes {
     fun scan(top: Loc, check: () -> Unit, at: (Long, Long) -> Unit = { _, _ -> }): Heap {
-        val files = java.util.concurrent.atomic.AtomicLong(); val bytes = java.util.concurrent.atomic.AtomicLong(); val pool = java.util.concurrent.ForkJoinPool(4)
+        val files = java.util.concurrent.atomic.AtomicLong(); val bytes = java.util.concurrent.atomic.AtomicLong(); val pool = java.util.concurrent.ForkJoinPool(8)
         class Task(val h: Heap) : java.util.concurrent.RecursiveAction() {
             override fun compute() {
                 check(); val l = try { top.fs.list(h.path) } catch (e: IOException) { emptyList() }
