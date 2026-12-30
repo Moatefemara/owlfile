@@ -62,6 +62,8 @@ object Thumbs {
         while (lane.line.size > 140) (lane.line.pollLast() as? Work)?.let { busy.take(it.k) }
         lane.pool.execute(Work(k, n, b, early)); return other
     }
+    /** A small one to measure, made here and now, away from the screen. */
+    fun small(n: Node): Bitmap? { val k = "${n.key}|${n.size}|${n.time}|160"; val f = File(home, sha(k).take(32)); if (f.exists()) BitmapFactory.decodeFile(f.path)?.let { return it }; val b = make(n, 160) {} ?: return null; try { f.outputStream().use { b.compress(Bitmap.CompressFormat.JPEG, 86, it) } } catch (e: Exception) { f.delete() }; return b }
     fun get(n: Node, px: Int, ready: () -> Unit): Bitmap? = pic(n, px, ready = ready)?.b
     /** Whether a better picture of [n] is still on its way. */
     fun wanted(n: Node, px: Int): Boolean { if (!able(n)) return false; val k = "${n.key}|${n.size}|${n.time}|${step(px)}"; return k !in none && mem[k] == null }

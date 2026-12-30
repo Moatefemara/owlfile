@@ -4,4 +4,7 @@
     <string name="sc_downloads">التنزيلات</string>
     <string name="sc_storage">إيه اللي واكل المساحة</string>
     <string name="sc_bin">السلة</string>
+    <string name="sc_clean">التنضيف</string>
+    <string name="w_files">ملفاتي</string>
+    <string name="w_name">المساحة واختصارات</string>
 </resources>

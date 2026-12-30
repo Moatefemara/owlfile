@@ -39,10 +39,11 @@ object K {
     var WASH = 0; private set
     var PICK = 0; private set
     fun set(c: Context) {
-        dark = when (Opt.theme) { 1 -> true; 2 -> false; else -> c.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK != Configuration.UI_MODE_NIGHT_NO }
+        dark = when (Opt.theme) { 1, 3 -> true; 2 -> false; else -> c.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK != Configuration.UI_MODE_NIGHT_NO }
         fun h(v: Long) = v.toInt()
         if (dark) { BG = h(0xFF121315); CARD = h(0xFF1B1D20); RAISED = h(0xFF26292D); LINE = h(0xFF33373C); DIM = h(0xFF6B717A); SOFT = h(0xFF9DA3AB); TEXT = h(0xFFF6F7F8); MAIN = h(0xFFE9EBEE); ON = h(0xFF0E0F11); WASH = 0x22FFFFFF; PICK = h(0xFF2D3136) }
-        else { BG = h(0xFFEEF0F2); CARD = h(0xFFFFFFFF); RAISED = h(0xFFE1E4E7); LINE = h(0xFFD0D4D9); DIM = h(0xFF848B94); SOFT = h(0xFF565C65); TEXT = h(0xFF14161A); MAIN = h(0xFF1F2226); ON = h(0xFFF6F7F8); WASH = 0x18000000; PICK = h(0xFFD6DADF) }
+        if (Opt.theme == 3) { BG = h(0xFF000000); CARD = h(0xFF111214); RAISED = h(0xFF1E2023); LINE = h(0xFF292C30); PICK = h(0xFF25282C) }
+        if (!dark) { BG = h(0xFFEEF0F2); CARD = h(0xFFFFFFFF); RAISED = h(0xFFE1E4E7); LINE = h(0xFFD0D4D9); DIM = h(0xFF848B94); SOFT = h(0xFF565C65); TEXT = h(0xFF14161A); MAIN = h(0xFF1F2226); ON = h(0xFFF6F7F8); WASH = 0x18000000; PICK = h(0xFFD6DADF) }
     }
 }
 fun mix(a: Int, b: Int, t: Float): Int { val k = t.coerceIn(0f, 1f); fun m(s: Int) = ((a ushr s and 255) + ((b ushr s and 255) - (a ushr s and 255)) * k + .5f).toInt()

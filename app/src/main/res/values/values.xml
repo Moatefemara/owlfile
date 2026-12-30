@@ -5,6 +5,9 @@
     <string name="sc_downloads">Downloads</string>
     <string name="sc_storage">What takes up space</string>
     <string name="sc_bin">Bin</string>
+    <string name="sc_clean">Clean up</string>
+    <string name="w_files">My files</string>
+    <string name="w_name">Storage and shortcuts</string>
     <color name="ink">#121315</color>
     <color name="splash">#0E0F10</color>
     <style name="App" parent="@android:style/Theme.Material.NoActionBar">

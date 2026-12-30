@@ -51,4 +51,10 @@ class Tidying {
     }
     @Test fun wideWalkFindsTheSame() { for (i in 0 until 40) for (k in 0 until 30) put("t/d${i % 7}/e$i/n$k.txt"); val out = ArrayList<String>(); Finder.walk(Loc(fs, home.path), Query("n1"), {}) { out.add(it.path) }; assertEquals(40 * 11, out.toSet().size); assertEquals(out.size, out.toSet().size)
         var n = 0; try { Finder.walk(Loc(fs, home.path), Query("n"), { if (n > 20) throw Fail(Why.CANCELLED) }) { n++ }; fail() } catch (e: Fail) { assertEquals(Why.CANCELLED, e.why) } }
+    @Test fun remade() {
+        val a = put("r/a.jpg", 5, 1000); val b = put("r/b.jpg", 3, 1000); val c = put("r/c.jpg", 1, 1000); val was = a.lastModified(); val bin = { x: Loc -> Bin(fs, home.path) }
+        val j = Remake(listOf(a, b, c).map { Loc(fs, it.path) }, bin, { l, p -> File(p).writeBytes(ByteArray(if (l.name == "b.jpg") 950 else 100) { 1 }); true }, { l, n -> l.name != "c.jpg" }); j.run()
+        assertEquals(Phase.DONE, j.phase); assertEquals(100L, a.length()); assertEquals(was, a.lastModified()); assertEquals(1000L, b.length()); assertEquals(1000L, c.length()); assertEquals(1, j.left.size); assertEquals(900L, j.saved); assertEquals(setOf("a.jpg", "b.jpg", "c.jpg"), File(home, "r").list()!!.toSet())
+        val k = TakeBack(j.undo!!, bin); k.run(); assertEquals(Phase.DONE, k.phase); assertEquals(1000L, a.length()); assertEquals(7, a.readBytes()[0].toInt())
+    }
 }

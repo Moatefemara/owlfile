@@ -167,6 +167,8 @@ class Acts(private val a: Host) {
             if (w) add(R.drawable.ic_edit, if (one) t("غيّر الاسم", "Rename") else t("غيّر الأسماء كلها", "Rename them all")) { renameAll(l) }
             if (one && Type.of(n) == Type.ARCHIVE && near(n.loc)) add(R.drawable.ic_archive, t("فك الضغط", "Unpack")) { unpack(n) }
             add(R.drawable.ic_archive, t("اعمل ملف مضغوط", "Make an archive")) { pack(l) }
+            if (!vault && l.all { Type.of(it) == Type.IMAGE && it.ext !in setOf("svg", "psd", "tif", "tiff") }) add(R.drawable.ic_doc, t("اعملهم ملف PDF", "Make a PDF of them")) { ToPdf.ask(a, l) }
+            if (l.size == 2 && l.all { it.dir }) add(R.drawable.ic_compare, t("قارن بينهم", "Compare them")) { a.push(VersusPage(a, l[0].loc, l[1].loc)) }
             if (!vault && near(n.loc)) add(R.drawable.ic_lock, t("انقل للخزنة", "Move to the vault")) { Safebox.into(a, l) }
             if (one && !vault) add(if (Places.starred(n.loc)) R.drawable.ic_starfull else R.drawable.ic_star, if (Places.starred(n.loc)) t("شيل من المفضلة", "Remove from favourites") else t("ضيف للمفضلة", "Add to favourites")) { star(n) }
             if (one && !vault && picker != null) add(R.drawable.ic_pin, if (n in Pins) t("شيل التثبيت", "Unpin") else t("ثبّته فوق الفولدر", "Pin it on top")) { Pins.set(n, n !in Pins); a.stack.forEach { it.changed(emptySet()) } }

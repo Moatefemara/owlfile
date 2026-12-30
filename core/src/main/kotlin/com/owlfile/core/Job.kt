@@ -454,3 +454,32 @@ fun rewrite(l: Loc, b: ByteArray) {
     try { fs.rename(part.path, l.path) } catch (e: IOException) { if (there) fs.rename(old.path, l.path); try { fs.remove(part.path) } catch (x: IOException) { }; throw explain(e, l.path) }
     if (there) try { fs.remove(old.path) } catch (e: IOException) { }
 }
+
+/**
+ * Makes files again in a smaller form, each beside the old one. The old one goes to the bin only after the new one was read back.
+ * [make] writes the new form to the path it is given, and says false when there is nothing to gain. [good] looks at what was written.
+ */
+class Remake(val from: List<Loc>, private val bin: (Loc) -> Bin?, private val make: (Loc, String) -> Boolean, private val good: (Loc, Node) -> Boolean) : Job() {
+    @Volatile var saved = 0L; private set
+    override fun work() {
+        filesAll = from.size.toLong(); val sizes = from.map { it.stat()?.size ?: 0 }; bytesAll = sizes.sum(); enter(Phase.WORKING); val u = Undo(); undo = u
+        for ((i, l) in from.withIndex()) {
+            check(); name = l.name; val part = l.up.child(Transfer.PART + id + "-$i." + extOf(l.name))
+            try {
+                attempt(l.path) {
+                    val old = l.stat() ?: throw Fail(Why.GONE, l.path); val b = bin(l) ?: throw Fail(Why.NO_BIN, l.path)
+                    if (part.stat() != null) part.fs.remove(part.path)
+                    if (!make(l, part.path)) { skipped++; return@attempt }
+                    val n = part.stat() ?: throw Fail(Why.VERIFY, l.path); if (n.size <= 0 || n.size > old.size * 9 / 10) { skipped++; return@attempt }
+                    if (!good(l, n)) throw Fail(Why.VERIFY, l.path)
+                    // The picture may have been changed by someone else in the meantime.
+                    val now = l.stat() ?: throw Fail(Why.GONE, l.path); if (now.size != old.size || now.time != old.time) throw Fail(Why.CHANGED, l.path)
+                    l.fs.time(part.path, old.time); val h = b.put(l)
+                    try { l.fs.rename(part.path, l.path) } catch (e: IOException) { b.restore(h); throw e }
+                    u.made.add(l); u.note(u.binned, h); made.add(l); saved += old.size - n.size; touched.add(l); touched.add(l.up)
+                }
+            } finally { try { if (part.stat() != null) part.fs.remove(part.path) } catch (e: IOException) { } }
+            filesDone++; moved(sizes[i])
+        }
+    }
+}

@@ -64,8 +64,8 @@ abstract class Host : Activity(), Jobs.Watcher {
     private var peek = 0f
     private fun shrink(k: Float) { peek = k; val v = if (stack.isEmpty()) return else now.view; v.scaleX = 1 - k * .07f; v.scaleY = 1 - k * .07f; v.alpha = 1 - k * .25f }
     @Deprecated("") override fun onBackPressed() = leave()
-    var glance: Glance? = null
-    fun leave() { if (glance?.close() == true) return; if (stack.isNotEmpty() && now.back()) return; if (stack.size > 1) pop() else out() }
+    var glance: Glance? = null; var fan: Fan? = null
+    fun leave() { if (glance?.close() == true || fan?.close() == true) return; if (stack.isNotEmpty() && now.back()) return; if (stack.size > 1) pop() else out() }
     open fun out() = finish()
 
     fun push(s: Screen, from: RectF? = null) {
@@ -178,7 +178,7 @@ abstract class Host : Activity(), Jobs.Watcher {
     // News from the work
     override fun jobs() { drawPill(); refreshWorks?.invoke(); if (stack.isNotEmpty()) now.jobs() }
     override fun changed(l: kotlin.collections.Set<Loc>) { stack.forEach { it.changed(l) } }
-    override fun finished(r: Run) { drawPill(); stack.forEach { it.finished(r) }; if (r.quiet && r.job.phase == Phase.DONE && r.job.left.isEmpty()) return; val (s, sub) = Words.end(r); val u = r.job.undo
+    override fun finished(r: Run) { drawPill(); Widget.draw(App.me); stack.forEach { it.finished(r) }; if (r.quiet && r.job.phase == Phase.DONE && r.job.left.isEmpty()) return; val (s, sub) = Words.end(r); val u = r.job.undo
         if (r.job.phase == Phase.FAILED) { trouble(r, sub); return }
         val back = u != null && !u.empty && r.job !is TakeBack
         snack(s, sub, if (back) t("تراجع", "Undo") else if (r.job.left.isNotEmpty()) t("شوفهم", "See them") else null, if (back || r.job.left.isNotEmpty()) 9000 else 3500) { if (back) Jobs.undo(r) else leftovers(r) } }

@@ -51,10 +51,10 @@ object Jobs {
         val j = r.job; j.asker = Ask(r); active.add(r); var said = 0L
         j.onChange = { ui.post { tell() } }
         Worker.up(); tell()
-        (if (j is Transfer || j is Unpack || j is Packing || j is ZipEdit) heavy else light).execute {
+        (if (j is Transfer || j is Unpack || j is Packing || j is ZipEdit || j is Remake) heavy else light).execute {
             j.run(); active.remove(r); r.job.onChange = null
             scan(j.touched.toList()); last = r
-            ui.post { Scan.touched(j.touched.toList()); watchers.forEach { it.changed(j.touched.toSet()) }; tell(); r.after(r); if (watchers.isEmpty() || !visible) Worker.ended(r); watchers.forEach { it.finished(r) } }
+            ui.post { if (j !is TakeBack) Past.add(r); Scan.touched(j.touched.toList()); watchers.forEach { it.changed(j.touched.toSet()) }; tell(); r.after(r); if (watchers.isEmpty() || !visible) Worker.ended(r); watchers.forEach { it.finished(r) } }
         }
         return r
     }
@@ -86,10 +86,10 @@ object Jobs {
     private fun scan(l: List<Loc>) { val p = l.filter { it.fs === Places.phone && "/." !in it.path && Places.volumes.none { v -> v.top.path == it.path } }.map { it.path }.distinct().take(3000); if (p.isNotEmpty()) try { MediaScannerConnection.scanFile(App.me, p.toTypedArray(), null, null) } catch (e: Exception) { } }
 
     // What the owner can ask for
-    fun transfer(from: List<Loc>, to: Loc, move: Boolean, after: (Run) -> Unit = {}): Run {
+    fun transfer(from: List<Loc>, to: Loc, move: Boolean, replace: Boolean = false, after: (Run) -> Unit = {}): Run {
         val n = from.size.toLong(); val where = iso(Places.title(to))
         return start(Run(Transfer(from, to, move, journal, Places.bin, Opt.verify), if (move) R.drawable.ic_cut else R.drawable.ic_copy, if (move) t("بنقل ${things(n)} لـ $where", "Moving ${things(n)} to $where") else t("بنسخ ${things(n)} لـ $where", "Copying ${things(n)} to $where"), after = after) { j ->
-            if (move) t("اتنقل ${things(j.made.size.toLong())} لـ $where", "Moved ${things(j.made.size.toLong())} to $where") else t("اتنسخ ${things(j.made.size.toLong())} لـ $where", "Copied ${things(j.made.size.toLong())} to $where") })
+            if (move) t("اتنقل ${things(j.made.size.toLong())} لـ $where", "Moved ${things(j.made.size.toLong())} to $where") else t("اتنسخ ${things(j.made.size.toLong())} لـ $where", "Copied ${things(j.made.size.toLong())} to $where") }.also { if (replace) { it.files = Answer.REPLACE; it.folders = Answer.MERGE } })
     }
     /** Goes on with a transfer that was cut short. Null when one of its places isn't here now. Off the screen's thread. */
     fun again(s: Journal.Saved): Run? {

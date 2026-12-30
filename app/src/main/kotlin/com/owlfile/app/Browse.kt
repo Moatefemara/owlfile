@@ -5,6 +5,7 @@ import android.os.FileObserver
 import android.view.*
 import android.widget.*
 import com.owlfile.core.*
+import kotlin.math.abs
 
 /** One folder on the screen, with the way to it above and its files below. */
 class Pane(val a: Host, start: Loc, val kind: Kind = Kind.FULL) : FrameLayout(a), FilesView.Owner, Spot {
@@ -184,13 +185,19 @@ class FilesPage(a: Host) : Screen(a) {
     override fun make(): View {
         strip = LinearLayout(a).apply { gravity = Gravity.CENTER_VERTICAL }; stripBox = HorizontalScrollView(a).apply { isHorizontalScrollBarEnabled = false; addView(strip) }; box = LinearLayout(a)
         val top = a.row(stripBox.apply { layoutParams = LinearLayout.LayoutParams(0, -2, 1f) }, a.iconButton(R.drawable.ic_search, t("بحث", "Search"), size = 44) { a.push(FindPage(a, now().loc)) }, a.iconButton(R.drawable.ic_more, t("المزيد", "More"), size = 44) { more() }).apply { setPaddingRelative(a.dp(10), a.dp(5), a.dp(4), a.dp(1)) }
-        add = a.icon(R.drawable.ic_plus, 58, K.ON).apply { pad(17); background = a.press(K.MAIN, 20); elevation = a.dp(4).toFloat(); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES; tap(t("جديد", "New")) { fresh() }; springy() }
+        add = a.icon(R.drawable.ic_plus, 58, K.ON).apply { pad(17); background = a.press(K.MAIN, 20); elevation = a.dp(4).toFloat(); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES; contentDescription = t("جديد", "New"); isClickable = true; isFocusable = true; setOnClickListener { fresh() }; setOnTouchListener(Reach()) }
         if (tabs.isEmpty()) restore(); val f = FrameLayout(a).apply { addView(a.col().apply { put(top); addView(box, LinearLayout.LayoutParams(-1, 0, 1f)) }); addView(add, FrameLayout.LayoutParams(a.dp(58), a.dp(58), Gravity.BOTTOM or Gravity.END).apply { setMargins(a.dp(18), 0, a.dp(18), a.dp(16)); marginEnd = a.dp(18) }) }
         lay(); return f
     }
     private fun restore() { val l = App.prefs.getString("tabs", "")!!.split('\n').filter { it.startsWith("file|") }.mapNotNull { Places.loc(it) }.filter { java.io.File(it.path).isDirectory }; for (x in l.take(8)) tabs.add(pane(x)); if (tabs.isEmpty()) tabs.add(pane(Places.volumes[0].top)); at = App.prefs.getInt("tab", 0).coerceIn(0, tabs.size - 1) }
     private fun keep() { App.prefs.edit().putString("tabs", tabs.joinToString("\n") { it.loc.key }).putInt("tab", at).apply() }
-    private fun pane(l: Loc) = Pane(a, l).also { p -> p.onMove = { if (this::strip.isInitialized) { draw(); keep(); a.trayAgain() } }; p.onPick = { add.visibility = if (p.list.choosing) View.GONE else View.VISIBLE } }
+    private fun pane(l: Loc) = Pane(a, l).also { p -> p.onMove = { if (this::strip.isInitialized) { draw(); keep(); a.trayAgain() } }; p.onPick = { add.visibility = if (p.list.choosing) View.GONE else View.VISIBLE }; var was = 0; p.onRoll = { y -> if (this::add.isInitialized && p === now()) { if (y > was + a.dp(6)) tuck(true) else if (y < was - a.dp(6) || y == 0) tuck(false) }; if (abs(y - was) > a.dp(6) || y == 0) was = y } }
+    private var tucked = false
+    /** The round button steps out of the way while the list goes down. */
+    private fun tuck(on: Boolean) { if (on == tucked) return; tucked = on; add.animate().translationY(if (on) a.dp(110).toFloat() else 0f).setDuration(if (Ease.still) 0 else 260).setInterpolator(if (on) Ease.both else Ease.spring) }
+    /** Down opens the fan, and the same finger can slide to one of its rows. */
+    private inner class Reach : View.OnTouchListener { private var at = 0L
+        override fun onTouch(v: View, e: MotionEvent): Boolean { when (e.actionMasked) { MotionEvent.ACTION_DOWN -> { at = android.os.SystemClock.uptimeMillis(); v.buzz(); v.performClick() }; MotionEvent.ACTION_MOVE -> a.fan?.over(e.rawX, e.rawY); MotionEvent.ACTION_UP -> a.fan?.drop() }; return true } }
     fun now(): Pane = if (side && focus == 1 && tabs.size > 1) tabs[right] else tabs[at]
     private val wide get() = a.resources.configuration.screenWidthDp >= 600 && Opt.panes
     private fun lay() {
@@ -216,10 +223,14 @@ class FilesPage(a: Host) : Screen(a) {
     override fun changed(l: kotlin.collections.Set<Loc>) { val gone = tabs.filter { p -> p.loc.fs === Places.phone && Places.volumeOf(p.loc) == null || Places.fs(p.loc.fs.id) == null }; gone.forEach { it.go(Places.volumes[0].top) }; tabs.forEach { if (it.isShown) it.changed(l) } }
     override fun finished(r: Run) { val m = r.job.made.firstOrNull() ?: return; if (r.job is Transfer || r.job is Unpack || r.job is Packing || r.job is RenameAll || r.job is TakeBack || r.job is Restore) tabs.filter { it.isShown && it.loc == m.up }.forEach { p -> ui.postDelayed({ p.list.reveal(m.key) }, 380) } }
     override fun resized() { if (wide != side) lay() }
-    private fun fresh() { val l = now().loc; if (!l.fs.writable) { a.snack(t("المكان ده للقراءة بس.", "This place is read-only."), ms = 2500); return }; a.choose(t("جديد في ${iso(Places.title(l))}", "New in ${iso(Places.title(l))}"), null, listOf(Choice(R.drawable.ic_folderplus, t("فولدر", "Folder")) { Acts(a).make(l, false) { x -> now().flash = x.key; now().load(false) } }, Choice(R.drawable.ic_fileplus, t("ملف نص", "Text file")) { Acts(a).make(l, true) { x -> later({ x.stat() }) { if (it != null) a.push(TextPage(a, it, true)) } } }, Choice(R.drawable.ic_tabs, t("تبويب", "Tab")) { open(l.up.takeIf { Places.volumeOf(l) != null && l != Places.volumeOf(l)!!.top } ?: Places.volumes[0].top) })) }
+    private fun fresh() { val l = now().loc; if (!l.fs.writable) { a.snack(t("المكان ده للقراءة بس.", "This place is read-only."), ms = 2500); return }; if (a.fan != null) return; Fan(a, add, listOf(Choice(R.drawable.ic_folderplus, t("فولدر", "Folder")) { Acts(a).make(l, false) { x -> now().flash = x.key; now().load(false) } }, Choice(R.drawable.ic_camera, t("صورة هنا", "Photo here")) { shoot(l) }, Choice(R.drawable.ic_fileplus, t("ملف نص", "Text file")) { Acts(a).make(l, true) { x -> later({ x.stat() }) { if (it != null) a.push(TextPage(a, it, true)) } } }, Choice(R.drawable.ic_tabs, t("تبويب", "Tab")) { open(l.up.takeIf { Places.volumeOf(l) != null && l != Places.volumeOf(l)!!.top } ?: Places.volumes[0].top) })) }
+    /** A photo from the camera that lands in this folder. */
+    private fun shoot(l: Loc) { val stamp = java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.ENGLISH).format(java.util.Date()); val f = java.io.File(java.io.File(Places.room, "shot").apply { mkdirs() }, "IMG_$stamp.jpg").apply { createNewFile() }; val u = Files.uri(Loc(Places.phone, f.path)); val i = android.content.Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE).putExtra(android.provider.MediaStore.EXTRA_OUTPUT, u).addFlags(android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION or android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION); i.clipData = android.content.ClipData.newRawUri("", u)
+        if (!a.startFor(i) { _, _ -> if (f.length() > 0) Jobs.transfer(listOf(Loc(Places.phone, f.path)), l, true) else f.delete() }) a.snack(t("مفيش برنامج كاميرا على الموبايل.", "This phone has no camera app.")) }
     private fun more() { val p = now(); val l = p.loc; val phone = l.fs === Places.phone; val c = arrayListOf(Choice(R.drawable.ic_all, t("حدّد الكل", "Select all")) { p.list.pickAll() }, Choice(R.drawable.ic_invert, t("اعكس التحديد", "Invert selection")) { p.list.flip() }, Choice(R.drawable.ic_refresh, t("حدّث", "Refresh")) { p.load(false) })
         if (Places.volumeOf(l)?.top != l && l.path != "/") c.add(Choice(if (Places.starred(l)) R.drawable.ic_starfull else R.drawable.ic_star, if (Places.starred(l)) t("شيل من المفضلة", "Remove from favourites") else t("ضيف الفولدر للمفضلة", "Add this folder to favourites")) { Places.star(l, !Places.starred(l)); a.snack(if (Places.starred(l)) t("في المفضلة على الرئيسية", "In favourites, on the home page") else t("اتشال من المفضلة", "Removed from favourites"), ms = 2500) })
-        if (phone) { c.add(Choice(R.drawable.ic_tidy, t("رتّب الفولدر ده", "Tidy this folder"), t("كل نوع أو كل شهر في فولدر", "A folder for each kind or month")) { Chores.tidy(a, l) }); c.add(Choice(R.drawable.ic_rings, t("إيه اللي واكل المساحة هنا", "What takes up space here")) { a.push(HeapPage(a, l)) }) }
+        if (phone) { c.add(Choice(R.drawable.ic_tidy, t("رتّب الفولدر ده", "Tidy this folder"), t("كل نوع أو كل شهر في فولدر", "A folder for each kind or month")) { Chores.tidy(a, l) }); c.add(Choice(R.drawable.ic_rings, t("إيه اللي واكل المساحة هنا", "What takes up space here")) { a.push(HeapPage(a, l)) }); c.add(Choice(R.drawable.ic_cardsort, t("راجع ملفاته واحد واحد", "Go through its files one by one")) { Deck.folder(a, l) }) }
+        c.add(Choice(R.drawable.ic_compare, t("قارنه بفولدر تاني", "Compare it with another folder")) { Acts(a).folder(t("قارن بده", "Compare with this"), l.up) { a.push(VersusPage(a, l, it)) } })
         if (a.resources.configuration.screenWidthDp >= 600) c.add(Choice(R.drawable.ic_panes, if (Opt.panes) t("صفحة واحدة", "One pane") else t("صفحتين جنب بعض", "Two panes")) { Opt.panes = !Opt.panes; lay() })
         c.add(Choice(R.drawable.ic_info, t("التفاصيل", "Details")) { later({ l.stat() }) { if (it != null) Acts(a).about(listOf(it)) } }); a.choose(Places.title(l), null, c) }
 }

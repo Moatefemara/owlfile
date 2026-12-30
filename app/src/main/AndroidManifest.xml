@@ -16,6 +16,8 @@
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES"/>
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission"/>
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <!-- Only after the owner turns it on in the phone's settings: how much apps hold, and which ones are never used. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <uses-feature android:name="android.hardware.wifi" android:required="false"/>
     <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
@@ -117,6 +119,10 @@
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Copying, moving and packing files that the owner started, and lending files to the owner's computer while they ask for it."/>
         </service>
         <receiver android:name=".Press" android:exported="false"/>
+        <receiver android:name=".Widget" android:exported="false" android:label="@string/w_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+        </receiver>
         <provider android:name=".Files" android:authorities="com.owlfile.app.files" android:exported="false" android:grantUriPermissions="true"/>
     </application>
 </manifest>
