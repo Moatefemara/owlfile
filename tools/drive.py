@@ -167,6 +167,13 @@ def pace():
     crash("pace"); check("measured", True); import json; json.dump(res, open(f"{OUT}/pace.json", "w"), ensure_ascii=False, indent=1)
 
 def fields(): return [n for n in dump() if n.cls == "android.widget.EditText"]
+def pages(f):
+    """How many pages a document has. Newer Androids pack that part of it."""
+    import zlib; d = open(f, "rb").read(); more = [d]
+    for m in re.finditer(rb"stream\r?\n", d):
+        try: more.append(zlib.decompressobj().decompress(d[m.end():]))
+        except zlib.error: pass
+    return len(re.findall(rb"/Type\s*/Page[^s]", b" ".join(more) + b" "))
 def fresh():
     """What is new in the second version: the ways to look, the gestures, and the cleaning."""
     allow(); fill(); photos(3); [adb("push", f"made12/{k}.jpg", f"{SD}/DCIM/Camera/IMG_2026120{k + 1}_10000{k}.jpg") for k in range(3)]; adb("push", "made12/0.jpg", f"{SD}/DCIM/Camera/IMG_20261201_100009.jpg")
@@ -186,7 +193,7 @@ def fresh():
     hold("ملفاتي"); time.sleep(.8); shot("n14-jump"); saw("hold Files: places", "روح لـ"); back()
     # pictures into a document, folders held against each other
     tap("الرئيسية", exact=True); scroll(False); tap("الصور", exact=True); time.sleep(3); shot("n15-pictures"); n = [x for x in dump() if "IMG_" in x.desc or "IMG_" in x.text]
-    if n: x, y = n[0].mid(); sh(f"input swipe {x} {y} {x} {y} 700"); time.sleep(.8); point(*n[1].mid(), .5) if len(n) > 1 else 0; shot("n16-picked"); more(); tap("اعملهم ملف PDF"); time.sleep(1); tap("اعمله", exact=True); idle_work(90); time.sleep(2); p = sh(f"find {SD}/ -name '*.pdf' -newer '{SD}/DCIM/.thumbnails/9.jpg' -mmin -3 | head -3"); check("pictures become a PDF", p != "" and sh(f"head -c 5 '{p.splitlines()[0]}'") == "%PDF-", p); n = sh(f"tr '\\n' ' ' < '{p.splitlines()[0]}' | grep -a -o '/Type */Page[^s]' | wc -l") if p else "0"; check("with a page for each of the two", n.strip() == "2", n); shot("n17-pdf")
+    if n: x, y = n[0].mid(); sh(f"input swipe {x} {y} {x} {y} 700"); time.sleep(.8); point(*n[1].mid(), .5) if len(n) > 1 else 0; shot("n16-picked"); more(); tap("اعملهم ملف PDF"); time.sleep(1); tap("اعمله", exact=True); idle_work(90); time.sleep(2); p = sh(f"find {SD}/ -name '*.pdf' -newer '{SD}/DCIM/.thumbnails/9.jpg' -mmin -3 | head -3"); check("pictures become a PDF", p != "" and sh(f"head -c 5 '{p.splitlines()[0]}'") == "%PDF-", p); adb("pull", p.splitlines()[0], f"{OUT}/two.pdf") if p else 0; n = pages(f"{OUT}/two.pdf") if p else 0; check("with a page for each of the two", n == 2, n); shot("n17-pdf")
     sh(f"cd {SD}; mkdir -p مقارنة; cd مقارنة; mkdir -p 'نسخة 1/جوه' 'نسخة 2/جوه'; echo a > 'نسخة 1/أ.txt'; echo b > 'نسخة 1/جوه/ب.txt'; echo c > 'نسخة 2/ج.txt'; echo new12 > 'نسخة 1/د.txt'; echo old > 'نسخة 2/د.txt'"); into("مقارنة"); hold("نسخة 1"); tap("نسخة 2", exact=True); more(); tap("قارن بينهم"); saw("folders compared", "في الأول بس"); time.sleep(.8); shot("n18-compare"); hold("أ.txt"); [tap(k, exact=True) for k in ("ب.txt", "د.txt")]; tap("انسخ للتاني", exact=True); time.sleep(.8); tap("انسخ", exact=True); idle_work(); time.sleep(1.5); check("what was missing is copied across", sh(f"cat '{SD}/مقارنة/نسخة 2/أ.txt' '{SD}/مقارنة/نسخة 2/جوه/ب.txt' '{SD}/مقارنة/نسخة 2/د.txt' '{SD}/مقارنة/نسخة 2/ج.txt'").split() == ["a", "b", "new12", "c"], sh(f"cat '{SD}/مقارنة/نسخة 2/'*")); back()
     # cleaning
     tap("الأدوات", exact=True); time.sleep(1); shot("n19-tools"); tap("التنضيف", exact=True); time.sleep(.5); shot("n20-looking"); saw("cleaning finds leftovers", "بواقي وملفات مؤقتة", 40); time.sleep(1.5); shot("n21-found"); w = words(); check("old downloads are listed but not ticked", "تنزيلات قديمة" in w, w); tap("شيل ", roll=False); time.sleep(.8); shot("n22-ask"); saw("says what goes", "ده اللي هيروح السلة"); check("nothing moved before the yes", "film.mp4.crdownload" in ls(f"{SD}/Download")); tap("حطهم في السلة"); idle_work(); time.sleep(2.5); shot("n23-binned"); check("leftovers are gone, the old book is not", "film.mp4.crdownload" not in ls(f"{SD}/Download") and "كتاب قديم.pdf" in ls(f"{SD}/Download"), ls(f"{SD}/Download")); b = sh(f"find {SD}/.OwlBin -name 'film.mp4*'"); check("they wait in the bin", b != "")
