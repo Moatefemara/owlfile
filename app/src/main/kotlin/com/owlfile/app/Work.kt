@@ -54,7 +54,7 @@ object Jobs {
         (if (j is Transfer || j is Unpack || j is Packing || j is ZipEdit) heavy else light).execute {
             j.run(); active.remove(r); r.job.onChange = null
             scan(j.touched.toList()); last = r
-            ui.post { watchers.forEach { it.changed(j.touched.toSet()) }; tell(); r.after(r); if (watchers.isEmpty() || !visible) Worker.ended(r); watchers.forEach { it.finished(r) } }
+            ui.post { Scan.touched(j.touched.toList()); watchers.forEach { it.changed(j.touched.toSet()) }; tell(); r.after(r); if (watchers.isEmpty() || !visible) Worker.ended(r); watchers.forEach { it.finished(r) } }
         }
         return r
     }

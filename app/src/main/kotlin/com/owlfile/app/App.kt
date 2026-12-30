@@ -33,8 +33,11 @@ fun <T> later(work: (Task) -> T, fail: (com.owlfile.core.Fail) -> Unit = {}, don
     return k
 }
 
+/** Times of what the owner waits for, written down only while a test asks for them. */
+object Pace { val on = android.util.Log.isLoggable("owlpace", android.util.Log.DEBUG); fun mark(s: String) { if (on) android.util.Log.d("owlpace", "${android.os.SystemClock.uptimeMillis()} $s") } }
+
 class App : Application() {
-    override fun onCreate() { super.onCreate(); setUp(this) }
+    override fun onCreate() { super.onCreate(); Pace.mark("app " + android.os.Process.getStartUptimeMillis()); setUp(this) }
     override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c); K.set(this) }
 
     companion object {
@@ -71,4 +74,19 @@ object Opt {
     var mode by num("mode", 1)
     var seen by num("seen", 0)
     var panes by flag("panes", true)
+    /** What headings stand between the files: 0 none, 1 by day and month, 2 by kind, 3 by first letter, 4 by size. */
+    var group by num("group", 0)
+    /** 0 small, 1 as usual, 2 large, 3 very large. */
+    var letters by num("letters", 1)
+    /** How tall the rows of the picture wall are. */
+    var wall by num("wall", 1)
+    /** Folders of pictures open as pictures. */
+    var auto by flag("auto", true)
+    /** A picture from inside looks out of its folder. */
+    var faces by flag("faces", true)
+    var details by flag("details", true)
+    /** What pushing a row aside does, towards each side. */
+    var pushA by num("pushA", 1)
+    var pushB by num("pushB", 2)
+    var peek by flag("peek", true)
 }

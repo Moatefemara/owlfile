@@ -1,6 +1,9 @@
 package com.owlfile.app
 
+import android.content.ContentResolver
 import android.graphics.RectF
+import android.os.Build
+import android.os.Bundle
 import android.provider.MediaStore
 import android.view.*
 import android.widget.*
@@ -9,58 +12,82 @@ import java.io.File
 
 /** What the phone's own index knows, for lists that cross all folders. */
 object Media {
-    private val uri = MediaStore.Files.getContentUri("external")
-    fun find(where: String?, args: Array<String>?, limit: Int = 0, order: String = "date_modified DESC"): List<Node> {
-        val out = ArrayList<Node>(); val seen = HashSet<String>()
-        try { App.me.contentResolver.query(uri, arrayOf("_data", "_size", "date_modified"), where, args, order)?.use { c -> while (c.moveToNext()) { val p = c.getString(0) ?: continue; if ("/." in p || "/Android/data/" in p || "/Android/obb/" in p || p.startsWith(Places.room.path) || !seen.add(p)) continue; val f = File(p); val s = c.getLong(1); if (!f.isFile) continue; out.add(Node(Places.phone, p, false, if (s > 0) s else f.length(), c.getLong(2) * 1000)); if (limit > 0 && out.size >= limit) break } } } catch (e: Exception) { }
-        return out
+    private val uri = MediaStore.Files.getContentUri("external"); private val cols = arrayOf("_data", "_size", "date_modified")
+    fun find(where: String?, args: Array<String>?, limit: Int = 0, order: String = "date_modified DESC", suits: (String) -> Boolean = { true }): List<Node> {
+        val out = ArrayList<Node>(); val seen = HashSet<String>(); val room = Places.room.path; val ask = if (limit > 0) limit * 2 + 40 else 0
+        try { val r = App.me.contentResolver; val q = if (Build.VERSION.SDK_INT >= 30) r.query(uri, cols, Bundle().apply { putString(ContentResolver.QUERY_ARG_SQL_SELECTION, where); putStringArray(ContentResolver.QUERY_ARG_SQL_SELECTION_ARGS, args); putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, order); if (ask > 0) putString(ContentResolver.QUERY_ARG_SQL_LIMIT, ask.toString()) }, null) else r.query(uri, cols, where, args, order + if (ask > 0) " LIMIT $ask" else "")
+            q?.use { c -> while (c.moveToNext()) { val p = c.getString(0) ?: continue; if (!suits(p) || "/." in p || "/Android/data/" in p || "/Android/obb/" in p || p.startsWith(room) || !seen.add(p)) continue; val s = c.getLong(1); out.add(Node(Places.phone, p, false, if (s > 0) s else File(p).let { if (!it.isFile) return@let -1L; it.length() }.also { if (it < 0) return@also }, c.getLong(2) * 1000)); if (limit > 0 && out.size >= limit) break } } } catch (e: Exception) { }
+        return if (out.any { it.size < 0 }) out.filter { it.size >= 0 } else out
     }
-    private fun ends(l: List<Type>) = l.flatMap { it.ext.toList() }.let { x -> x.joinToString(" OR ") { "_data LIKE ?" } to x.map { "%.$it" }.toTypedArray() }
-    fun of(l: List<Type>, limit: Int = 0): List<Node> { val (w, a) = ends(l); return find("($w)", a, limit).filter { Type.of(it) in l } }
-    fun recent(n: Int) = find("mime_type IS NOT NULL AND _size > 0", null, n)
+    private val had = java.util.concurrent.ConcurrentHashMap<String, List<Node>>()
+    /** The list as it was last time, for the first moment. */
+    fun had(id: String) = had[id]
+    fun keep(id: String, l: List<Node>) { had[id] = l }
+    fun of(l: List<Type>, limit: Int = 0): List<Node> {
+        val plain = l.all { it == Type.IMAGE || it == Type.VIDEO || it == Type.AUDIO }; val ends = l.flatMap { it.ext.toList() }.toSet(); val ok = { p: String -> extOf(p.substring(p.lastIndexOf('/') + 1)) in ends }
+        return if (plain) find(l.joinToString(" OR ", "(", ")") { "mime_type LIKE ?" }, l.map { when (it) { Type.IMAGE -> "image/%"; Type.VIDEO -> "video/%"; else -> "audio/%" } }.toTypedArray(), limit, suits = ok)
+        else find("_size > 0 AND (media_type IS NULL OR media_type NOT IN (1,2,3) OR mime_type LIKE 'image/%dwg' OR mime_type LIKE 'image/%dxf' OR mime_type LIKE 'image/x-%' OR mime_type LIKE 'image/vnd.%')", null, limit, suits = ok)
+    }
+    fun recent(n: Int) = real(find("mime_type IS NOT NULL AND _size > 0", null, n))
+    /** Without the ones that the index still remembers but the disk doesn't. */
+    fun real(l: List<Node>): List<Node> { val ok = BooleanArray(l.size); Together.each(l.size) { i -> ok[i] = Places.phone.look(l[i].path)?.dir == false }; return if (ok.all { it }) l else l.filterIndexed { i, _ -> ok[i] } }
 }
 
 /** A page with a list of files from many places. */
 abstract class ListPage(a: Host, private val name: String) : Screen(a), FilesView.Owner {
-    lateinit var list: FilesView; protected val sub = a.text("", 13, K.SOFT, 400, 1); protected val top = a.col(); protected val none = FrameLayout(a); protected var all: List<Node> = emptyList()
+    lateinit var list: FilesView; protected val sub = a.text("", 13, K.SOFT, 400, 1); protected val top = a.col(); protected val none = FrameLayout(a); protected var all: List<Node> = emptyList(); protected val shut = HashSet<String>()
     override fun make(): View {
         list = FilesView(a).apply { owner = this@ListPage; below = a.dp(20) }; val h = head(name, null, *ends()); (h.getChildAt(1) as LinearLayout).put(sub, top = 2)
         val b = a.col().apply { put(h); put(this@ListPage.top); addView(FrameLayout(a).apply { addView(list, FrameLayout.LayoutParams(-1, -1)); addView(none, FrameLayout.LayoutParams(-1, -1)) }, LinearLayout.LayoutParams(-1, 0, 1f)) }; begin(); return b
     }
     open fun ends(): Array<View> = emptyArray()
+    /** A button that changes how this list is drawn, and is remembered under [key]. */
+    protected fun shape(key: String): ImageView { lateinit var v: ImageView; v = a.iconButton(R.drawable.ic_grid, t("طريقة العرض", "View")) { val s = Sheet(a, t("طريقة العرض", "How it looks")); s.put(Views.tiles(a, Views.ways.filter { it.mode != Pane.TREE }, list.mode) { m -> s.dismiss(); list.mode(m); App.prefs.edit().putInt("way.$key", m).apply(); v.setImageResource(Views.icon(m)) }).show() }; return v }
+    protected fun way(key: String, d: Int) = App.prefs.getInt("way.$key", d)
     abstract fun begin()
     protected fun say(s: String) { none.removeAllViews(); none.addView(a.col(Eye(a).apply { lid = 1f; lively = false; follows = false; alpha = .5f; layoutParams = LinearLayout.LayoutParams(a.dp(104), a.dp(100)).apply { gravity = Gravity.CENTER_HORIZONTAL } }, a.text(s, 15, K.SOFT, 500).mid(), gap = 16).apply { gravity = Gravity.CENTER; pad(36, 0) }, FrameLayout.LayoutParams(-1, -1)) }
     override fun open(n: Node, at: RectF) { if (n.dir) (a as? MainActivity)?.go(n.loc) else Acts(a).open(n, all.filter { !it.dir }, at) }
-    override fun picked() = a.bars(if (list.picked.isEmpty()) null else bar(list.picked.values.toList()))
-    protected open fun bar(l: List<Node>) = Acts(a).bar(l) { list.clear() }
+    override fun picked() = a.bars(if (list.picked.isEmpty()) null else bar(list.picked.values.toList()), list.picked.values, list)
+    protected open fun bar(l: List<Node>) = Acts(a).bar(l, list) { list.clear() }
     override fun menu(n: Node, at: RectF) = Acts(a).menu(listOf(n), { list.pick(n, true) })
-    override fun pushed(n: Node, shelf: Boolean) { if (shelf) { list.rect(n)?.let { a.fly(n, it, list) }; Shelf.put(listOf(n), Shelf.move, false); list.dropPush() } else { Acts(a).bin(listOf(n)); if (Places.bin(n.loc) == null || Opt.askBin) list.dropPush() } }
-    override fun modeChanged(m: Int) { }
+    override fun pushed(n: Node, p: Pushes.One) = Pushes.act(a, list, n, p)
     override fun lift(l: List<Node>, x: Float, y: Float): FilesView.Carry? = a.lift(l, x, y)
+    override fun peek(n: Node, at: RectF): FilesView.Peek? = Glance(a, n, at, list)
+    override fun title(t: Title) { if (t.folds) { if (!shut.remove(t.key)) shut.add(t.key); lay(false) } }
     override fun line(n: Node): String? = listOf(if (n.dir) "" else size(n.size), date(n.time), Places.title(n.loc.up)).filter { it.isNotEmpty() }.joinToString("  ·  ")
     override fun back(): Boolean { if (list.picked.isNotEmpty()) { list.clear(); return true }; return false }
-    override fun changed(l: kotlin.collections.Set<Loc>) { if (all.isEmpty()) return; val was = all; later({ was.mapNotNull { n -> try { val s = n.fs.stat(n.path); if (s == null) null else if (s.size == n.size) n else s } catch (e: java.io.IOException) { n } } }) { if (all === was) { all = it; lay(false) } } }
+    override fun changed(l: kotlin.collections.Set<Loc>) { if (all.isEmpty()) return; val was = all; later({ val now = arrayOfNulls<Node>(was.size); Together.each(was.size) { i -> val n = was[i]; now[i] = try { val s = n.fs.stat(n.path); if (s == null) null else if (s.size == n.size) n else s } catch (e: java.io.IOException) { n } }; now.filterNotNull() }) { if (all === was) { all = it; lay(false) } } }
     protected open fun lay(fresh: Boolean) { list.show(all, fresh); tell() }
     protected open fun tell() { sub.text = if (all.isEmpty()) "" else files(all.count { !it.dir }.toLong()) + "  ·  " + size(all.sumOf { it.size }) }
     override fun shown() { if (list.picked.isNotEmpty()) picked() }
 }
 /** Rows of the same day or month under one heading. */
-fun byTime(l: List<Node>): List<Any> { val out = ArrayList<Any>(l.size + 20); var was = ""; val c = java.util.Calendar.getInstance(); val y = c.get(1); val d = c.get(6); for (n in l) { c.timeInMillis = n.time; val k = if (c.get(1) == y && c.get(6) == d) t("النهارده", "Today") else if (c.get(1) == y && c.get(6) == d - 1) t("امبارح", "Yesterday") else if (c.get(1) == y && d - c.get(6) in 2..6) t("الأسبوع ده", "This week") else month(c.get(2)) + if (c.get(1) != y) " " + c.get(1) else ""; if (k != was) { out.add(k); was = k }; out.add(n) }; return out }
+fun byTime(l: List<Node>, shut: kotlin.collections.Set<String> = emptySet()): List<Any> { val out = ArrayList<Any>(l.size + 20); val d = Days(); var i = 0; while (i < l.size) { val k = d.of(l[i].time); var j = i; var b = 0L; while (j < l.size && d.of(l[j].time) == k) { b += maxOf(0, l[j].size); j++ }; val c = k in shut; out.add(Title(k, "${j - i}  ·  ${size(b)}", k, c, true)); if (!c) for (x in i until j) out.add(l[x]); i = j }; return out }
 
 class Cat(val id: String, val res: Int, val name: String, val types: List<Type>)
 val cats get() = listOf(Cat("image", R.drawable.ic_image, t("الصور", "Pictures"), listOf(Type.IMAGE)), Cat("video", R.drawable.ic_video, t("الفيديو", "Videos"), listOf(Type.VIDEO)), Cat("doc", R.drawable.ic_doc, t("المستندات", "Documents"), listOf(Type.PDF, Type.WORD, Type.SHEET, Type.SLIDES, Type.TEXT, Type.BOOK)), Cat("draw", R.drawable.ic_drawing, t("الرسومات", "Drawings"), listOf(Type.DRAWING)), Cat("audio", R.drawable.ic_audio, t("الصوت", "Audio"), listOf(Type.AUDIO)), Cat("zip", R.drawable.ic_archive, t("المضغوط", "Archives"), listOf(Type.ARCHIVE)), Cat("apk", R.drawable.ic_apk, t("ملفات APK", "APK files"), listOf(Type.APK)))
 
 /** All of one kind, wherever it lies. */
 class CatPage(a: Host, private val c: Cat) : ListPage(a, c.name) {
-    private var whole: List<Node> = emptyList(); private var only: String? = null; private val chips = LinearLayout(a)
-    override fun begin() { if (c.id == "image" || c.id == "video") list.mode(3) else list.mode(1); top.addView(Slide(a).apply { isHorizontalScrollBarEnabled = false; addView(chips); setPadding(a.dp(14), 0, a.dp(14), a.dp(6)); clipToPadding = false }); load(true) }
-    private fun load(fresh: Boolean) { later({ if (c.id == "recent") Media.recent(400) else Media.of(c.types) }) { whole = it; if (it.isEmpty()) say(t("مفيش حاجة من النوع ده على الموبايل.", "Nothing of this kind on the phone.")) else none.removeAllViews(); draw(); lay(fresh) } }
-    private fun group(n: Node): String = if (c.types.size > 1) when (Type.of(n)) { Type.PDF -> "PDF"; Type.WORD -> "Word"; Type.SHEET -> "Excel"; Type.SLIDES -> "PowerPoint"; Type.TEXT -> t("نصوص", "Text"); else -> t("كتب", "Books") } else if (c.id == "draw") n.ext.uppercase() else Places.title(n.loc.up)
-    private fun draw() { chips.removeAllViews(); val g = whole.groupBy { group(it) }.entries.sortedByDescending { it.value.size }.take(20); if (g.size < 2) return; fun add(s: String, k: String?) = chips.addView(a.chip(s, only == k) { only = k; draw(); lay(true) }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = a.dp(7) })
-            add(t("الكل", "All"), null); for ((k, v) in g) add("$k  ${v.size}", k) }
-    override fun lay(fresh: Boolean) { if (!fresh && all !== whole && only == null) whole = all; all = if (only == null) whole else whole.filter { group(it) == only }; list.show(byTime(all), fresh); tell() }
-    override fun refresh() = load(false)
-    override fun changed(l: kotlin.collections.Set<Loc>) { val was = whole; later({ was.filter { File(it.path).isFile } }) { whole = it; draw(); lay(false); ui.postDelayed({ if (list.isShown) load(false) }, 1500) } }
+    private var whole: List<Node> = emptyList(); private var only: String? = null; private val chips = LinearLayout(a); private var task: Task? = null; private var first = true
+    override fun ends(): Array<View> = arrayOf(shape(c.id).also { it.setImageResource(Views.icon(way(c.id, if (c.id == "image" || c.id == "video") 3 else 1))) })
+    override fun begin() { Pace.mark("cat"); list.be(way(c.id, if (c.id == "image" || c.id == "video") 3 else 1)); top.addView(Slide(a).apply { isHorizontalScrollBarEnabled = false; addView(chips); setPadding(a.dp(14), 0, a.dp(14), a.dp(6)); clipToPadding = false }); load() }
+    private class Ready(val l: List<Node>, val rows: List<Any>, val groups: List<Pair<String, Int>>)
+    private fun ready(l: List<Node>) = Ready(l, byTime(l, shut), l.groupingBy { group(it) }.eachCount().entries.sortedByDescending { it.value }.take(24).map { it.key to it.value })
+    /** The first ones are on the screen while the rest are still being read. */
+    private fun load() { task?.stop(); if (first) list.loading = true
+        task = later({ k -> val say = { r: Ready -> ui.post { if (!k.stopped && only == null) put(r) }; Unit }; if (first) { val h = Media.had(c.id); if (h != null) say(ready(h)) else if (c.id != "recent") Media.of(c.types, 90).takeIf { it.size >= 90 }?.let { say(ready(it)) } }
+            val l = if (c.id == "recent") Media.recent(400) else Media.of(c.types); if (l.size > 90 || c.id != "recent") say(ready(l)); val r = if (c.id == "recent") l else Media.real(l); Media.keep(c.id, r); ready(r) }) { r -> put(r); list.loading = false; if (r.l.isEmpty()) say(t("مفيش حاجة من النوع ده على الموبايل.", "Nothing of this kind on the phone.")) else none.removeAllViews() } }
+    private fun put(r: Ready) { if (first || whole !== r.l && whole != r.l) { whole = r.l; draw(r.groups); if (only == null) { all = r.l; list.show(r.rows, first); tell() } else lay(false); first = false } }
+    private fun group(n: Node): String = if (c.types.size > 1) when (Type.of(n)) { Type.PDF -> "PDF"; Type.WORD -> "Word"; Type.SHEET -> "Excel"; Type.SLIDES -> "PowerPoint"; Type.TEXT -> t("نصوص", "Text"); else -> t("كتب", "Books") } else if (c.id == "draw") n.ext.uppercase() else { val u = up(n.path); names.getOrPut(u) { Places.title(Loc(n.fs, u)) } }
+    private val names = java.util.concurrent.ConcurrentHashMap<String, String>()
+    private var gs: List<Pair<String, Int>> = emptyList()
+    private fun draw(g: List<Pair<String, Int>> = gs) { gs = g; chips.removeAllViews(); if (g.size < 2) return; fun add(s: String, k: String?) = chips.addView(a.chip(s, only == k) { only = k; draw(); lay(true) }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = a.dp(7) })
+            add(t("الكل", "All"), null); for ((k, v) in g) add("$k  $v", k) }
+    override fun lay(fresh: Boolean) { all = if (only == null) whole else whole.filter { group(it) == only }; list.show(byTime(all, shut), fresh); tell() }
+    override fun refresh() = load()
+    override fun changed(l: kotlin.collections.Set<Loc>) { val was = whole; if (was.isEmpty()) return; later({ ready(Media.real(was)) }) { r -> if (whole === was) put(r); ui.postDelayed({ if (list.isShown) load() }, 1500) } }
+    override fun closed() { task?.stop() }
 }
 
 class HomePage(a: Host) : Screen(a) {
@@ -94,7 +121,7 @@ class HomePage(a: Host) : Screen(a) {
     }
     private fun net(k: String) { later({ Places.loc(k) }, { a.snack(Words.fail(it)) }) { l -> if (l != null) (a as MainActivity).go(l) else a.snack(t("المكان ده مش موجود دلوقتي.", "That place isn't here now.")) } }
     private fun tile(n: Node, s: String, f: () -> Unit) = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL; addView(Icon1(a, n), LinearLayout.LayoutParams(a.dp(74), a.dp(74))); addView(a.text(s, 12, K.TEXT, 500, 1).free().mid(), LinearLayout.LayoutParams(a.dp(80), -2).apply { topMargin = a.dp(6) }); pad(5, 6); background = a.press(K.CLEAR, 16); tap(s, f); springy() }
-    override fun shown() { view; draw(); eye.wake(520) }
+    override fun shown() { view; draw(); eye.wake(520); if (Pace.on) view.post { Pace.mark("home") } }
     override fun changed(l: kotlin.collections.Set<Loc>) { if (view.isShown) draw() }
     override fun finished(r: Run) { if (view.isShown) ui.postDelayed({ if (view.isShown) draw() }, 900) }
 }

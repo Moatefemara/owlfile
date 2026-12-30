@@ -150,6 +150,7 @@ class Acts(private val a: Host) {
 
     fun pin(n: Node) { val m = a.getSystemService(ShortcutManager::class.java); if (!m.isRequestPinShortcutSupported) { a.snack(t("الشاشة الرئيسية بتاعتك مش بتقبل اختصارات.", "Your home screen doesn't take shortcuts.")); return }; val b = android.graphics.Bitmap.createBitmap(216, 216, android.graphics.Bitmap.Config.ARGB_8888); val c = android.graphics.Canvas(b); c.drawColor(0xFF1B1D20.toInt()); Art(a).node(c, n, 58f, 58f, 100f)
         m.requestPinShortcut(ShortcutInfo.Builder(a, "f" + n.key.hashCode()).setShortLabel(Places.known(n.loc) ?: n.name).setIcon(Icon.createWithAdaptiveBitmap(b)).setIntent(Intent(a, MainActivity::class.java).setAction("com.owlfile.app.GO").putExtra("at", n.key)).build(), null) }
+    fun star(n: Node) { Places.star(n.loc, !Places.starred(n.loc)); a.stack.forEach { it.changed(emptySet()) }; a.snack(if (Places.starred(n.loc)) t("في المفضلة على الرئيسية", "In favourites, on the home page") else t("اتشال من المفضلة", "Removed from favourites"), ms = 2500) }
     fun hide(n: Node) { val x = if (n.hidden) n.name.trimStart('.') else "." + n.name; if (x.isEmpty()) return; Jobs.start(Run(RenameAll(listOf(n.loc to x)), R.drawable.ic_eyeoff, t("بغيّر الظهور", "Changing")) { if (n.hidden) t("بقى ظاهر", "It shows now") else t("اتخفى. تشوفه لما تظهر الملفات المخفية", "Hidden. It shows when hidden files are on") }) }
 
     /** Everything else that suits what is chosen. */
@@ -167,7 +168,8 @@ class Acts(private val a: Host) {
             if (one && Type.of(n) == Type.ARCHIVE && near(n.loc)) add(R.drawable.ic_archive, t("فك الضغط", "Unpack")) { unpack(n) }
             add(R.drawable.ic_archive, t("اعمل ملف مضغوط", "Make an archive")) { pack(l) }
             if (!vault && near(n.loc)) add(R.drawable.ic_lock, t("انقل للخزنة", "Move to the vault")) { Safebox.into(a, l) }
-            if (one && !vault) add(if (Places.starred(n.loc)) R.drawable.ic_starfull else R.drawable.ic_star, if (Places.starred(n.loc)) t("شيل من المفضلة", "Remove from favourites") else t("ضيف للمفضلة", "Add to favourites")) { Places.star(n.loc, !Places.starred(n.loc)); a.stack.forEach { it.changed(emptySet()) }; a.snack(if (Places.starred(n.loc)) t("في المفضلة على الرئيسية", "In favourites, on the home page") else t("اتشال من المفضلة", "Removed from favourites"), ms = 2500) }
+            if (one && !vault) add(if (Places.starred(n.loc)) R.drawable.ic_starfull else R.drawable.ic_star, if (Places.starred(n.loc)) t("شيل من المفضلة", "Remove from favourites") else t("ضيف للمفضلة", "Add to favourites")) { star(n) }
+            if (one && !vault && picker != null) add(R.drawable.ic_pin, if (n in Pins) t("شيل التثبيت", "Unpin") else t("ثبّته فوق الفولدر", "Pin it on top")) { Pins.set(n, n !in Pins); a.stack.forEach { it.changed(emptySet()) } }
             if (one && n.dir && near(n.loc)) { add(R.drawable.ic_pin, t("اختصار على شاشة الموبايل", "Shortcut on the phone's screen")) { pin(n) }; add(R.drawable.ic_rings, t("إيه اللي واكل مساحته", "What takes up its space")) { a.push(HeapPage(a, n.loc)) } }
             if (one && near(n.loc)) add(if (n.hidden) R.drawable.ic_eye else R.drawable.ic_eyeoff, if (n.hidden) t("اظهره", "Unhide") else t("اخفيه", "Hide")) { hide(n) }
             if (picker != null && w) add(R.drawable.ic_bin, if (Places.bin(n.loc) != null) t("للسلة", "To the bin") else t("امسح", "Delete")) { bin(l) }
@@ -177,6 +179,6 @@ class Acts(private val a: Host) {
         a.choose(if (one) iso(n.name) else things(l.size.toLong()), if (one) (if (n.dir) date(n.time) else size(n.size) + "  ·  " + date(n.time)) else size(l.sumOf { it.size }), c)
     }
     /** The buttons under a selection. */
-    fun bar(l: List<Node>, clear: () -> Unit): List<Choice> = if (l[0].fs is ArcFs) listOf(Choice(R.drawable.ic_foldergo, t("فك لـ", "Unpack")) { val fs = l[0].fs as ArcFs; clear(); folder(t("فك هنا", "Unpack here"), fs.outer.up) { out(fs, l.map { x -> x.loc }, it) } }, Choice(R.drawable.ic_copy, t("نسخ", "Copy")) { Shelf.put(l, false, true); clear() }, Choice(R.drawable.ic_bin, t("شيل", "Remove")) { bin(l, clear) }, Choice(R.drawable.ic_more, t("المزيد", "More")) { menu(l) { clear() } })
+    fun bar(l: List<Node>, list: FilesView? = null, clear: () -> Unit): List<Choice> = if (l[0].fs is ArcFs) listOf(Choice(R.drawable.ic_foldergo, t("فك لـ", "Unpack")) { val fs = l[0].fs as ArcFs; clear(); folder(t("فك هنا", "Unpack here"), fs.outer.up) { out(fs, l.map { x -> x.loc }, it) } }, Choice(R.drawable.ic_copy, t("نسخ", "Copy")) { Shelf.put(l, false, true); clear() }, Choice(R.drawable.ic_bin, t("شيل", "Remove")) { bin(l, clear) }, Choice(R.drawable.ic_more, t("المزيد", "More")) { menu(l) { clear() } })
         else listOf(Choice(R.drawable.ic_copy, t("نسخ", "Copy")) { Shelf.put(l, false, true); clear() }, Choice(R.drawable.ic_cut, t("نقل", "Move")) { Shelf.put(l, true, true); clear() }, Choice(R.drawable.ic_bin, if (Places.bin(l[0].loc) != null) t("للسلة", "Bin") else t("امسح", "Delete")) { bin(l, clear) }, Choice(R.drawable.ic_share, t("ابعت", "Send")) { share(l) }, Choice(R.drawable.ic_more, t("المزيد", "More")) { menu(l) { clear() } })
 }

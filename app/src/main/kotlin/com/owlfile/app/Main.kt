@@ -59,8 +59,8 @@ class Splash(private val a: Host, private val gone: () -> Unit) : FrameLayout(a)
     private val eye = Eye(a).apply { lively = false; follows = false; lid = 1f }; private val word = a.text("OWLFILE", 25, K.TEXT, 600).ltr().mid().apply { setTextColor(-1); letterSpacing = .3f; alpha = 0f }; private var leaving = false
     init { setBackgroundColor(K.SPLASH); isClickable = true; setOnClickListener { leave() }; val by = ImageView(a).apply { setImageResource(R.drawable.by); adjustViewBounds = true; contentDescription = "by OWLEMAR"; alpha = 0f }
         addView(eye, LayoutParams(a.dp(206), a.dp(199), Gravity.CENTER).apply { bottomMargin = a.dp(38) }); addView(word, LayoutParams(-1, -2, Gravity.CENTER).apply { topMargin = a.dp(100) }); addView(by, LayoutParams(a.dp(170), -2, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply { bottomMargin = a.dp(64) })
-        postDelayed({ eye.wake(760) { eye.look(if (App.arabic) .8f else -.8f, .1f); postDelayed({ eye.look(0f, 0f) }, 260); postDelayed({ leave() }, 520) }; Ease.run(700) { word.alpha = it; word.translationY = a.dp(12) * (1 - it); by.alpha = it } }, 60) }
-    private fun leave() { if (leaving) return; leaving = true; eye.pivotX = eye.width / 2f; eye.pivotY = eye.height / 2f; Ease.run(360, by = android.view.animation.AccelerateInterpolator(1.4f), end = gone) { eye.scaleX = 1 + it * 9; eye.scaleY = eye.scaleX; word.alpha = 1 - it * 2; alpha = 1 - it * it } }
+        post { eye.wake(430) { eye.look(if (App.arabic) .7f else -.7f, .1f); postDelayed({ leave() }, 130) }; Ease.run(330) { word.alpha = it; word.translationY = a.dp(12) * (1 - it); by.alpha = it } } }
+    private fun leave() { if (leaving) return; leaving = true; eye.pivotX = eye.width / 2f; eye.pivotY = eye.height / 2f; Ease.run(260, by = android.view.animation.AccelerateInterpolator(1.4f), end = gone) { eye.scaleX = 1 + it * 9; eye.scaleY = eye.scaleX; word.alpha = 1 - it * 2; alpha = 1 - it * it } }
 }
 
 /** The one permission the app needs, asked once, with the reason first. */

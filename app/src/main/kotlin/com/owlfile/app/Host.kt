@@ -64,7 +64,8 @@ abstract class Host : Activity(), Jobs.Watcher {
     private var peek = 0f
     private fun shrink(k: Float) { peek = k; val v = if (stack.isEmpty()) return else now.view; v.scaleX = 1 - k * .07f; v.scaleY = 1 - k * .07f; v.alpha = 1 - k * .25f }
     @Deprecated("") override fun onBackPressed() = leave()
-    fun leave() { if (stack.isNotEmpty() && now.back()) return; if (stack.size > 1) pop() else out() }
+    var glance: Glance? = null
+    fun leave() { if (glance?.close() == true) return; if (stack.isNotEmpty() && now.back()) return; if (stack.size > 1) pop() else out() }
     open fun out() = finish()
 
     fun push(s: Screen, from: RectF? = null) {
@@ -85,11 +86,18 @@ abstract class Host : Activity(), Jobs.Watcher {
     // The dock: what is going on, what waits, and what can be done
     private var acts: List<Choice>? = null
     /** Buttons for what is selected, or null for the usual bar. */
-    fun bars(l: List<Choice>?) { acts = l; drawBar() }
+    fun bars(l: List<Choice>?, picked: Collection<Node> = emptyList(), list: FilesView? = null) { acts = l; tell(picked, list); drawBar() }
+    private val told by lazy { text("", 13, K.TEXT, 600, 1) }; private val above by lazy { row(told.apply { pad(8, 0) }.grow()).apply { setPaddingRelative(dp(8), dp(5), dp(6), 0) } }; private var from: FilesView? = null; private var count = 0; private var measured: Task? = null
+    /** How much is selected, and quick ways to select more of it. */
+    private fun tell(l: Collection<Node>, list: FilesView?) {
+        measured?.stop(); from = list; count = l.size; if (l.isEmpty()) return; fun say(b: Long, more: Boolean) { told.text = things(l.size.toLong()) + if (b > 0) "  ·  " + size(b) + (if (more) "+" else "") else "" }
+        var b = 0L; val open = ArrayList<Node>(); for (n in l) if (!n.dir) b += maxOf(0, n.size) else { val w = Scan.weight(n); if (w != null) b += w else open.add(n) }; say(b, open.isNotEmpty()); if (open.isEmpty() || open.size > 60 || open[0].fs !== Places.phone) return
+        val had = b; measured = later({ k -> var s = 0L; for (n in open) s += Sizes.scan(n.loc, k::check, 2).size; s }) { if (count == l.size) say(had + it, false) }
+    }
     private var drawn: Any? = null
     open fun drawBar() { Safebox.secure(this);
-        if (stack.isEmpty()) return; val l = acts; val key: Any = l?.joinToString { it.title } ?: if (now.root && !typing) "nav" else ""; if (key == drawn) return; val first = drawn == null; drawn = key
-        val v = if (l != null) row(*l.map { c -> act(c) }.toTypedArray()).apply { background = round(K.RAISED, dp(24).toFloat()); pad(4, 4) } else if (key == "nav") nav() else null
+        if (stack.isEmpty()) return; val l = acts; val key: Any = l?.let { x -> x.joinToString { it.title } + from?.let { "+" } } ?: if (now.root && !typing) "nav" else ""; if (key == drawn) return; val first = drawn == null; drawn = key
+        val v = if (l != null) col().apply { (above.parent as? ViewGroup)?.removeView(above); val q = from; if (q != null) { while (above.childCount > 1) above.removeViewAt(1); for ((r, s, f) in listOf(Triple(R.drawable.ic_all, t("حدّد الكل", "Select all")) { from?.pickAll() }, Triple(R.drawable.ic_filter, t("كل اللي من نفس النوع", "All of the same kind")) { from?.let { z -> val k = z.picked.values.map { Type.of(it) to it.dir }.toSet(); z.pickWhere { (Type.of(it) to it.dir) in k } } }, Triple(R.drawable.ic_invert, t("اعكس التحديد", "Invert selection")) { from?.flip() }, Triple(R.drawable.ic_close, t("شيل التحديد", "Clear selection")) { from?.clear() })) above.addView(iconButton(r, s, K.SOFT, 38) { f() }); put(above) }; put(row(*l.map { c -> act(c) }.toTypedArray())) }.apply { background = round(K.RAISED, dp(24).toFloat()); pad(4, 4) } else if (key == "nav") nav() else null
         bar.removeAllViews(); if (v == null) { bar.visibility = View.GONE; return }; bar.visibility = View.VISIBLE; bar.addView(v, FrameLayout.LayoutParams(-1, -2).apply { if (l != null) setMargins(dp(10), dp(4), dp(10), dp(8)) }); if (!first) { v.translationY = dp(26).toFloat(); v.alpha = 0f; Ease.run(230) { v.alpha = it; v.translationY = dp(26) * (1 - it) } }
     }
     private fun act(c: Choice): View = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER; addView(icon(c.res, 22, K.TEXT), LinearLayout.LayoutParams(dp(22), dp(22))); addView(text(c.title, 11.5, K.TEXT, 500, 1).apply { gravity = Gravity.CENTER; textAlignment = View.TEXT_ALIGNMENT_CENTER }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(5) }); minimumHeight = dp(58); background = press(K.CLEAR, 20); tap(c.title) { c.f() }; layoutParams = LinearLayout.LayoutParams(0, -2, 1f); springy() }
@@ -220,8 +228,8 @@ class Ring(c: android.content.Context) : View(c) {
 class Bar(c: android.content.Context, private val thick: Int = 6) : View(c) { private val p = Paint(Paint.ANTI_ALIAS_FLAG); var at = 0f; set(v) { field = v; invalidate() }
     override fun onMeasure(w: Int, h: Int) = setMeasuredDimension(MeasureSpec.getSize(w), context.dp(thick)); override fun onDraw(c: Canvas) { val h = height.toFloat(); val w = width.toFloat(); p.color = K.RAISED; c.drawRoundRect(0f, 0f, w, h, h, h, p); p.color = K.MAIN; val k = maxOf(h, w * at.coerceIn(0f, 1f)); if (at > 0) if (layoutDirection == LAYOUT_DIRECTION_RTL) c.drawRoundRect(w - k, 0f, w, h, h, h, p) else c.drawRoundRect(0f, 0f, k, h, h, h, p) } }
 /** One file's picture as a view. */
-class Icon1(c: android.content.Context, private val n: Node, private val open: Float = 0f) : View(c) { private val art = Art(c); init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }; override fun onDraw(c: Canvas) { val s = minOf(width, height).toFloat(); art.node(c, n, (width - s) / 2, (height - s) / 2, s, open, 255, Thumbs.get(n, s.toInt()) { invalidate() }) } }
+class Icon1(c: android.content.Context, private val n: Node, private val open: Float = 0f) : View(c) { private val art = Art(c); init { importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO }; override fun onDraw(c: Canvas) { val s = minOf(width, height).toFloat(); art.node(c, n, (width - s) / 2, (height - s) / 2, s, open, 255, Thumbs.pic(n, s.toInt()) { invalidate() }) } }
 /** Up to three files lying on each other, with how many there are. */
 class Pile(c: android.content.Context, private val l: List<Node>, private val shadow: Boolean = false) : View(c) { private val art = Art(c); private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = c.face(600) }
-    override fun onDraw(c: Canvas) { val s = minOf(width, height) * .74f; val x = (width - s) / 2; val y = (height - s) / 2; val k = l.take(3).asReversed(); for ((i, n) in k.withIndex()) { c.save(); val g = k.size - 1 - i; c.rotate(g * -9f, width / 2f, height / 2f); c.translate(-g * s * .06f, 0f); if (shadow) { p.color = 0x55000000; c.drawRoundRect(x + 4, y + 8, x + s + 4, y + s + 8, s * .15f, s * .15f, p) }; art.node(c, n, x, y, s, 0f, 255, Thumbs.get(n, s.toInt()) { invalidate() }); c.restore() }
+    override fun onDraw(c: Canvas) { val s = minOf(width, height) * .74f; val x = (width - s) / 2; val y = (height - s) / 2; val k = l.take(3).asReversed(); for ((i, n) in k.withIndex()) { c.save(); val g = k.size - 1 - i; c.rotate(g * -9f, width / 2f, height / 2f); c.translate(-g * s * .06f, 0f); if (shadow) { p.color = 0x55000000; c.drawRoundRect(x + 4, y + 8, x + s + 4, y + s + 8, s * .15f, s * .15f, p) }; art.node(c, n, x, y, s, 0f, 255, Thumbs.pic(n, s.toInt()) { invalidate() }); c.restore() }
         if (l.size > 1) { val r = s * .27f; p.color = K.MAIN; c.drawCircle(width - r, r, r, p); p.color = K.ON; p.textSize = r * (if (l.size > 99) .85f else 1.15f); c.drawText(if (l.size > 999) "999+" else l.size.toString(), width - r, r + p.textSize * .36f, p) } } }

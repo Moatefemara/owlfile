@@ -1,7 +1,7 @@
 package com.owlfile.core
 
 /** One kind of thing that may not be needed any more. [sure] ones are chosen from the start; the rest wait for the owner's eye. */
-class Pile(val kind: Kind, val items: List<Heap>) {
+class Waste(val kind: Kind, val items: List<Heap>) {
     enum class Kind { LEFTOVERS, HAD_APPS, NEW_APPS, UNPACKED, STATUSES, BACKUPS, SENT, VOICE, GONE_APPS, SHOTS, OLD_DOWNLOADS, EMPTY }
     val size = items.sumOf { it.size }
     val sure get() = kind == Kind.LEFTOVERS || kind == Kind.HAD_APPS || kind == Kind.STATUSES || kind == Kind.EMPTY
@@ -19,8 +19,8 @@ object Junk {
      * [had] tells about an install file: 1 when that app is installed in the same version or a newer one, 0 when it isn't, -1 when the file can't be read.
      * [here] tells whether an app is installed.
      */
-    fun find(top: Heap, now: Long, had: (Heap) -> Int, here: (String) -> Boolean, keep: Set<String> = emptySet(), check: () -> Unit = {}): List<Pile> {
-        val m = java.util.EnumMap<Pile.Kind, ArrayList<Heap>>(Pile.Kind::class.java); fun put(k: Pile.Kind, h: Heap) { m.getOrPut(k) { ArrayList() }.add(h) }
+    fun find(top: Heap, now: Long, had: (Heap) -> Int, here: (String) -> Boolean, keep: Set<String> = emptySet(), check: () -> Unit = {}): List<Waste> {
+        val m = java.util.EnumMap<Waste.Kind, ArrayList<Heap>>(Waste.Kind::class.java); fun put(k: Waste.Kind, h: Heap) { m.getOrPut(k) { ArrayList() }.add(h) }
         val taken = HashSet<String>()
         fun old(h: Heap, days: Int) = h.time in 1 until now - days * DAY
         fun walk(d: Heap, inChat: Boolean) {
@@ -29,32 +29,32 @@ object Junk {
                 val n = h.name.lowercase()
                 if (n == Bin.NAME.lowercase() || n == VaultFs.NAME.lowercase() || h.name.startsWith(Transfer.PART) || h.path in keep) continue
                 if (h.dir) {
-                    if (h.path == join(top.path, "Android")) { h.kids.firstOrNull { it.name == "media" }?.let { md -> for (a in md.kids) if (a.dir && a.size > 0 && pack.matches(a.name) && !here(a.name)) { put(Pile.Kind.GONE_APPS, a); taken.add(a.path) } else if (a.dir) walk(a, false) }; continue }
-                    if ((n == ".thumbnails" || n == ".thumbs") && h.files > 0) { for (x in flat(h)) if (!x.name.startsWith(".")) put(Pile.Kind.LEFTOVERS, x); continue }
-                    if (n == ".statuses") { flat(h).forEach { if (it.name != ".nomedia") put(Pile.Kind.STATUSES, it) }; continue }
+                    if (h.path == join(top.path, "Android")) { h.kids.firstOrNull { it.name == "media" }?.let { md -> for (a in md.kids) if (a.dir && a.size > 0 && pack.matches(a.name) && !here(a.name)) { put(Waste.Kind.GONE_APPS, a); taken.add(a.path) } else if (a.dir) walk(a, false) }; continue }
+                    if ((n == ".thumbnails" || n == ".thumbs") && h.files > 0) { for (x in flat(h)) if (!x.name.startsWith(".")) put(Waste.Kind.LEFTOVERS, x); continue }
+                    if (n == ".statuses") { flat(h).forEach { if (it.name != ".nomedia") put(Waste.Kind.STATUSES, it) }; continue }
                     walk(h, inChat || chats.matches(h.path)); continue
                 }
                 val chat = inChat; val e = h.ext
                 when {
-                    n in litter || n.startsWith("~$") -> if (old(h, 1)) put(Pile.Kind.LEFTOVERS, h)
-                    n.startsWith(".trashed-") || n.startsWith(".pending-") -> if (old(h, 7)) put(Pile.Kind.LEFTOVERS, h)
-                    e in halves && old(h, 3) -> put(Pile.Kind.LEFTOVERS, h)
-                    e == "apk" || e == "apks" || e == "xapk" || e == "apkm" -> when (had(h)) { 1 -> put(Pile.Kind.HAD_APPS, h); else -> if (old(h, 14)) put(Pile.Kind.NEW_APPS, h) }
-                    chat && low.endsWith("/databases") && n.startsWith("msgstore-") -> put(Pile.Kind.BACKUPS, h)
-                    chat && (low.endsWith("/sent") || "/sent/" in low) && n != ".nomedia" -> put(Pile.Kind.SENT, h)
-                    chat && "voice notes" in low && n != ".nomedia" && old(h, 60) -> put(Pile.Kind.VOICE, h)
-                    Type.of(e) == Type.ARCHIVE && !chat && folders[splitName(n).first]?.let { it.files > 0 && it.size >= h.size / 2 } == true -> put(Pile.Kind.UNPACKED, h)
-                    (low.endsWith("/screenshots") || "screenshot" in n && Type.of(e) == Type.IMAGE) && old(h, 30) && Type.of(e) == Type.IMAGE -> put(Pile.Kind.SHOTS, h)
-                    (low == join(top.path, "Download").lowercase() || low.startsWith(join(top.path, "Download").lowercase() + "/")) && old(h, 90) -> put(Pile.Kind.OLD_DOWNLOADS, h)
+                    n in litter || n.startsWith("~$") -> if (old(h, 1)) put(Waste.Kind.LEFTOVERS, h)
+                    n.startsWith(".trashed-") || n.startsWith(".pending-") -> if (old(h, 7)) put(Waste.Kind.LEFTOVERS, h)
+                    e in halves && old(h, 3) -> put(Waste.Kind.LEFTOVERS, h)
+                    e == "apk" || e == "apks" || e == "xapk" || e == "apkm" -> when (had(h)) { 1 -> put(Waste.Kind.HAD_APPS, h); else -> if (old(h, 14)) put(Waste.Kind.NEW_APPS, h) }
+                    chat && low.endsWith("/databases") && n.startsWith("msgstore-") -> put(Waste.Kind.BACKUPS, h)
+                    chat && (low.endsWith("/sent") || "/sent/" in low) && n != ".nomedia" -> put(Waste.Kind.SENT, h)
+                    chat && "voice notes" in low && n != ".nomedia" && old(h, 60) -> put(Waste.Kind.VOICE, h)
+                    Type.of(e) == Type.ARCHIVE && !chat && folders[splitName(n).first]?.let { it.files > 0 && it.size >= h.size / 2 } == true -> put(Waste.Kind.UNPACKED, h)
+                    (low.endsWith("/screenshots") || "screenshot" in n && Type.of(e) == Type.IMAGE) && old(h, 30) && Type.of(e) == Type.IMAGE -> put(Waste.Kind.SHOTS, h)
+                    (low == join(top.path, "Download").lowercase() || low.startsWith(join(top.path, "Download").lowercase() + "/")) && old(h, 90) -> put(Waste.Kind.OLD_DOWNLOADS, h)
                 }
             }
         }
         walk(top, false)
         // The newest copy of the chats always stays.
-        m[Pile.Kind.BACKUPS]?.let { l -> l.groupBy { up(it.path) }.values.forEach { g -> l.remove(g.maxBy { it.name + it.time }) } }
+        m[Waste.Kind.BACKUPS]?.let { l -> l.groupBy { up(it.path) }.values.forEach { g -> l.remove(g.maxBy { it.name + it.time }) } }
         val std = setOf("Alarms", "Audiobooks", "Documents", "Download", "DCIM", "DCIM/Camera", "Movies", "Music", "Notifications", "Pictures", "Podcasts", "Recordings", "Ringtones", "Android").map { join(top.path, it) }.toSet()
-        for (h in Sizes.hollow(top)) if (h.path !in std && "/." !in h.path && "/Android/" !in h.path && !chats.matches(h.path) && taken.none { h.path.startsWith("$it/") }) put(Pile.Kind.EMPTY, h)
-        return Pile.Kind.entries.mapNotNull { k -> m[k]?.takeIf { it.isNotEmpty() }?.let { l -> Pile(k, l.sortedByDescending { it.size }) } }
+        for (h in Sizes.hollow(top)) if (h.path !in std && "/." !in h.path && "/Android/" !in h.path && !chats.matches(h.path) && taken.none { h.path.startsWith("$it/") }) put(Waste.Kind.EMPTY, h)
+        return Waste.Kind.entries.mapNotNull { k -> m[k]?.takeIf { it.isNotEmpty() }?.let { l -> Waste(k, l.sortedByDescending { it.size }) } }
     }
     private fun flat(h: Heap): List<Heap> { val l = ArrayList<Heap>(); Sizes.each(h) { if (!it.dir) l.add(it) }; return l }
 }

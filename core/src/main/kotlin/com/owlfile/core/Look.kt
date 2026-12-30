@@ -111,8 +111,8 @@ object Contents {
 /** How much every folder holds, for the picture of the storage. */
 class Heap(val name: String, val path: String, val dir: Boolean, var size: Long, val time: Long) { var files = 0L; var kids: List<Heap> = emptyList(); val ext get() = if (dir) "" else extOf(name) }
 object Sizes {
-    fun scan(top: Loc, check: () -> Unit, at: (Long, Long) -> Unit = { _, _ -> }): Heap {
-        val files = java.util.concurrent.atomic.AtomicLong(); val bytes = java.util.concurrent.atomic.AtomicLong(); val pool = java.util.concurrent.ForkJoinPool(8)
+    fun scan(top: Loc, check: () -> Unit, hands: Int = 8, at: (Long, Long) -> Unit = { _, _ -> }): Heap {
+        val files = java.util.concurrent.atomic.AtomicLong(); val bytes = java.util.concurrent.atomic.AtomicLong(); val pool = java.util.concurrent.ForkJoinPool(hands)
         class Task(val h: Heap) : java.util.concurrent.RecursiveAction() {
             override fun compute() {
                 check(); val l = try { top.fs.list(h.path) } catch (e: IOException) { emptyList() }

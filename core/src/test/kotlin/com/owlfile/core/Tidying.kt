@@ -11,16 +11,16 @@ class Tidying {
 
     @Test fun junkIsOnlyJunk() {
         val junk = mapOf(
-            Pile.Kind.LEFTOVERS to listOf(put("Download/film.mp4.crdownload", 9), put("DCIM/.thumbnails/1.jpg", 1), put("Pictures/.trashed-1-a.jpg", 20)),
-            Pile.Kind.HAD_APPS to listOf(put("Download/had.apk", 1)), Pile.Kind.NEW_APPS to listOf(put("Download/new.apk", 40)),
-            Pile.Kind.GONE_APPS to listOf(File(home, "Android/media/com.gone.app").also { put("Android/media/com.gone.app/a.bin", 1) }),
-            Pile.Kind.SHOTS to listOf(put("Pictures/Screenshots/s.png", 50)), Pile.Kind.OLD_DOWNLOADS to listOf(put("Download/book.pdf", 200)),
-            Pile.Kind.STATUSES to listOf(put("Android/media/com.whatsapp/WhatsApp/Media/.Statuses/x.mp4", 1)), Pile.Kind.SENT to listOf(put("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/Sent/x.jpg", 1)),
-            Pile.Kind.VOICE to listOf(put("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Voice Notes/202601/x.opus", 100)), Pile.Kind.BACKUPS to listOf(put("Android/media/com.whatsapp/WhatsApp/Databases/msgstore-2026-01-01.1.db.crypt14", 9)),
-            Pile.Kind.UNPACKED to listOf(put("Documents/work.zip", 1).also { put("Documents/work/a.txt", 1, 100) }), Pile.Kind.EMPTY to listOf(File(home, "Stuff/hole").apply { mkdirs() }.parentFile!!))
+            Waste.Kind.LEFTOVERS to listOf(put("Download/film.mp4.crdownload", 9), put("DCIM/.thumbnails/1.jpg", 1), put("Pictures/.trashed-1-a.jpg", 20)),
+            Waste.Kind.HAD_APPS to listOf(put("Download/had.apk", 1)), Waste.Kind.NEW_APPS to listOf(put("Download/new.apk", 40)),
+            Waste.Kind.GONE_APPS to listOf(File(home, "Android/media/com.gone.app").also { put("Android/media/com.gone.app/a.bin", 1) }),
+            Waste.Kind.SHOTS to listOf(put("Pictures/Screenshots/s.png", 50)), Waste.Kind.OLD_DOWNLOADS to listOf(put("Download/book.pdf", 200)),
+            Waste.Kind.STATUSES to listOf(put("Android/media/com.whatsapp/WhatsApp/Media/.Statuses/x.mp4", 1)), Waste.Kind.SENT to listOf(put("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/Sent/x.jpg", 1)),
+            Waste.Kind.VOICE to listOf(put("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Voice Notes/202601/x.opus", 100)), Waste.Kind.BACKUPS to listOf(put("Android/media/com.whatsapp/WhatsApp/Databases/msgstore-2026-01-01.1.db.crypt14", 9)),
+            Waste.Kind.UNPACKED to listOf(put("Documents/work.zip", 1).also { put("Documents/work/a.txt", 1, 100) }), Waste.Kind.EMPTY to listOf(File(home, "Stuff/hole").apply { mkdirs() }.parentFile!!))
         listOf(put("Download/fresh.crdownload"), put("Download/today.pdf"), put("Download/new2.apk", 1), put("DCIM/Camera/a.jpg", 500), put("Documents/letter.docx", 900), put("Documents/lonely.zip", 900), put("Pictures/Screenshots/new.png", 2), put("Android/media/com.whatsapp/WhatsApp/Databases/msgstore.db.crypt14", 0), put("Android/media/com.whatsapp/WhatsApp/Databases/msgstore-2026-02-01.1.db.crypt14", 1), put("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/i.jpg", 400), put("Android/data/com.gone.app/x.bin", 400), put(".OwlBin/a/x/b.tmp", 90), put(".OwlVault/v.tmp", 90), put("work.log", 300))
         val top = Sizes.scan(Loc(fs, home.path), {}); val l = Junk.find(top, System.currentTimeMillis(), { if (it.name == "had.apk") 1 else 0 }, { it == "com.whatsapp" })
-        val got = l.associate { p -> p.kind to p.items.map { it.path }.toSet() }; for (k in Pile.Kind.entries) assertEquals(k.name, junk[k]?.map { it.path }?.toSet(), got[k])
+        val got = l.associate { p -> p.kind to p.items.map { it.path }.toSet() }; for (k in Waste.Kind.entries) assertEquals(k.name, junk[k]?.map { it.path }?.toSet(), got[k])
     }
     @Test fun heads() {
         fun img(w: Int, h: Int, k: String) = java.io.ByteArrayOutputStream().also { javax.imageio.ImageIO.write(java.awt.image.BufferedImage(w, h, 1), k, it) }.toByteArray()
